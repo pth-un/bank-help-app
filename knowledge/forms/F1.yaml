@@ -1,0 +1,93 @@
+form:
+  id: F1
+  annex: "Annex I-A"
+  used_by: nominee
+  provenance: [{src: src.sbi_forms, loc: "Annex I-A text read in full (form dated 18 Dec 2025)"}]
+  title: {en: "Annex I-A: claim by a nominee or survivor", hinglish: "Annex I-A: nominee ya survivor ka claim form", hi: "Annex I-A: नॉमिनी या उत्तरजीवी का क्लेम फ़ॉर्म"}
+
+fields:
+  - id: f1.header
+    seq: 1
+    fill: hand
+    label: {en: "Top of the form: the branch and the date", hinglish: "Form ke upar: branch aur tareekh", hi: "फ़ॉर्म के ऊपर: शाखा और तारीख़"}
+    explain: {en: "Write the name of the bank and the branch, and today's date. The form is addressed to the Branch Manager.", hinglish: "Bank aur branch ka naam, aur aaj ki tareekh likhiye. Yeh form Branch Manager ko likha jaata hai.", hi: "बैंक और शाखा का नाम, और आज की तारीख़ लिखिए। यह फ़ॉर्म शाखा प्रबंधक को लिखा जाता है।"}
+
+  - id: f1.claim_as
+    seq: 2
+    fill: hand
+    label: {en: "The heading: claim as nominee or survivor", hinglish: "Heading: nominee ya survivor ke roop mein claim", hi: "शीर्षक: नॉमिनी या उत्तरजीवी के रूप में दावा"}
+    explain: {en: "Write the full name of the person who died, or who is missing. Some words on the form are marked with a star. Strike out the ones that do not apply to you, for example deposit accounts or lockers.", hinglish: "Jinki mrityu hui ya jo laapata hain, unka poora naam likhiye. Form ke kuch shabdon par tara (star) hai. Jo aap par lagu nahi, unhein kaat dijiye, jaise deposit account ya locker.", hi: "जिनकी मृत्यु हुई या जो लापता हैं, उनका पूरा नाम लिखिए। फ़ॉर्म के कुछ शब्दों पर तारा (star) है। जो आप पर लागू नहीं, उन्हें काट दीजिए, जैसे जमा खाता या लॉकर।"}
+
+  - id: f1.declaration
+    seq: 3
+    fill: hand
+    label: {en: "Section 1: who you are", hinglish: "Section 1: aap kaun hain", hi: "भाग 1: आप कौन हैं"}
+    explain: {en: "Write your own name. Say whether you are the nominee, the survivor of a joint account, or the guardian of a minor nominee. Write the date the person died, or since when they are missing.", hinglish: "Apna naam likhiye. Batayiye ki aap nominee hain, joint account ke survivor hain, ya naabalig nominee ke guardian. Mrityu ki tareekh likhiye, ya jab se woh laapata hain.", hi: "अपना नाम लिखिए। बताइए कि आप नॉमिनी हैं, संयुक्त खाते के उत्तरजीवी हैं, या नाबालिग नॉमिनी के अभिभावक। मृत्यु की तारीख़ लिखिए, या जबसे वे लापता हैं।"}
+
+  - id: f1.death_info
+    seq: 4
+    fill: hand
+    label: {en: "Section 2 (a) and (b): the death", hinglish: "Section 2 (a) aur (b): mrityu ki jaankari", hi: "भाग 2 (a) और (b): मृत्यु की जानकारी"}
+    explain: {en: "Write the date and place of death. Then write the number printed on the death certificate, its date, and the office that issued it. Attach a copy, and show the original to the bank.", hinglish: "Mrityu ki tareekh aur jagah likhiye. Phir death certificate par chhapa number, uski tareekh, aur jis office ne diya woh likhiye. Copy lagaiye, aur original bank ko dikhaiye.", hi: "मृत्यु की तारीख़ और जगह लिखिए। फिर मृत्यु प्रमाण पत्र पर छपा नंबर, उसकी तारीख़, और जिस दफ़्तर ने दिया वह लिखिए। प्रति लगाइए, और मूल प्रति बैंक को दिखाइए।"}
+
+  - id: f1.person_info
+    seq: 5
+    fill: hand
+    label: {en: "Section 2 (c), (d), (e): the person who died", hinglish: "Section 2 (c), (d), (e): jinki mrityu hui", hi: "भाग 2 (c), (d), (e): जिनकी मृत्यु हुई"}
+    explain: {en: "Write their age on the date of death, whether they were married, unmarried, or a widow or widower, and their address with city or district, PIN code, state and country.", hinglish: "Mrityu ke din unki umar, woh shaadi-shuda, kunwaare, ya vidhwa/vidhur the, aur unka pata, shehar ya zila, PIN code, rajya aur desh ke saath likhiye.", hi: "मृत्यु के दिन उनकी उम्र, वे विवाहित, अविवाहित, या विधवा/विधुर थे, और उनका पता, शहर या ज़िला, पिन कोड, राज्य और देश के साथ लिखिए।"}
+
+  - id: f1.claim_details
+    seq: 6
+    fill: hand
+    label: {en: "Section 3: what you are claiming", hinglish: "Section 3: aap kya claim kar rahe hain", hi: "भाग 3: आप क्या दावा कर रहे हैं"}
+    explain: {en: "List each deposit account: its type (savings, current or term deposit), the account number, the amount and, for a term deposit, the maturity date. For a locker, write the locker number and how it was held. For safe custody, write the receipt number. Copy these from the passbook or receipt, at the branch.", hinglish: "Har deposit account likhiye: uska type (savings, current ya term deposit), account number, raashi, aur term deposit ho to maturity ki tareekh. Locker ke liye locker number aur woh kaise liya gaya tha. Safe custody ke liye receipt number. Yeh sab branch mein passbook ya receipt dekhkar utariye.", hi: "हर जमा खाता लिखिए: उसका प्रकार (बचत, चालू या सावधि जमा), खाता नंबर, राशि, और सावधि जमा हो तो परिपक्वता की तारीख़। लॉकर के लिए लॉकर नंबर और वह कैसे लिया गया था। सुरक्षित अभिरक्षा के लिए रसीद नंबर। यह सब शाखा में पासबुक या रसीद देखकर उतारिए।"}
+
+  - id: f1.pay_to
+    seq: 7
+    fill: hand
+    label: {en: "Section 4.1: where the money should go", hinglish: "Section 4.1: paisa kahan jaana chahiye", hi: "भाग 4.1: पैसा कहाँ जाना चाहिए"}
+    explain: {en: "Write your name, address, mobile number and email. Then write the details of your own bank account for the transfer: bank name, account type, account number and IFSC code. Never write a PIN or password.", hinglish: "Apna naam, pata, mobile number aur email likhiye. Phir transfer ke liye apne bank account ki details: bank ka naam, account type, account number aur IFSC code. PIN ya password kabhi na likhiye.", hi: "अपना नाम, पता, मोबाइल नंबर और ईमेल लिखिए। फिर ट्रांसफ़र के लिए अपने बैंक खाते का ब्योरा: बैंक का नाम, खाते का प्रकार, खाता नंबर और IFSC कोड। पिन या पासवर्ड कभी न लिखिए।"}
+
+  - id: f1.release_to
+    seq: 8
+    fill: hand
+    label: {en: "Section 4.2: who receives locker contents or articles", hinglish: "Section 4.2: locker ka saaman kisko milega", hi: "भाग 4.2: लॉकर का सामान किसे मिलेगा"}
+    explain: {en: "Fill this only for a locker or safe custody. Write the name, address, mobile and email of the person who will receive the contents. Otherwise leave it empty.", hinglish: "Yeh sirf locker ya safe custody ke liye bharein. Jise saaman milega uska naam, pata, mobile aur email likhiye. Warna khaali chhodiye.", hi: "यह सिर्फ़ लॉकर या सुरक्षित अभिरक्षा के लिए भरें। जिसे सामान मिलेगा उसका नाम, पता, मोबाइल और ईमेल लिखिए। वरना खाली छोड़िए।"}
+
+  - id: f1.minor
+    seq: 9
+    fill: hand
+    label: {en: "Section 4.3: if the nominee is a minor", hinglish: "Section 4.3: agar nominee naabalig hai", hi: "भाग 4.3: अगर नॉमिनी नाबालिग है"}
+    explain: {en: "Fill this only if the nominee is under 18. Write the minor's name and date of birth, and the guardian's name, relationship, address, mobile and email. Otherwise leave it empty.", hinglish: "Yeh sirf tab bharein jab nominee 18 saal se kam ka ho. Naabalig ka naam aur janm tithi, aur guardian ka naam, rishta, pata, mobile aur email likhiye. Warna khaali chhodiye.", hi: "यह सिर्फ़ तब भरें जब नॉमिनी 18 साल से कम का हो। नाबालिग का नाम और जन्म तिथि, और अभिभावक का नाम, रिश्ता, पता, मोबाइल और ईमेल लिखिए। वरना खाली छोड़िए।"}
+
+  - id: f1.promises
+    seq: 10
+    fill: hand
+    confirm: true
+    label: {en: "Section 5: your three promises", hinglish: "Section 5: aapke teen vaade", hi: "भाग 5: आपके तीन वादे"}
+    explain: {en: "Read these before you sign. (i) You hold the money as a trustee for the rightful heirs. (ii) The account is not in dispute and no court order stops payment. (iii) The bank may deduct any dues the person owed it. Ask the branch if a line is unclear.", hinglish: "Sign karne se pehle inhein padhiye. (i) Aap paisa sahi vaarison ke trustee ke roop mein rakhenge. (ii) Account par koi vivaad nahi hai aur payment rokne ka koi court order nahi hai. (iii) Bank apne baaki dues kaat sakta hai. Koi line samajh na aaye to branch se poochhiye.", hi: "हस्ताक्षर करने से पहले इन्हें पढ़िए। (i) आप पैसा सही वारिसों के ट्रस्टी के रूप में रखेंगे। (ii) खाते पर कोई विवाद नहीं है और भुगतान रोकने का कोई कोर्ट का आदेश नहीं है। (iii) बैंक अपने बकाया काट सकता है। कोई पंक्ति समझ न आए तो शाखा से पूछिए।"}
+
+  - id: f1.documents
+    seq: 11
+    fill: hand
+    label: {en: "Section 6: documents you attach", hinglish: "Section 6: jo documents aap lagate hain", hi: "भाग 6: जो दस्तावेज़ आप लगाते हैं"}
+    explain: {en: "Tick the death certificate (or, for a missing person, the police FIR and the non-traceable report) and your ID and address proof.", hinglish: "Death certificate par tick kijiye (ya laapata vyakti ke liye police FIR aur non-traceable report), aur apne ID aur address proof par.", hi: "मृत्यु प्रमाण पत्र पर टिक कीजिए (या लापता व्यक्ति के लिए पुलिस FIR और अप्राप्य रिपोर्ट), और अपने पहचान व पते के प्रमाण पर।"}
+
+  - id: f1.truth
+    seq: 12
+    fill: hand
+    label: {en: "Section 7: the facts are true", hinglish: "Section 7: baatein sach hain", hi: "भाग 7: बातें सच हैं"}
+    explain: {en: "This line says that everything you wrote is true. Read it before you sign.", hinglish: "Yeh line kehti hai ki aapne jo likha woh sab sach hai. Sign karne se pehle ise padhiye.", hi: "यह पंक्ति कहती है कि आपने जो लिखा वह सब सच है। हस्ताक्षर करने से पहले इसे पढ़िए।"}
+
+  - id: f1.signature
+    seq: 13
+    fill: hand
+    confirm: true
+    label: {en: "Section 8: your signature", hinglish: "Section 8: aapka sign", hi: "भाग 8: आपके हस्ताक्षर"}
+    explain: {en: "Write your name and sign in front of the bank staff. If you cannot sign, put your thumb impression in front of a witness known to the bank, who writes their name and address and signs.", hinglish: "Apna naam likhiye aur bank staff ke saamne sign kijiye. Agar sign nahi kar sakte, to bank ke jaane-pehchaane gawaah ke saamne angootha lagaiye; gawaah apna naam aur pata likhkar sign karta hai.", hi: "अपना नाम लिखिए और बैंक कर्मचारी के सामने हस्ताक्षर कीजिए। अगर हस्ताक्षर नहीं कर सकते, तो बैंक के जाने-पहचाने गवाह के सामने अँगूठा लगाइए; गवाह अपना नाम और पता लिखकर हस्ताक्षर करता है।"}
+
+  - id: f1.office
+    seq: 14
+    fill: office
+    label: {en: "For office use only", hinglish: "Sirf bank ke upyog ke liye", hi: "केवल बैंक के उपयोग के लिए"}
+    explain: {en: "This box is for the bank. You do not fill it.", hinglish: "Yeh dabba bank ke liye hai. Aapko ise nahi bharna.", hi: "यह डिब्बा बैंक के लिए है। आपको इसे नहीं भरना।"}

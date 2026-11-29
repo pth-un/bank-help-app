@@ -1,0 +1,179 @@
+- id: term.nominee
+  kind: term
+  tags: [COMMON]
+  aliases: ["nominee", "nomini", "nominated", "नॉमिनी", "नामित", "nominee kya hota hai", "nominee matlab"]
+  provenance: [{src: src.prd, loc: "glossary"}]
+  text:
+    en: "A nominee is the person the account holder named to receive the money after their death."
+    hinglish: "Nominee woh vyakti hai jise account holder ne apne baad paisa paane ke liye chuna hota hai."
+    hi: "नॉमिनी वह व्यक्ति है जिसे खाताधारक ने अपनी मृत्यु के बाद पैसा पाने के लिए चुना होता है।"
+
+- id: term.nomination_registered
+  kind: term
+  tags: [COMMON]
+  aliases: ["nomination registered", "registered nominee", "nominee darj", "nominee registered", "nomination", "नॉमिनी दर्ज", "कैसे पता नॉमिनी"]
+  provenance: [{src: src.prd, loc: "question hint"}]
+  text:
+    en: "Look on the passbook or the FD receipt. If it says 'Nomination Registered', a nominee is registered."
+    hinglish: "Passbook ya FD receipt par dekhiye. Agar 'Nomination Registered' likha hai, to nominee darj hai."
+    hi: "पासबुक या FD रसीद पर देखिए। अगर 'Nomination Registered' लिखा है, तो नॉमिनी दर्ज है।"
+
+- id: term.joint_account
+  kind: term
+  tags: [COMMON]
+  aliases: ["joint account", "joint", "sanyukt khata", "संयुक्त खाता", "जॉइंट अकाउंट", "joint khata"]
+  provenance: [{src: src.prd, loc: "glossary"}]
+  text:
+    en: "A joint account is an account held by two or more people."
+    hinglish: "Joint account woh account hai jo do ya zyada logon ke naam par hota hai."
+    hi: "संयुक्त खाता वह खाता है जो दो या ज़्यादा लोगों के नाम पर होता है।"
+
+- id: term.survivor
+  kind: term
+  tags: [COMMON]
+  aliases: ["survivor", "surviving holder", "jeevit holder", "bacha hua holder", "उत्तरजीवी", "जीवित खाताधारक"]
+  provenance: [{src: src.prd, loc: "glossary"}]
+  text:
+    en: "The survivor is the account holder who is still alive after another holder has died."
+    hinglish: "Survivor woh account holder hai jo doosre holder ki mrityu ke baad jeevit hai."
+    hi: "उत्तरजीवी वह खाताधारक है जो दूसरे खाताधारक की मृत्यु के बाद जीवित है।"
+
+- id: term.legal_heir
+  kind: term
+  tags: [COMMON]
+  aliases: ["legal heir", "legal heirs", "vaaris", "varis", "warish", "waris", "kanooni vaaris", "heir", "वारिस", "कानूनी वारिस", "legal heir kya hota hai"]
+  provenance: [{src: src.prd, loc: "glossary"}]
+  text:
+    en: "A legal heir is a person who inherits under the law, when there is no will and no nominee."
+    hinglish: "Legal heir woh vyakti hai jise kanoon ke hisaab se property milti hai, jab koi will aur nominee nahi hota."
+    hi: "कानूनी वारिस वह व्यक्ति है जिसे कानून के हिसाब से संपत्ति मिलती है, जब कोई वसीयत और नॉमिनी नहीं होता।"
+
+- id: term.will
+  kind: term
+  tags: [COMMON]
+  aliases: ["will", "vasiyat", "wasiyat", "vasiyatnama", "वसीयत", "वसीयतनामा", "will matlab", "will kya hota hai", "will ka matlab"]
+  provenance: [{src: src.prd, loc: "glossary"}]
+  text:
+    en: "A will (vasiyat) is a written instruction about who gets the property."
+    hinglish: "Will (vasiyat) ek likhi hui hidayat hai ki property kise milegi."
+    hi: "वसीयत एक लिखित निर्देश है कि संपत्ति किसे मिलेगी।"
+
+- id: term.dispute
+  kind: term
+  tags: [COMMON]
+  aliases: ["dispute", "jhagda", "vivad", "vivaad", "ladai", "विवाद", "झगड़ा", "dispute matlab", "dispute kya hota hai"]
+  provenance: [{src: src.prd, loc: "glossary"}]
+  text:
+    en: "A dispute is a disagreement between people who claim the same money."
+    hinglish: "Dispute matlab un logon ke beech jhagda jo ek hi paise par haq jatate hain."
+    hi: "विवाद का मतलब उन लोगों के बीच झगड़ा जो एक ही पैसे पर हक़ जताते हैं।"
+
+- id: term.court_order
+  kind: term
+  tags: [COMMON]
+  aliases: ["court order", "court ka order", "adalat ka aadesh", "stay order", "कोर्ट का आदेश", "अदालत का आदेश", "court order matlab"]
+  provenance: [{src: src.prd, loc: "glossary"}]
+  text:
+    en: "A court order is a written decision from a court. For example, it can stop the bank from paying."
+    hinglish: "Court order court ka likha hua faisla hota hai. Jaise, woh bank ko paisa dene se rok sakta hai."
+    hi: "कोर्ट का आदेश कोर्ट का लिखित फ़ैसला होता है। जैसे, वह बैंक को पैसा देने से रोक सकता है।"
+
+- id: term.indemnity_bond
+  kind: term
+  tags: [COMMON]
+  aliases: ["indemnity bond", "indemnity", "bond", "kshatipurti", "बॉन्ड", "क्षतिपूर्ति", "bond kya hota hai", "indemnity matlab"]
+  provenance: [{src: src.prd, loc: "glossary"}]
+  text:
+    en: "An indemnity bond is a promise that protects the bank if another heir claims the money later."
+    hinglish: "Indemnity bond ek vaada hai jo bank ko bachata hai, agar baad mein koi aur vaaris paise par claim kare."
+    hi: "क्षतिपूर्ति बॉन्ड एक वादा है जो बैंक को बचाता है, अगर बाद में कोई और वारिस पैसे पर दावा करे।"
+
+- id: term.succession_certificate
+  kind: term
+  tags: [COMMON]
+  aliases: ["succession certificate", "succession", "uttaradhikar", "सक्सेशन सर्टिफिकेट", "उत्तराधिकार प्रमाण पत्र", "succession kya hota hai"]
+  provenance: [{src: src.prd, loc: "glossary"}]
+  text:
+    en: "A succession certificate is a court paper that names the legal heirs. Above the limit, the bank may ask for it. For a registered nominee the bank must not ask for it."
+    hinglish: "Succession certificate court ka kaagaz hai jo legal heir ke naam batata hai. Limit se upar bank ise maang sakta hai. Registered nominee se bank ko ise nahi maangna chahiye."
+    hi: "उत्तराधिकार प्रमाण पत्र कोर्ट का कागज़ है जो कानूनी वारिसों के नाम बताता है। सीमा से ऊपर बैंक इसे माँग सकता है। रजिस्टर्ड नॉमिनी से बैंक को इसे नहीं माँगना चाहिए।"
+
+- id: term.legal_heir_certificate
+  kind: term
+  tags: [COMMON]
+  aliases: ["legal heir certificate", "heir certificate", "vaaris praman patra", "वारिस प्रमाण पत्र", "वारिस सर्टिफिकेट"]
+  provenance: [{src: src.prd, loc: "glossary"}]
+  text:
+    en: "A legal heir certificate is a paper from the competent authority that names the legal heirs."
+    hinglish: "Legal heir certificate sakshaam adhikari ka kaagaz hai jo legal heir ke naam batata hai."
+    hi: "कानूनी वारिस प्रमाण पत्र सक्षम अधिकारी का कागज़ है जो कानूनी वारिसों के नाम बताता है।"
+
+- id: term.no_objection_letter
+  kind: term
+  tags: [COMMON]
+  aliases: ["no objection letter", "no-objection", "noc", "anapatti patra", "अनापत्ति पत्र", "no objection kya hota hai"]
+  provenance: [{src: src.prd, loc: "glossary"}]
+  text:
+    en: "A no-objection letter is a signed letter from other legal heirs saying they do not object to your claim."
+    hinglish: "No-objection letter doosre vaarison ka sign kiya hua patra hai jisme likha hota hai ki unhein aapke claim par aapatti nahi."
+    hi: "अनापत्ति पत्र दूसरे वारिसों का हस्ताक्षर किया हुआ पत्र है जिसमें लिखा होता है कि उन्हें आपके दावे पर आपत्ति नहीं।"
+
+- id: term.ovd
+  kind: term
+  tags: [COMMON]
+  aliases: ["ovd", "officially valid document", "id proof", "address proof", "pehchaan patra", "पहचान पत्र", "ओवीडी"]
+  provenance: [{src: src.prd, loc: "glossary"}]
+  text:
+    en: "OVD means officially valid document: an ID that shows your identity and address, like a passport or a driving licence."
+    hinglish: "OVD ka matlab officially valid document: aisa ID jo aapki pehchaan aur address dikhaye, jaise passport ya driving licence."
+    hi: "OVD का मतलब आधिकारिक रूप से मान्य दस्तावेज़: ऐसा पहचान पत्र जो आपकी पहचान और पता दिखाए, जैसे पासपोर्ट या ड्राइविंग लाइसेंस।"
+
+- id: term.trustee
+  kind: term
+  tags: [COMMON]
+  aliases: ["trustee", "trust", "trustee kya hota hai", "ट्रस्टी", "nyasi", "न्यासी"]
+  provenance: [{src: src.sbi_forms, loc: "Annex I-A section 5(i)"}]
+  text:
+    en: "A trustee holds money for the benefit of someone else. A nominee receives the money as a trustee for the legal heirs, so the heirs keep their rights."
+    hinglish: "Trustee woh hai jo paisa kisi aur ke fayde ke liye rakhta hai. Nominee paisa legal heir ke trustee ke roop mein leta hai, isliye vaarison ke adhikar bane rehte hain."
+    hi: "ट्रस्टी वह है जो पैसा किसी और के फ़ायदे के लिए रखता है। नॉमिनी पैसा कानूनी वारिसों के ट्रस्टी के रूप में लेता है, इसलिए वारिसों के अधिकार बने रहते हैं।"
+
+- id: term.survivorship
+  kind: term
+  tags: [COMMON]
+  aliases: ["survivorship", "survivorship clause", "either or survivor", "either or survivor kya hai", "former or survivor", "e or s", "jeevit holder", "उत्तरजीविता", "सर्वाइवर"]
+  provenance: [{src: src.rbi_rbc, loc: "para 4 definition of survivorship clause"}]
+  text:
+    en: "A joint account has a survivorship clause when it says 'either or survivor' or 'former or survivor'. Then the remaining holder is paid when the other holder dies. Look for these words on the passbook or the account opening form."
+    hinglish: "Joint account mein survivorship clause tab hota hai jab usmein 'either or survivor' ya 'former or survivor' likha ho. Tab ek holder ki mrityu par bacha hua holder paisa paata hai. Passbook ya account kholne ke form par yeh shabd dekhiye."
+    hi: "संयुक्त खाते में उत्तरजीविता खंड तब होता है जब उसमें 'either or survivor' या 'former or survivor' लिखा हो। तब एक खाताधारक की मृत्यु पर बचा हुआ खाताधारक पैसा पाता है। पासबुक या खाता खोलने के फ़ॉर्म पर ये शब्द देखिए।"
+
+- id: term.probate
+  kind: term
+  tags: [COMMON]
+  aliases: ["probate", "letter of administration", "probate kya hota hai", "loa", "प्रोबेट", "लेटर ऑफ एडमिनिस्ट्रेशन"]
+  provenance: [{src: src.prd, loc: "glossary"}]
+  text:
+    en: "Probate is a court's confirmation that a Will is genuine. A letter of administration is a court paper that lets someone deal with a person's property when there is no executor named in a Will."
+    hinglish: "Probate court ki taraf se yeh pushti hai ki Will asli hai. Letter of administration court ka kaagaz hai jo kisi ko vyakti ki sampatti sambhalne ka adhikar deta hai jab Will mein koi executor na ho."
+    hi: "प्रोबेट कोर्ट की ओर से यह पुष्टि है कि वसीयत असली है। लेटर ऑफ़ एडमिनिस्ट्रेशन कोर्ट का कागज़ है जो किसी को व्यक्ति की संपत्ति संभालने का अधिकार देता है जब वसीयत में कोई निष्पादक (executor) न हो।"
+
+- id: term.threshold
+  kind: term
+  tags: [COMMON]
+  aliases: ["threshold", "limit", "15 lakh limit", "limit kya hai", "सीमा", "थ्रेशोल्ड"]
+  provenance: [{src: src.rbi_rbc, loc: "para 283(3)"}]
+  text:
+    en: "The limit is the amount below which the simplified route applies. It is ₹15 lakh, or higher if the bank sets a higher figure. The interest up to the date of the claim counts."
+    hinglish: "Limit woh raashi hai jiske neeche aasaan raasta lagu hota hai. Yeh ₹15 lakh hai, ya usse zyada agar bank zyada tay kare. Claim ki tareekh tak ka byaj gina jaata hai."
+    hi: "सीमा वह राशि है जिसके नीचे आसान रास्ता लागू होता है। यह ₹15 लाख है, या उससे ज़्यादा अगर बैंक ज़्यादा तय करे। दावे की तारीख़ तक का ब्याज गिना जाता है।"
+
+- id: term.locker_inventory
+  kind: term
+  tags: [COMMON]
+  aliases: ["inventory", "locker inventory", "inventory kya hai", "सूची", "इन्वेंट्री"]
+  provenance: [{src: src.rbi_rbc, loc: "para 305"}]
+  text:
+    en: "An inventory is a written list of everything in the locker, made when it is opened in front of you, two independent witnesses and bank staff."
+    hinglish: "Inventory locker ki har cheez ki likhit list hai, jo tab banti hai jab locker aapke, do independent gawaahon aur bank staff ke saamne khola jaata hai."
+    hi: "इन्वेंट्री लॉकर की हर चीज़ की लिखित सूची है, जो तब बनती है जब लॉकर आपके, दो स्वतंत्र गवाहों और बैंक स्टाफ़ के सामने खोला जाता है।"

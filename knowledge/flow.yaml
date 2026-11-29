@@ -1,0 +1,48 @@
+# Order of questions. A step is asked only when its `when` is true and the slot is not yet answered.
+# `path` (nominee | heir | handoff) and `route` are worked out by the engine from the answers (engine.py).
+steps:
+  - {slot: topic}
+  - {slot: bank}
+  - slot: role
+    when: {slot: topic, in: [deposit, locker]}
+  - slot: nominee_registered
+    when: {slot: role, eq: nominee}
+  - slot: survivorship
+    when: {slot: role, eq: survivor}
+  - slot: nominee_exists
+    when: {slot: role, eq: heir}
+  - slot: nominee_alive
+    when:
+      all:
+        - {slot: role, eq: heir}
+        - {slot: nominee_exists, eq: "yes"}
+  - slot: conflict
+    when: {slot: path, in: [nominee, heir]}
+  - slot: will_exists
+    when:
+      all:
+        - {slot: path, eq: heir}
+        - {slot: conflict, eq: none}
+  - slot: amount_under_limit
+    when:
+      all:
+        - {slot: topic, eq: deposit}
+        - {slot: path, eq: heir}
+        - {slot: conflict, eq: none}
+        - {slot: will_exists, eq: "no"}
+  - slot: docs_acknowledged
+    when: {slot: topic, eq: delayed}
+  - slot: delay_over_15
+    when:
+      all:
+        - {slot: topic, eq: delayed}
+        - {slot: docs_acknowledged, eq: "yes"}
+
+decisions:
+  - {id: H_NOMINEE_ALIVE, if: {slot: path, eq: handoff}, atom: handoff.nominee_alive}
+  - {id: H_COURT_ORDER, if: {slot: conflict, eq: court_order}, atom: handoff.court_order}
+
+unsure_limit: 2
+unsure_atom: amber.unsure
+user_handoff_atom: handoff.user_request
+stuck_atom: handoff.stuck

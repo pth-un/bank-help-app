@@ -1,0 +1,101 @@
+slots:
+  topic:
+    values: [deposit, locker, delayed]
+    meaning: "What the user needs. deposit: money in a bank account, fixed deposit or other deposit of a person who died. locker: a safe deposit locker or safe custody articles of a person who died. delayed: a claim was already submitted and the bank is taking too long."
+    ask:
+      en: "What do you need help with?"
+      hinglish: "Aapko kis cheez mein madad chahiye?"
+      hi: "आपको किस चीज़ में मदद चाहिए?"
+  bank:
+    values: [SBI, other]
+    meaning: "Which bank holds the account: SBI, or other for any other bank. Record it ONLY if the user named a bank or said another bank. Never guess it."
+    evidence_pattern: "sbi|state bank|एसबीआई|hdfc|icici|axis|pnb|punjab|canara|baroda|union|kotak|idbi|indusind|yes bank|bank of india|central bank|एचडीएफसी|आईसीआईसीआई|पीएनबी|कैनरा|doosra|dusra|another|other|दूसरा|अन्य"
+    ask_markers: ["bank", "बैंक"]
+    ask:
+      en: "Which bank is it in?"
+      hinglish: "Yeh kis bank mein hai?"
+      hi: "यह किस बैंक में है?"
+  role:
+    values: [nominee, survivor, heir]
+    meaning: "Who is claiming. nominee: the person named by the account holder as nominee. survivor: the remaining holder of a joint account. heir: a family member or legal heir when nobody is claiming as nominee. If the user says 'I am the nominee' record nominee."
+    ask_markers: ["kaun", "who", "parivar", "family", "joint", "survivor", "कौन", "परिवार", "संयुक्त"]
+    ask:
+      en: "Who are you in this claim: the nominee, the other holder of a joint account, or a family member?"
+      hinglish: "Is claim mein aap kaun hain: nominee, joint account ke doosre holder, ya parivaar ke sadasya?"
+      hi: "इस क्लेम में आप कौन हैं: नॉमिनी, संयुक्त खाते के दूसरे खाताधारक, या परिवार के सदस्य?"
+  nominee_registered:
+    values: ["yes", "no", "unsure"]
+    meaning: "Whether the user's own name is registered as nominee on the account."
+    hint_atom: term.nomination_registered
+    ask_markers: ["registered", "darj", "दर्ज", "nomination"]
+    ask:
+      en: "Is your name registered as nominee on the account?"
+      hinglish: "Kya account mein nominee ke roop mein aapka naam darj hai?"
+      hi: "क्या खाते में नॉमिनी के रूप में आपका नाम दर्ज है?"
+  survivorship:
+    values: ["yes", "no", "unsure"]
+    meaning: "Whether the joint account has a survivorship instruction, such as 'either or survivor' or 'former or survivor'."
+    hint_atom: term.survivorship
+    ask_markers: ["survivor", "survivorship", "either", "उत्तरजीवी", "जीवित"]
+    ask:
+      en: "Is it a joint account with 'either or survivor' (survivorship)?"
+      hinglish: "Kya yeh 'either or survivor' (survivorship) wala joint account hai?"
+      hi: "क्या यह 'either or survivor' (उत्तरजीविता) वाला संयुक्त खाता है?"
+  nominee_exists:
+    values: ["yes", "no", "unsure"]
+    meaning: "Whether any nominee was registered on the account of the person who died."
+    hint_atom: term.nomination_registered
+    ask_markers: ["nominee", "नॉमिनी"]
+    ask:
+      en: "Was any nominee registered on the account?"
+      hinglish: "Kya account mein koi nominee darj tha?"
+      hi: "क्या खाते में कोई नॉमिनी दर्ज था?"
+  nominee_alive:
+    values: ["yes", "no"]
+    meaning: "Whether the registered nominee is still alive."
+    ask_markers: ["jeevit", "zinda", "alive", "जीवित", "जिंदा"]
+    ask:
+      en: "Is that nominee still alive?"
+      hinglish: "Kya woh nominee abhi jeevit hain?"
+      hi: "क्या वह नॉमिनी अभी जीवित हैं?"
+  conflict:
+    values: [none, court_order, heirs_dispute]
+    meaning: "Whether anything blocks or contests the claim. none: neither. court_order: a court order stops payment. heirs_dispute: family members disagree or more than one person claims."
+    ask_markers: ["court", "order", "jhagda", "dispute", "disagree", "कोर्ट", "विवाद", "सहमति"]
+    ask:
+      en: "Is there a court order stopping payment, or do family members disagree about this money?"
+      hinglish: "Kya payment rokne ka court order hai, ya is paise par parivaar mein sahmati nahi hai?"
+      hi: "क्या भुगतान रोकने का कोर्ट का आदेश है, या इस पैसे पर परिवार में सहमति नहीं है?"
+  will_exists:
+    values: ["yes", "no", "unsure"]
+    meaning: "Whether the person who died left a will."
+    hint_atom: term.will
+    ask_markers: ["will", "vasiyat", "वसीयत"]
+    ask:
+      en: "Did the person leave a will (vasiyat)?"
+      hinglish: "Kya unhone koi will (vasiyat) chhodi thi?"
+      hi: "क्या उन्होंने कोई वसीयत छोड़ी थी?"
+  amount_under_limit:
+    values: ["yes", "no", "unsure"]
+    meaning: "Whether the total amount, with interest up to today, is under 15 lakh rupees."
+    ask_markers: ["lakh", "15", "limit", "raashi", "लाख", "राशि", "सीमा"]
+    ask:
+      en: "Is the total amount, with interest, under 15 lakh rupees?"
+      hinglish: "Kya byaj milakar kul raashi 15 lakh rupaye se kam hai?"
+      hi: "क्या ब्याज मिलाकर कुल राशि 15 लाख रुपये से कम है?"
+  docs_acknowledged:
+    values: ["yes", "no"]
+    meaning: "Whether the bank gave a written acknowledgement that it has received all the documents."
+    ask_markers: ["acknowledg", "pavti", "rasid", "receipt", "पावती", "लिखित"]
+    ask:
+      en: "Did the bank give you a written acknowledgement that it has all your documents?"
+      hinglish: "Kya bank ne likhit pavti di ki uske paas aapke saare documents aa gaye hain?"
+      hi: "क्या बैंक ने लिखित पावती दी कि उसके पास आपके सारे दस्तावेज़ आ गए हैं?"
+  delay_over_15:
+    values: ["yes", "no"]
+    meaning: "Whether more than 15 days have passed since all documents were received."
+    ask_markers: ["15", "din", "days", "दिन"]
+    ask:
+      en: "Have more than 15 days passed since all your documents were received?"
+      hinglish: "Kya aapke saare documents milne ke baad 15 din se zyada ho gaye hain?"
+      hi: "क्या आपके सारे दस्तावेज़ मिलने के बाद 15 दिन से ज़्यादा हो गए हैं?"

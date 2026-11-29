@@ -1,0 +1,37 @@
+# Fixed list of topic words for coverage-gap logging. Up to three matched words are logged, else "other".
+decline_words:
+  balance: ["balance", "baki", "बैलेंस", "शेष"]
+  transaction: ["transaction", "transfer", "send money", "पैसे भेज", "ट्रांसफर"]
+  statement: ["statement", "स्टेटमेंट"]
+  password: ["password", "पासवर्ड"]
+  pin: ["pin", "पिन"]
+  otp: ["otp", "ओटीपी"]
+topic_words:
+  - ghar
+  - address
+  - loan
+  - passbook
+  - fd
+  - cheque
+  - insurance
+  - pension
+  - kyc
+  - aadhaar
+  - pan
+  - atm
+  - card
+  - interest
+  - locker
+  - gold
+  - upi
+  - will
+  - property
+  - ghar
+  - लोन
+  - बीमा
+  - पेंशन
+  - पासबुक
+  - चेक
+  - आधार
+  - लॉकर
+  - ब्याज

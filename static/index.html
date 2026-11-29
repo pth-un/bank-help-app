@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bank Saathi</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="bar">
+      <div class="brand">Bank Saathi</div>
+      <div class="bar-actions">
+        <button id="voice-pill" class="pill" type="button" aria-pressed="false"><span class="dot"></span><span id="voice-pill-text"></span></button>
+        <button id="menu-btn" class="icon-btn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+        </button>
+      </div>
+      <div id="menu" class="menu" hidden>
+        <p class="menu-label" id="menu-lang-label"></p>
+        <div class="menu-langs">
+          <button class="menu-lang" data-lang="hi" lang="hi">हिन्दी</button>
+          <button class="menu-lang" data-lang="en" lang="en">English</button>
+          <button class="menu-lang" data-lang="hinglish" lang="en">Hinglish</button>
+        </div>
+        <button id="menu-restart" class="menu-item" type="button"></button>
+        <p class="tiny" id="voice-privacy"></p>
+        <p class="tiny"><span id="mode-badge" class="badge"></span> <span id="draft-notice"></span></p>
+      </div>
+    </header>
+
+    <main id="chat" role="log" aria-live="polite"></main>
+
+    <section id="dock">
+      <div id="chips" class="chips-row"></div>
+      <div id="status" class="status-line" aria-live="polite"></div>
+      <form id="composer" autocomplete="off">
+        <input id="typed" type="text" autocomplete="off" enterkeyhint="send">
+        <button id="mic" class="mic" type="button">
+          <svg class="i-mic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          <svg class="i-stop" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+        </button>
+        <button id="send" class="send" type="submit">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+      <p id="privacy" class="tiny"></p>
+    </section>
+
+    <div id="gate" class="gate" hidden></div>
+  </div>
+
+  <section id="print-area" aria-hidden="true"></section>
+  <script src="/static/app.js"></script>
+</body>
+</html>

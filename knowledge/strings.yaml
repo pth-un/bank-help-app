@@ -1,0 +1,144 @@
+ui:
+  tagline: {en: "Banking help, in your own words.", hinglish: "Bank ka kaam, apni bhasha mein.", hi: "बैंक का काम, अपनी भाषा में।"}
+  speak_btn: {en: "Tap and speak", hinglish: "Dabaiye aur boliye", hi: "दबाइए और बोलिए"}
+  listening: {en: "Listening… speak now", hinglish: "Sun raha hoon… boliye", hi: "सुन रहा हूँ… बोलिए"}
+  listening_stop: {en: "Tap again when you are done", hinglish: "Bolne ke baad phir dabaiye", hi: "बोलने के बाद फिर दबाइए"}
+  or_choose: {en: "Or choose one", hinglish: "Ya inmein se chuniye", hi: "या इनमें से चुनिए"}
+  sit_nominee_claim: {en: "Claim as a nominee", hinglish: "Nominee ke roop mein paisa lena", hi: "नॉमिनी के रूप में पैसा लेना"}
+  sit_joint_account: {en: "Joint account after a death", hinglish: "Joint account, ek holder ki mrityu ke baad", hi: "संयुक्त खाता, एक खाताधारक की मृत्यु के बाद"}
+  sit_legal_heir: {en: "Claim as a legal heir (no nominee)", hinglish: "Legal heir ke roop mein (nominee nahi hai)", hi: "कानूनी वारिस के रूप में (नॉमिनी नहीं है)"}
+  type_instead: {en: "I would rather type", hinglish: "Likhkar batana hai", hi: "लिखकर बताना है"}
+  type_placeholder: {en: "Type here", hinglish: "Yahan likhiye", hi: "यहाँ लिखिए"}
+  send: {en: "Send", hinglish: "Bhejiye", hi: "भेजिए"}
+  hear_again: {en: "Hear again", hinglish: "Phir se suniye", hi: "फिर से सुनिए"}
+  voice_on: {en: "Voice: on", hinglish: "Awaaz: chalu", hi: "आवाज़: चालू"}
+  voice_off: {en: "Voice: off", hinglish: "Awaaz: band", hi: "आवाज़: बंद"}
+  back: {en: "Go back", hinglish: "Wapas jaiye", hi: "वापस जाइए"}
+  restart: {en: "Start again", hinglish: "Shuru se", hi: "शुरू से"}
+  thinking: {en: "One moment…", hinglish: "Ek minute…", hi: "एक मिनट…"}
+  what_to_bring: {en: "What to bring", hinglish: "Kya laana hai", hi: "क्या लाना है"}
+  bring_if_have: {en: "Bring if you have", hinglish: "Ho to laayiye", hi: "हो तो लाइए"}
+  forms_title: {en: "Form to fill at the branch", hinglish: "Branch mein bharne ka form", hi: "शाखा में भरने का फ़ॉर्म"}
+  walk_form: {en: "Explain the form to me", hinglish: "Form samjhaiye", hi: "फ़ॉर्म समझाइए"}
+  print: {en: "Print summary", hinglish: "Summary print kijiye", hi: "सारांश प्रिंट कीजिए"}
+  talk_person: {en: "Talk to a person", hinglish: "Insaan se baat kijiye", hi: "किसी व्यक्ति से बात कीजिए"}
+  next: {en: "Next", hinglish: "Aage", hi: "आगे"}
+  repeat: {en: "Repeat", hinglish: "Dobara", hi: "दोबारा"}
+  stop: {en: "Stop", hinglish: "Band kijiye", hi: "बंद कीजिए"}
+  ask_branch: {en: "Ask at branch", hinglish: "Branch mein poochhiye", hi: "शाखा में पूछिए"}
+  field_of: {en: "Field {i} of {n}", hinglish: "Field {i} / {n}", hi: "भाग {i} / {n}"}
+  hand_banner: {en: "This form is filled by hand at the branch. Nothing is typed here.", hinglish: "Yeh form branch mein haath se bharna hai. Yahan kuch type nahi karna hai.", hi: "यह फ़ॉर्म शाखा में हाथ से भरना है। यहाँ कुछ टाइप नहीं करना है।"}
+  confirm_branch: {en: "Confirm this at your branch.", hinglish: "Yeh branch se confirm karein.", hi: "यह शाखा से पक्का कर लें।"}
+  bank_part: {en: "This part is for the bank only.", hinglish: "Yeh hissa sirf bank ke liye hai.", hi: "यह हिस्सा सिर्फ़ बैंक के लिए है।"}
+  walk_note: {en: "This is only to explain. The bank's own form is the one that counts.", hinglish: "Yeh sirf samjhane ke liye hai. Bank ka form hi sahi hai.", hi: "यह सिर्फ़ समझाने के लिए है। बैंक का फ़ॉर्म ही सही है।"}
+  privacy: {en: "Never share your PIN, OTP or password here.", hinglish: "Yahan apna PIN, OTP ya password kabhi na batayein.", hi: "यहाँ अपना पिन, ओटीपी या पासवर्ड कभी न बताएँ।"}
+  voice_privacy: {en: "Your voice may be turned into text by your browser's speech service. The assistant's spoken replies are made by a cloud speech service (Microsoft by default), which receives only the reply text. This app does not save your voice.", hinglish: "Aapki awaaz aapke browser ki speech service shabd mein badal sakti hai. Assistant ke bole hue jawab ek cloud speech service (aam taur par Microsoft) banati hai, jise sirf jawab ka text milta hai. Yeh app awaaz save nahi karta.", hi: "आपकी आवाज़ आपके ब्राउज़र की स्पीच सर्विस शब्द में बदल सकती है। असिस्टेंट के बोले हुए जवाब एक क्लाउड स्पीच सर्विस (आमतौर पर Microsoft) बनाती है, जिसे सिर्फ़ जवाब का टेक्स्ट मिलता है। यह ऐप आवाज़ सेव नहीं करता।"}
+  verified_footer: {en: "Checked on 29 Nov 2026 against the RBI Directions (Section E) and SBI's guidelines and forms (revised 16 Dec 2025). Please confirm at your branch.", hinglish: "29 Nov 2026 ko RBI Directions (Section E) aur SBI ki guidelines aur forms (16 Dec 2025 ka sanskaran) se jaancha gaya. Kripya branch se confirm karein.", hi: "29 नवंबर 2026 को RBI निर्देश (धारा E) और SBI के दिशानिर्देश व फ़ॉर्म (16 दिसंबर 2025 का संस्करण) से जाँचा गया। कृपया शाखा से पक्का करें।"}
+  draft_notice: {en: "Hindi and Hinglish text is a machine-written draft. Please confirm important points at the branch.", hinglish: "Hindi aur Hinglish text machine se likha draft hai. Zaroori baatein branch se confirm karein.", hi: "हिंदी और हिंग्लिश पाठ मशीन से लिखा मसौदा है। ज़रूरी बातें शाखा से पक्का करें।"}
+  mode_basic: {en: "Basic mode: tap the buttons", hinglish: "Basic mode: buttons dabaiye", hi: "सरल मोड: बटन दबाइए"}
+  mode_agent: {en: "Assistant on", hinglish: "Assistant chalu", hi: "सहायक चालू"}
+  status_green: {en: "Answer", hinglish: "Jawab", hi: "जवाब"}
+  status_blue: {en: "Confirm at your branch", hinglish: "Branch se confirm karein", hi: "शाखा से पक्का करें"}
+  status_amber: {en: "I don't know", hinglish: "Mujhe nahi pata", hi: "मुझे नहीं पता"}
+  status_grey: {en: "I can't do this", hinglish: "Yeh main nahi kar sakta", hi: "यह मैं नहीं कर सकता"}
+  status_red: {en: "A person must help", hinglish: "Insaan ki madad zaroori hai", hi: "किसी व्यक्ति की मदद ज़रूरी है"}
+  print_now: {en: "Print now", hinglish: "Abhi print kijiye", hi: "अभी प्रिंट कीजिए"}
+  summary_title: {en: "Bank Saathi: Branch summary", hinglish: "Bank Saathi: Branch ke liye summary", hi: "बैंक साथी: शाखा के लिए सारांश"}
+  summary_docs: {en: "Documents to bring", hinglish: "Laane wale documents", hi: "लाने वाले दस्तावेज़"}
+  summary_forms: {en: "Forms", hinglish: "Forms", hi: "फ़ॉर्म"}
+  summary_confirm: {en: "Points to confirm at the branch", hinglish: "Branch mein confirm karne wali baatein", hi: "शाखा में पक्का करने वाली बातें"}
+  summary_situation: {en: "Situation", hinglish: "Situation", hi: "स्थिति"}
+  summary_bank: {en: "Bank", hinglish: "Bank", hi: "बैंक"}
+  summary_sources: {en: "Sources", hinglish: "Sources", hi: "स्रोत"}
+  summary_staff: {en: "This customer used Bank Saathi to review the documents and forms listed. Please help them.", hinglish: "Yeh customer Bank Saathi se yeh documents aur forms dekh kar aaye hain. Kripya madad kar dijiye.", hi: "यह ग्राहक बैंक साथी से ये दस्तावेज़ और फ़ॉर्म देखकर आए हैं। कृपया मदद कीजिए।"}
+  bank_sbi: {en: "SBI", hinglish: "SBI", hi: "SBI"}
+  bank_other: {en: "Another bank (confirm at your branch)", hinglish: "Doosra bank (branch se confirm karein)", hi: "दूसरा बैंक (शाखा से पक्का करें)"}
+  visit_title: {en: "Did your visit work?", hinglish: "Kya aapka branch jaana theek raha?", hi: "क्या आपका शाखा जाना ठीक रहा?"}
+  visit_optional: {en: "Optional. No name, no details are saved.", hinglish: "Zaroori nahi. Koi naam ya detail save nahi hoti.", hi: "ज़रूरी नहीं। कोई नाम या जानकारी सेव नहीं होती।"}
+  visit_done: {en: "Thank you.", hinglish: "Dhanyavaad.", hi: "धन्यवाद।"}
+  hands_off_title: {en: "Please go to the branch", hinglish: "Kripya branch jaaiye", hi: "कृपया शाखा जाइए"}
+  voice_unavailable: {en: "Voice is not available here. Please type or tap.", hinglish: "Yahan awaaz kaam nahi kar rahi. Likhiye ya dabaiye.", hi: "यहाँ आवाज़ काम नहीं कर रही। लिखिए या दबाइए।"}
+  optional_tag: {en: "If needed", hinglish: "Zaroorat ho to", hi: "ज़रूरत हो तो"}
+  you_said: {en: "You said", hinglish: "Aapne kaha", hi: "आपने कहा"}
+  not_yet: {en: "Not yet", hinglish: "Abhi nahi", hi: "अभी नहीं"}
+  reason_missing_document: {en: "A document was missing", hinglish: "Koi document kam tha", hi: "कोई दस्तावेज़ कम था"}
+  reason_unclear_form: {en: "The form was unclear", hinglish: "Form samajh nahi aaya", hi: "फ़ॉर्म समझ नहीं आया"}
+  reason_bank_said_another_visit: {en: "The bank said to come again", hinglish: "Bank ne dobara aane ko kaha", hi: "बैंक ने दोबारा आने को कहा"}
+  reason_other: {en: "Another reason", hinglish: "Koi aur kaaran", hi: "कोई और कारण"}
+  reason_not_sure: {en: "Not sure", hinglish: "Pata nahi", hi: "पता नहीं"}
+  n_items: {en: "{n} things", hinglish: "{n} cheezein", hi: "{n} चीज़ें"}
+  rules_heading: {en: "What the rules say", hinglish: "Niyam kya kehte hain", hi: "नियम क्या कहते हैं"}
+  hear_all: {en: "Read the list aloud", hinglish: "List padhkar sunaiye", hi: "सूची पढ़कर सुनाइए"}
+  mic_denied: {en: "The microphone is blocked. Please type or tap.", hinglish: "Microphone band hai. Likhiye ya dabaiye.", hi: "माइक्रोफ़ोन बंद है। लिखिए या दबाइए।"}
+  home: {en: "Home", hinglish: "Shuruaat", hi: "शुरुआत"}
+  mic_blocked: {en: "The microphone is blocked in this window. Open {url} in Chrome and allow the microphone, or type or tap instead.", hinglish: "Is window mein microphone band hai. {url} ko Chrome mein kholiye aur microphone allow kijiye, ya likhiye ya dabaiye.", hi: "इस विंडो में माइक्रोफ़ोन बंद है। {url} को Chrome में खोलिए और माइक्रोफ़ोन की अनुमति दीजिए, या लिखिए या दबाइए।"}
+  mic_unsupported: {en: "This browser cannot listen to your voice. Open {url} in Chrome or Edge, or type or tap instead.", hinglish: "Yeh browser aapki awaaz nahi sun sakta. {url} ko Chrome ya Edge mein kholiye, ya likhiye ya dabaiye.", hi: "यह ब्राउज़र आपकी आवाज़ नहीं सुन सकता। {url} को Chrome या Edge में खोलिए, या लिखिए या दबाइए।"}
+  mic_network: {en: "Your browser could not reach its speech service, even though you are online. Chrome uses Google's service, and Brave, Arc, a VPN or an ad blocker can block it. Try Google Chrome, or type or tap.", hinglish: "Aapka browser apni speech service tak nahi pahunch paya, internet chalu hone par bhi. Chrome Google ki service use karta hai; Brave, Arc, VPN ya ad blocker ise rok sakte hain. Google Chrome try kijiye, ya likhiye ya dabaiye.", hi: "आपका ब्राउज़र अपनी स्पीच सर्विस तक नहीं पहुँच पाया, इंटरनेट चालू होने पर भी। Chrome Google की सर्विस इस्तेमाल करता है; Brave, Arc, VPN या ad blocker इसे रोक सकते हैं। Google Chrome आज़माइए, या लिखिए या दबाइए।"}
+  mode_title: {en: "How would you like to talk?", hinglish: "Aap kaise baat karna chahenge?", hi: "आप कैसे बात करना चाहेंगे?"}
+  mode_voice: {en: "Talk to me", hinglish: "Bolkar baat karein", hi: "बोलकर बात करें"}
+  mode_voice_sub: {en: "I will speak, and listen to you", hinglish: "Main bolunga aur aapki sununga", hi: "मैं बोलूँगा और आपकी सुनूँगा"}
+  mode_type: {en: "Type or tap", hinglish: "Likhkar ya dabakar", hi: "लिखकर या दबाकर"}
+  mode_type_sub: {en: "Quiet, with buttons", hinglish: "Chupchap, buttons ke saath", hi: "चुपचाप, बटन के साथ"}
+  mode_hint: {en: "You can change this any time from the menu.", hinglish: "Aap ise kabhi bhi menu se badal sakte hain.", hi: "आप इसे कभी भी मेनू से बदल सकते हैं।"}
+  menu: {en: "Menu", hinglish: "Menu", hi: "मेनू"}
+  menu_language: {en: "Language", hinglish: "Bhasha", hi: "भाषा"}
+  chat_placeholder: {en: "Type here, or tap the microphone", hinglish: "Yahan likhiye, ya microphone dabaiye", hi: "यहाँ लिखिए, या माइक्रोफ़ोन दबाइए"}
+  status_listening: {en: "Listening… please speak", hinglish: "Sun raha hoon… boliye", hi: "सुन रहा हूँ… बोलिए"}
+  status_speaking: {en: "Speaking…", hinglish: "Bol raha hoon…", hi: "बोल रहा हूँ…"}
+  status_thinking: {en: "One moment…", hinglish: "Ek minute…", hi: "एक मिनट…"}
+  mic_label: {en: "Speak", hinglish: "Boliye", hi: "बोलिए"}
+  mic_stop_label: {en: "Done speaking", hinglish: "Bol diya", hi: "बोल दिया"}
+  send_label: {en: "Send", hinglish: "Bhejiye", hi: "भेजिए"}
+  hear_icon: {en: "Hear this", hinglish: "Yeh suniye", hi: "यह सुनिए"}
+  text_only_voice: {en: "I can speak my answers, but this window cannot listen to you. Please tap a button or type.", hinglish: "Main jawab bol sakta hoon, par yeh window aapki awaaz nahi sun sakta. Button dabaiye ya likhiye.", hi: "मैं जवाब बोल सकता हूँ, पर यह विंडो आपकी आवाज़ नहीं सुन सकती। बटन दबाइए या लिखिए।"}
+  tap_mic_hint: {en: "Tap the microphone when you want to speak.", hinglish: "Bolna ho to microphone dabaiye.", hi: "बोलना हो तो माइक्रोफ़ोन दबाइए।"}
+  counter_title: {en: "What to say at the counter", hinglish: "Counter par kya kahein", hi: "काउंटर पर क्या कहें"}
+  counter_english: {en: "In English, to show the staff", hinglish: "Staff ko dikhane ke liye English mein", hi: "स्टाफ़ को दिखाने के लिए अंग्रेज़ी में"}
+  counter_hear: {en: "Read it aloud", hinglish: "Padhkar sunaiye", hi: "पढ़कर सुनाइए"}
+  sources_title: {en: "Where this comes from", hinglish: "Yeh jaankari kahan se hai", hi: "यह जानकारी कहाँ से है"}
+  summary_counter: {en: "What to say at the counter", hinglish: "Counter par kya kahein", hi: "काउंटर पर क्या कहें"}
+  think_sbi: {en: "Checking your situation against SBI's guidance…", hinglish: "Aapki situation ko SBI ki guidance se jaanch raha hoon…", hi: "आपकी स्थिति को SBI के दिशानिर्देशों से जाँच रहा हूँ…"}
+  think_other: {en: "Checking your situation against RBI's rules…", hinglish: "Aapki situation ko RBI ke niyamon se jaanch raha hoon…", hi: "आपकी स्थिति को RBI के नियमों से जाँच रहा हूँ…"}
+  think_rules: {en: "Working out which route applies to you…", hinglish: "Dekh raha hoon ki aap par kaun sa raasta lagu hota hai…", hi: "देख रहा हूँ कि आप पर कौन सा रास्ता लागू होता है…"}
+  think_docs: {en: "Preparing your list and what to say at the counter…", hinglish: "Aapki list aur counter par kya kehna hai, taiyaar kar raha hoon…", hi: "आपकी सूची और काउंटर पर क्या कहना है, तैयार कर रहा हूँ…"}
+  think_delay: {en: "Checking the 15-day rule and the interest for delay…", hinglish: "15 din ka niyam aur der ka byaj jaanch raha hoon…", hi: "15 दिन का नियम और देरी का ब्याज जाँच रहा हूँ…"}
+  think_long: {en: "Still working on it. Thank you for waiting…", hinglish: "Abhi bhi kaam kar raha hoon. Intezaar ke liye dhanyavaad…", hi: "अभी भी काम कर रहा हूँ। इंतज़ार के लिए धन्यवाद…"}
+  mode_guided: {en: "Guided mode (no AI)", hinglish: "Guided mode (bina AI)", hi: "गाइडेड मोड (बिना AI)"}
+  stt_local_note: {en: "Listening on this device", hinglish: "Is device par sun raha hoon", hi: "इसी डिवाइस पर सुन रहा हूँ"}
+values:
+  "yes": {en: "Yes", hinglish: "Haan", hi: "हाँ"}
+  "no": {en: "No", hinglish: "Nahin", hi: "नहीं"}
+  unsure: {en: "Not sure", hinglish: "Pata nahi", hi: "पता नहीं"}
+  SBI: {en: "SBI", hinglish: "SBI", hi: "SBI"}
+  other: {en: "Another bank", hinglish: "Doosra bank", hi: "दूसरा बैंक"}
+  deposit: {en: "Money in an account or FD", hinglish: "Account ya FD ka paisa", hi: "खाते या FD का पैसा"}
+  locker: {en: "A locker or safe custody", hinglish: "Locker ya safe custody", hi: "लॉकर या सुरक्षित अभिरक्षा"}
+  delayed: {en: "The bank is taking too long", hinglish: "Bank der laga raha hai", hi: "बैंक देर लगा रहा है"}
+  nominee: {en: "I am the nominee", hinglish: "Main nominee hoon", hi: "मैं नॉमिनी हूँ"}
+  survivor: {en: "I am the other joint holder", hinglish: "Main joint account ka doosra holder hoon", hi: "मैं संयुक्त खाते का दूसरा खाताधारक हूँ"}
+  heir: {en: "I am family, no nominee", hinglish: "Main parivaar se hoon, nominee nahi", hi: "मैं परिवार से हूँ, नॉमिनी नहीं"}
+  none: {en: "No", hinglish: "Nahin", hi: "नहीं"}
+  court_order: {en: "Yes, a court order", hinglish: "Haan, court order hai", hi: "हाँ, कोर्ट का आदेश है"}
+  heirs_dispute: {en: "Yes, the family disagrees", hinglish: "Haan, parivaar mein sahmati nahi", hi: "हाँ, परिवार में सहमति नहीं"}
+msg:
+  greeting: {en: "Namaste. How can I help you today?", hinglish: "Namaste. Aapko kis cheez mein madad chahiye?", hi: "नमस्ते। आपको किस चीज़ में मदद चाहिए?"}
+  confirm_readback: {en: "Did I understand you correctly?", hinglish: "Kya maine sahi samjha?", hi: "क्या मैंने सही समझा?"}
+  dont_know: {en: "I don't know about this. I help with claims on a deceased person's bank account, FD or locker, and with a delayed claim. For anything else, please ask at the branch.", hinglish: "Mujhe iske baare mein nahi pata. Main mrityu ke baad bank account, FD ya locker ke claim, aur der se hue claim mein madad karta hoon. Baaki baat branch mein poochhiye.", hi: "मुझे इसके बारे में नहीं पता। मैं मृत्यु के बाद बैंक खाते, FD या लॉकर के क्लेम, और देरी से हुए क्लेम में मदद करता हूँ। बाकी बात शाखा में पूछिए।"}
+  decline: {en: "I can't do that. I can't see balances, move money, or handle a PIN, OTP or password. I only tell you what to bring to the branch.", hinglish: "Yeh main nahi kar sakta. Main balance nahi dekh sakta, paisa nahi bhej sakta, aur PIN, OTP ya password nahi sambhalta. Main sirf batata hoon ki branch mein kya laana hai.", hi: "यह मैं नहीं कर सकता। मैं बैलेंस नहीं देख सकता, पैसे नहीं भेज सकता, और पिन, ओटीपी या पासवर्ड नहीं संभालता। मैं सिर्फ़ बताता हूँ कि शाखा में क्या लाना है।"}
+  blocked_digits: {en: "Please don't type or say account numbers, OTPs or PINs here.", hinglish: "Kripya yahan account number, OTP ya PIN na likhein aur na bolein.", hi: "कृपया यहाँ खाता नंबर, ओटीपी या पिन न लिखें और न बोलें।"}
+  trouble: {en: "Something went wrong. Please try again, or ask at the branch.", hinglish: "Kuch gadbad ho gayi. Dobara koshish kijiye, ya branch mein poochhiye.", hi: "कुछ गड़बड़ हो गई। दोबारा कोशिश कीजिए, या शाखा में पूछिए।"}
+  didnt_catch: {en: "I couldn't hear that clearly. Please say it again, or tap a button.", hinglish: "Mujhe saaf sunai nahi diya. Dobara boliye, ya button dabaiye.", hi: "मुझे साफ़ सुनाई नहीं दिया। दोबारा बोलिए, या बटन दबाइए।"}
+  pick_situation: {en: "Please choose what you need help with.", hinglish: "Kripya chuniye ki aapko kis cheez mein madad chahiye.", hi: "कृपया चुनिए कि आपको किस चीज़ में मदद चाहिए।"}
+  bring_n: {en: "Please bring these {n} things. Each one has a reason below.", hinglish: "Kripya yeh {n} cheezein laayiye. Har ek ka kaaran neeche likha hai.", hi: "कृपया ये {n} चीज़ें लाइए। हर एक का कारण नीचे लिखा है।"}
+  walk_intro: {en: "This is {annex}. I will explain one field at a time. Tap Next after each one. The form is filled by hand at the branch.", hinglish: "Yeh {annex} hai. Main ek-ek field samjhaunga. Har field ke baad Aage dabaiye. Yeh form branch mein haath se bharna hai.", hi: "यह {annex} है। मैं एक-एक भाग समझाऊँगा। हर भाग के बाद आगे दबाइए। यह फ़ॉर्म शाखा में हाथ से भरना है।"}
+  walk_end: {en: "All fields are done. At the branch, show this form and your documents.", hinglish: "Form ke saare hisse ho gaye. Branch mein yeh form aur apne documents dikhaiye.", hi: "फ़ॉर्म के सारे हिस्से हो गए। शाखा में यह फ़ॉर्म और अपने दस्तावेज़ दिखाइए।"}
+  walk_unavailable: {en: "I do not have a walkthrough for this form yet. Please ask at the branch.", hinglish: "Abhi mere paas is form ka walkthrough nahi hai. Branch mein poochhiye.", hi: "अभी मेरे पास इस फ़ॉर्म का वॉकथ्रू नहीं है। शाखा में पूछिए।"}
+  walk_not_ready: {en: "The form walkthrough is available after you see the list of documents.", hinglish: "Form samjhana documents ki list dekhne ke baad ho sakta hai.", hi: "फ़ॉर्म समझाना दस्तावेज़ों की सूची देखने के बाद हो सकता है।"}
+  ask_branch_line: {en: "Please ask the branch about this field.", hinglish: "Is field ke baare mein branch se poochhiye.", hi: "इस भाग के बारे में शाखा से पूछिए।"}
+  fallback_nominee_hint: {en: "Look on your passbook or FD receipt for the words 'Nomination Registered'.", hinglish: "Passbook ya FD receipt par 'Nomination Registered' dekhiye.", hi: "पासबुक या FD रसीद पर 'Nomination Registered' देखिए।"}
+tags:
+  FORM: {en: "On the form", hinglish: "Form mein likha hai", hi: "फ़ॉर्म में लिखा है"}
+  SBI: {en: "SBI guidance", hinglish: "SBI ki guidance", hi: "SBI के दिशानिर्देश"}
+  RBI: {en: "RBI rule", hinglish: "RBI ka niyam", hi: "RBI का नियम"}
+  COMMON: {en: "Usual practice", hinglish: "Aam tareeka", hi: "आम तरीका"}
+  CHECK: {en: "Confirm at branch", hinglish: "Branch se confirm karein", hi: "शाखा से पक्का करें"}

@@ -1,0 +1,117 @@
+form:
+  id: F2
+  annex: "Annex I-B"
+  used_by: heir
+  provenance: [{src: src.sbi_forms, loc: "Annex I-B text read in full (form dated 18 Dec 2025)"}]
+  title: {en: "Annex I-B: claim by legal heirs and others (no nominee)", hinglish: "Annex I-B: legal heir aur doosron ka claim form (nominee nahi)", hi: "Annex I-B: कानूनी वारिस और अन्य का क्लेम फ़ॉर्म (नॉमिनी नहीं)"}
+
+fields:
+  - id: f2.header
+    seq: 1
+    fill: hand
+    label: {en: "Top of the form: the branch and the date", hinglish: "Form ke upar: branch aur tareekh", hi: "फ़ॉर्म के ऊपर: शाखा और तारीख़"}
+    explain: {en: "Write the name of the bank and the branch, and today's date. The form is addressed to the Branch Manager.", hinglish: "Bank aur branch ka naam, aur aaj ki tareekh likhiye. Yeh form Branch Manager ko likha jaata hai.", hi: "बैंक और शाखा का नाम, और आज की तारीख़ लिखिए। यह फ़ॉर्म शाखा प्रबंधक को लिखा जाता है।"}
+
+  - id: f2.claim_for
+    seq: 2
+    fill: hand
+    label: {en: "The heading: claim for the deceased customer's deposits, locker or articles", hinglish: "Heading: jinki mrityu hui unke deposit, locker ya saaman ka claim", hi: "शीर्षक: जिनकी मृत्यु हुई उनके जमा, लॉकर या सामान का दावा"}
+    explain: {en: "Write the full name of the person who died, or who is missing. Strike out the options marked with a star that do not apply, such as lockers or safe custody.", hinglish: "Jinki mrityu hui ya jo laapata hain, unka poora naam likhiye. Tara (star) wale jo vikalp lagu nahi, jaise locker ya safe custody, unhein kaat dijiye.", hi: "जिनकी मृत्यु हुई या जो लापता हैं, उनका पूरा नाम लिखिए। तारे (star) वाले जो विकल्प लागू नहीं, जैसे लॉकर या सुरक्षित अभिरक्षा, उन्हें काट दीजिए।"}
+
+  - id: f2.declaration
+    seq: 3
+    fill: hand
+    label: {en: "Section 1: who you are", hinglish: "Section 1: aap kaun hain", hi: "भाग 1: आप कौन हैं"}
+    explain: {en: "Write your name as a claimant. If several people claim, each one writes their name. Write the date of death, or since when the person is missing.", hinglish: "Claim karne wale ke roop mein apna naam likhiye. Agar kai log claim kar rahe hain, to har ek apna naam likhe. Mrityu ki tareekh likhiye, ya jab se woh laapata hain.", hi: "दावा करने वाले के रूप में अपना नाम लिखिए। अगर कई लोग दावा कर रहे हैं, तो हर एक अपना नाम लिखे। मृत्यु की तारीख़ लिखिए, या जबसे वे लापता हैं।"}
+
+  - id: f2.death_info
+    seq: 4
+    fill: hand
+    label: {en: "Section 2 (a) and (b): the death", hinglish: "Section 2 (a) aur (b): mrityu ki jaankari", hi: "भाग 2 (a) और (b): मृत्यु की जानकारी"}
+    explain: {en: "Write the date and place of death. Then write the number printed on the death certificate, its date, and the office that issued it. Attach a copy, and show the original to the bank.", hinglish: "Mrityu ki tareekh aur jagah likhiye. Phir death certificate par chhapa number, uski tareekh, aur jis office ne diya woh likhiye. Copy lagaiye, aur original bank ko dikhaiye.", hi: "मृत्यु की तारीख़ और जगह लिखिए। फिर मृत्यु प्रमाण पत्र पर छपा नंबर, उसकी तारीख़, और जिस दफ़्तर ने दिया वह लिखिए। प्रति लगाइए, और मूल प्रति बैंक को दिखाइए।"}
+
+  - id: f2.person_info
+    seq: 5
+    fill: hand
+    label: {en: "Section 2 (c), (d), (e): the person who died", hinglish: "Section 2 (c), (d), (e): jinki mrityu hui", hi: "भाग 2 (c), (d), (e): जिनकी मृत्यु हुई"}
+    explain: {en: "Write their age, whether they were married, unmarried, or a widow or widower, and their address with city or district, PIN code, state and country.", hinglish: "Unki umar, woh shaadi-shuda, kunwaare, ya vidhwa/vidhur the, aur unka pata, shehar ya zila, PIN code, rajya aur desh ke saath likhiye.", hi: "उनकी उम्र, वे विवाहित, अविवाहित, या विधवा/विधुर थे, और उनका पता, शहर या ज़िला, पिन कोड, राज्य और देश के साथ लिखिए।"}
+
+  - id: f2.succession_law
+    seq: 6
+    fill: hand
+    label: {en: "Section 2 (f): religion and law of succession", hinglish: "Section 2 (f): dharm aur uttaradhikar ka kanoon", hi: "भाग 2 (f): धर्म और उत्तराधिकार का कानून"}
+    explain: {en: "Write the person's religion and which law of succession applies, for example Hindu or Mohammedan.", hinglish: "Vyakti ka dharm likhiye aur uttaradhikar ka kaun sa kanoon lagu hota hai, jaise Hindu ya Mohammedan.", hi: "व्यक्ति का धर्म लिखिए और उत्तराधिकार का कौन सा कानून लागू होता है, जैसे हिंदू या मुस्लिम।"}
+
+  - id: f2.legal_heirs
+    seq: 7
+    fill: hand
+    label: {en: "Section 2 (g): all the legal heirs", hinglish: "Section 2 (g): saare legal heir", hi: "भाग 2 (g): सारे कानूनी वारिस"}
+    explain: {en: "List every legal heir, including those who are not claiming. For each one write the name and address, age, relation to the person who died, mobile and email, and whether that heir is signing a no-objection letter (yes or no).", hinglish: "Har legal heir likhiye, un sabko bhi jo claim nahi kar rahe. Har ek ka naam aur pata, umar, mrityu wale vyakti se rishta, mobile aur email, aur kya woh heir no-objection letter par sign kar raha hai (haan ya nahi).", hi: "हर कानूनी वारिस लिखिए, उन सबको भी जो दावा नहीं कर रहे। हर एक का नाम और पता, उम्र, मृत व्यक्ति से रिश्ता, मोबाइल और ईमेल, और क्या वह वारिस अनापत्ति पत्र पर हस्ताक्षर कर रहा है (हाँ या नहीं)।"}
+
+  - id: f2.minor_heirs
+    seq: 8
+    fill: hand
+    label: {en: "Section 2 (h): minor heirs and their guardians", hinglish: "Section 2 (h): naabalig vaaris aur unke guardian", hi: "भाग 2 (h): नाबालिग वारिस और उनके अभिभावक"}
+    explain: {en: "Fill this only if an heir is under 18. Write the minor's name and date of birth, and the guardian's name, relationship, address, mobile and email. Otherwise leave it empty.", hinglish: "Yeh sirf tab bharein jab koi vaaris 18 saal se kam ka ho. Naabalig ka naam aur janm tithi, aur guardian ka naam, rishta, pata, mobile aur email. Warna khaali chhodiye.", hi: "यह सिर्फ़ तब भरें जब कोई वारिस 18 साल से कम का हो। नाबालिग का नाम और जन्म तिथि, और अभिभावक का नाम, रिश्ता, पता, मोबाइल और ईमेल। वरना खाली छोड़िए।"}
+
+  - id: f2.claim_details
+    seq: 9
+    fill: hand
+    label: {en: "Section 3: what you are claiming", hinglish: "Section 3: aap kya claim kar rahe hain", hi: "भाग 3: आप क्या दावा कर रहे हैं"}
+    explain: {en: "List each deposit account: its type, the account number, the amount and, for a term deposit, the maturity date. For a locker, write the locker number and how it was held. For safe custody, write the receipt number. Copy these from the passbook or receipt, at the branch.", hinglish: "Har deposit account likhiye: uska type, account number, raashi, aur term deposit ho to maturity ki tareekh. Locker ke liye locker number aur woh kaise liya gaya tha. Safe custody ke liye receipt number. Yeh sab branch mein passbook ya receipt dekhkar utariye.", hi: "हर जमा खाता लिखिए: उसका प्रकार, खाता नंबर, राशि, और सावधि जमा हो तो परिपक्वता की तारीख़। लॉकर के लिए लॉकर नंबर और वह कैसे लिया गया था। सुरक्षित अभिरक्षा के लिए रसीद नंबर। यह सब शाखा में पासबुक या रसीद देखकर उतारिए।"}
+
+  - id: f2.promises
+    seq: 10
+    fill: hand
+    confirm: true
+    label: {en: "Section 4.1: your four promises", hinglish: "Section 4.1: aapke chaar vaade", hi: "भाग 4.1: आपके चार वादे"}
+    explain: {en: "Read these before you sign. (i) You hold the money as a trustee for the rightful heirs. (ii) Nothing is in dispute and no court order stops payment. (iii) The bank may deduct any dues the person owed it. (iv) You will protect the bank if another heir or representative claims later. Ask the branch if a line is unclear.", hinglish: "Sign karne se pehle inhein padhiye. (i) Aap paisa sahi vaarison ke trustee ke roop mein rakhenge. (ii) Koi vivaad nahi hai aur payment rokne ka koi court order nahi hai. (iii) Bank apne baaki dues kaat sakta hai. (iv) Agar baad mein koi aur vaaris ya pratinidhi claim kare, to aap bank ko bachayenge. Koi line samajh na aaye to branch se poochhiye.", hi: "हस्ताक्षर करने से पहले इन्हें पढ़िए। (i) आप पैसा सही वारिसों के ट्रस्टी के रूप में रखेंगे। (ii) कोई विवाद नहीं है और भुगतान रोकने का कोई कोर्ट का आदेश नहीं है। (iii) बैंक अपने बकाया काट सकता है। (iv) अगर बाद में कोई और वारिस या प्रतिनिधि दावा करे, तो आप बैंक को बचाएँगे। कोई पंक्ति समझ न आए तो शाखा से पूछिए।"}
+
+  - id: f2.will_declaration
+    seq: 11
+    fill: hand
+    label: {en: "Section 4.2: Will or no Will", hinglish: "Section 4.2: Will hai ya nahi", hi: "भाग 4.2: वसीयत है या नहीं"}
+    explain: {en: "Tick one. Either there is no Will, to the best of your knowledge, or the Will you submit is the last Will and nobody disputes it.", hinglish: "Ek par tick kijiye. Ya to aapki jaankari mein koi Will nahi hai, ya aapki di hui Will aakhri Will hai aur koi usse chunauti nahi deta.", hi: "एक पर टिक कीजिए। या तो आपकी जानकारी में कोई वसीयत नहीं है, या आपकी दी हुई वसीयत आख़िरी वसीयत है और कोई उसे चुनौती नहीं देता।"}
+
+  - id: f2.basis
+    seq: 12
+    fill: hand
+    label: {en: "Section 4.3: the paper your claim rests on", hinglish: "Section 4.3: woh kaagaz jis par aapka claim tika hai", hi: "भाग 4.3: वह कागज़ जिस पर आपका दावा टिका है"}
+    explain: {en: "Tick one and fill in its details: a Will with no probate; a Will with probate; a letter of administration; a succession certificate; a court decree; a legal heir certificate; or a declaration or affidavit by an independent person.", hinglish: "Ek par tick kijiye aur uski details bhariye: bina probate wali Will; probate wali Will; letter of administration; succession certificate; court decree; legal heir certificate; ya kisi independent vyakti ka declaration ya shapath patra.", hi: "एक पर टिक कीजिए और उसका ब्योरा भरिए: बिना प्रोबेट की वसीयत; प्रोबेट वाली वसीयत; लेटर ऑफ़ एडमिनिस्ट्रेशन; उत्तराधिकार प्रमाण पत्र; कोर्ट की डिक्री; कानूनी वारिस प्रमाण पत्र; या किसी स्वतंत्र व्यक्ति की घोषणा या शपथ पत्र।"}
+
+  - id: f2.pay_to
+    seq: 13
+    fill: hand
+    label: {en: "Sections 5.1 and 5.2: where the money or contents should go", hinglish: "Section 5.1 aur 5.2: paisa ya saaman kahan jaana chahiye", hi: "भाग 5.1 और 5.2: पैसा या सामान कहाँ जाना चाहिए"}
+    explain: {en: "Write each claimant's name, bank name and account number, IFSC code and branch. For a minor claimant, add the guardian. For a locker or safe custody, write who receives the contents. Never write a PIN or password.", hinglish: "Har claimant ka naam, bank ka naam aur account number, IFSC code aur branch likhiye. Naabalig claimant ke liye guardian bhi likhiye. Locker ya safe custody ke liye likhiye ki saaman kisko milega. PIN ya password kabhi na likhiye.", hi: "हर दावेदार का नाम, बैंक का नाम और खाता नंबर, IFSC कोड और शाखा लिखिए। नाबालिग दावेदार के लिए अभिभावक भी लिखिए। लॉकर या सुरक्षित अभिरक्षा के लिए लिखिए कि सामान किसे मिलेगा। पिन या पासवर्ड कभी न लिखिए।"}
+
+  - id: f2.documents
+    seq: 14
+    fill: hand
+    label: {en: "Section 6: documents you attach", hinglish: "Section 6: jo documents aap lagate hain", hi: "भाग 6: जो दस्तावेज़ आप लगाते हैं"}
+    explain: {en: "Tick each one you attach: death certificate, ID and address proof, Will or probate, letter of administration, succession certificate, court decree, legal heir certificate, an independent person's declaration, bond of indemnity, surety bond, and no-objection letters from heirs who are not claiming.", hinglish: "Jo bhi aap lagate hain us par tick kijiye: death certificate, ID aur address proof, Will ya probate, letter of administration, succession certificate, court decree, legal heir certificate, independent vyakti ka declaration, indemnity bond, surety bond, aur jo vaaris claim nahi kar rahe unke no-objection letter.", hi: "जो भी आप लगाते हैं उस पर टिक कीजिए: मृत्यु प्रमाण पत्र, पहचान व पते का प्रमाण, वसीयत या प्रोबेट, लेटर ऑफ़ एडमिनिस्ट्रेशन, उत्तराधिकार प्रमाण पत्र, कोर्ट की डिक्री, कानूनी वारिस प्रमाण पत्र, स्वतंत्र व्यक्ति की घोषणा, क्षतिपूर्ति बॉन्ड, ज़मानत बॉन्ड, और जो वारिस दावा नहीं कर रहे उनके अनापत्ति पत्र।"}
+
+  - id: f2.truth
+    seq: 15
+    fill: hand
+    label: {en: "Section 7: the facts are true", hinglish: "Section 7: baatein sach hain", hi: "भाग 7: बातें सच हैं"}
+    explain: {en: "This line says that everything you wrote is true. Read it before you sign.", hinglish: "Yeh line kehti hai ki aapne jo likha woh sab sach hai. Sign karne se pehle ise padhiye.", hi: "यह पंक्ति कहती है कि आपने जो लिखा वह सब सच है। हस्ताक्षर करने से पहले इसे पढ़िए।"}
+
+  - id: f2.signature
+    seq: 16
+    fill: hand
+    confirm: true
+    label: {en: "Section 8: signatures", hinglish: "Section 8: sign", hi: "भाग 8: हस्ताक्षर"}
+    explain: {en: "Each claimant writes their name and signs in front of the bank staff. If someone cannot sign, they put a thumb impression in front of a witness known to the bank, who writes their name and address and signs. For a minor claimant, the guardian signs.", hinglish: "Har claimant apna naam likhkar bank staff ke saamne sign karta hai. Jo sign nahi kar sakta, woh bank ke jaane-pehchaane gawaah ke saamne angootha lagata hai; gawaah apna naam aur pata likhkar sign karta hai. Naabalig claimant ke liye guardian sign karta hai.", hi: "हर दावेदार अपना नाम लिखकर बैंक कर्मचारी के सामने हस्ताक्षर करता है। जो हस्ताक्षर नहीं कर सकता, वह बैंक के जाने-पहचाने गवाह के सामने अँगूठा लगाता है; गवाह अपना नाम और पता लिखकर हस्ताक्षर करता है। नाबालिग दावेदार के लिए अभिभावक हस्ताक्षर करता है।"}
+
+  - id: f2.notes
+    seq: 17
+    fill: hand
+    label: {en: "The notes at the bottom: read them", hinglish: "Neeche ke note: inhein padhiye", hi: "नीचे के नोट: इन्हें पढ़िए"}
+    explain: {en: "The bank is not responsible for delay caused by missing details. If heirs dispute, if several people claim, or if someone else produces a Will, the bank will not settle until a court order, decree or probate is produced, and keeps the claim on hold.", hinglish: "Adhoori jaankari se hui der ke liye bank zimmedaar nahi hai. Agar vaarison mein vivaad ho, kai log claim karein, ya koi aur Will dikhaye, to bank court order, decree ya probate dikhane tak claim nahi nipatayega aur use rok kar rakhega.", hi: "अधूरी जानकारी से हुई देरी के लिए बैंक ज़िम्मेदार नहीं है। अगर वारिसों में विवाद हो, कई लोग दावा करें, या कोई और वसीयत दिखाए, तो बैंक कोर्ट का आदेश, डिक्री या प्रोबेट दिखाने तक दावा नहीं निपटाएगा और उसे रोककर रखेगा।"}
+
+  - id: f2.office
+    seq: 18
+    fill: office
+    label: {en: "For office use only", hinglish: "Sirf bank ke upyog ke liye", hi: "केवल बैंक के उपयोग के लिए"}
+    explain: {en: "This box is for the bank. You do not fill it.", hinglish: "Yeh dabba bank ke liye hai. Aapko ise nahi bharna.", hi: "यह डिब्बा बैंक के लिए है। आपको इसे नहीं भरना।"}

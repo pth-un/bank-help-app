@@ -1,0 +1,37 @@
+sources:
+  src.rbi_rbc:
+    title: "RBI Directions on Responsible Business Conduct of Commercial Banks, 2025, Section E: Settlement of Claims in respect of Deceased Customers of Banks"
+    short: "RBI Directions, Section E (deceased customers)"
+    url: "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140"
+    ref: "RBI/2025-26/170, in force from 1 April 2026"
+    checked: "2026-11-29"
+    public: true
+  src.sbi_deceased:
+    title: "State Bank of India: Deceased Settlement (revised guidelines effective 16 December 2025)"
+    short: "SBI deceased-settlement guidelines"
+    url: "https://sbi.bank.in/web/personal-banking/information-services/deceased-settlement"
+    ref: "last updated 5 January 2026"
+    checked: "2026-11-29"
+    public: true
+  src.sbi_forms:
+    title: "State Bank of India: Revised Deceased Claim Forms for Deposits and Safe Deposit Lockers (Annex I-A to I-F)"
+    short: "SBI claim forms (Annex I-A to I-F)"
+    url: "https://sbi.bank.in/documents/16012/22770835/18122025_Revised+Deceased+Claim+Forms+for+Deposits+and+Safe+Deposit+Lockers.pdf"
+    ref: "dated 18 December 2025"
+    checked: "2026-11-29"
+    public: true
+  src.sbi_contact:
+    title: "State Bank of India: Contact Centre page"
+    short: "SBI Contact Centre"
+    url: "https://sbi.bank.in/web/customer-care/contact-centre"
+    ref: "toll-free numbers as printed"
+    checked: "2026-11-29"
+    public: false
+  src.commentary:
+    title: "General practice (not a rule in the RBI Directions or on SBI's page)"
+    short: "General practice"
+    public: false
+  src.prd:
+    title: "Bank Saathi product decision"
+    short: "Product decision"
+    public: false

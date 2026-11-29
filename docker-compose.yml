@@ -1,0 +1,30 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    # Every variable is optional. The app starts and shows its main screen with none of them set.
+    # Compose reads an optional .env file next to this file to fill these in.
+    environment:
+      # Inside Docker, 127.0.0.1 is the container. Set LLM_BASE_URL_DOCKER to reach a model on your machine.
+      LLM_BASE_URL: ${LLM_BASE_URL_DOCKER:-${LLM_BASE_URL:-}}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_TIMEOUT: ${LLM_TIMEOUT:-}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-}
+      LLM_JSON_MODE: ${LLM_JSON_MODE:-}
+      LLM_EXTRA_BODY: ${LLM_EXTRA_BODY:-}
+      NEURAL_TTS: ${NEURAL_TTS:-}
+      LOCAL_STT: ${LOCAL_STT:-}
+      WHISPER_MODEL: ${WHISPER_MODEL:-}
+      TTS_VOICE_HI: ${TTS_VOICE_HI:-}
+      TTS_VOICE_EN: ${TTS_VOICE_EN:-}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      SARVAM_STT_MODEL: ${SARVAM_STT_MODEL:-}
+      SARVAM_TTS_MODEL: ${SARVAM_TTS_MODEL:-}
+      SARVAM_SPEAKER_HI: ${SARVAM_SPEAKER_HI:-}
+      SARVAM_SPEAKER_EN: ${SARVAM_SPEAKER_EN:-}
+    # Lets the container reach a model server running on your own machine (macOS, Windows, Linux).
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
