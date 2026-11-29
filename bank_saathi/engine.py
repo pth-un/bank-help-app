@@ -8,49 +8,35 @@ from .kb import KB
 
 
 def derive_path(slots: dict) -> str | None:
-    """Who is entitled to be paid: the nominee (or surviving joint holder), the heirs, or nobody yet (handoff)."""
-    role = slots.get("role")
-    if role == "nominee":
-        return {"yes": "nominee", "no": "heir"}.get(slots.get("nominee_registered"))
-    if role == "survivor":
-        return {"yes": "nominee", "no": "heir"}.get(slots.get("survivorship"))
-    if role == "heir":
-        exists = slots.get("nominee_exists")
-        if exists == "no":
-            return "heir"
-        if exists == "yes":
-            return {"yes": "handoff", "no": "heir"}.get(slots.get("nominee_alive"))
+    """Who is entitled to be paid: the nominee or surviving joint holder, the legal heirs,
+    or 'joint_nominee' (a nominee in a joint account without survivorship: needs the branch). PRD section 9."""
+    entry, nom, joint, surv = (slots.get(k) for k in ("entry", "nominee_registered", "joint_account", "survivorship"))
+    if entry == "joint":
+        if surv == "yes":
+            return "nominee"
+        if surv == "no":
+            return {"yes": "joint_nominee", "no": "heir"}.get(nom)
+        return None
+    if entry in ("nominee", "heir"):
+        if nom == "yes":
+            return "nominee"
+        if nom == "no":
+            if joint == "no":
+                return "heir"
+            if joint == "yes":
+                return {"yes": "nominee", "no": "heir"}.get(surv)
     return None
 
 
 def derive_route(slots: dict) -> str | None:
-    """The documented route: nominee, heir_small, heir_large, will, dispute, locker_*, or delay_*."""
-    topic = slots.get("topic")
-    if topic == "delayed":
-        ack = slots.get("docs_acknowledged")
-        if ack == "no":
-            return "delay_docs"
-        if ack == "yes":
-            return {"yes": "delay_late", "no": "delay_wait"}.get(slots.get("delay_over_15"))
-        return None
-    if topic not in ("deposit", "locker"):
-        return None
-    path, conflict = derive_path(slots), slots.get("conflict")
-    if path in (None, "handoff") or conflict in (None, "court_order"):
+    """The documented route: nominee (R1) or heir_small (R2). Everything else is a hand-off decision."""
+    path = derive_path(slots)
+    if slots.get("dispute") != "no":
         return None
     if path == "nominee":
-        return "nominee" if topic == "deposit" else "locker_nominee"
-    will = slots.get("will_exists")
-    if topic == "locker":
-        if conflict == "heirs_dispute" or will == "yes":
-            return "locker_other"
-        return "locker_heir" if will == "no" else None
-    if conflict == "heirs_dispute":
-        return "dispute"
-    if will == "yes":
-        return "will"
-    if will == "no":
-        return {"yes": "heir_small", "no": "heir_large"}.get(slots.get("amount_under_limit"))
+        return "nominee"
+    if path == "heir" and slots.get("will_exists") == "no" and slots.get("amount_under_limit") == "yes":
+        return "heir_small"
     return None
 
 
@@ -119,7 +105,7 @@ def assess(kb: KB, slots: dict, unsure: dict | None = None, forced: str | None =
         return out
     for d in flow["decisions"]:
         if evaluate(d["if"], ctx):
-            out.status, out.handoff_id, out.handoff_atom = "red", d["id"], d["atom"]
+            out.status, out.handoff_id, out.handoff_atom = d.get("status", "red"), d["id"], d["atom"]
             return out
     if any(n >= flow["unsure_limit"] for n in unsure.values()):
         out.status, out.handoff_id, out.handoff_atom = "amber", "A_UNSURE", flow["unsure_atom"]
@@ -137,7 +123,8 @@ def assess(kb: KB, slots: dict, unsure: dict | None = None, forced: str | None =
         return out
 
     out.outcome = out.route
-    out.status = "green" if ctx.get("bank") == "SBI" else "blue"
+    # PRD 8.2: SBI is green (its published forms match the RBI annexes), unless the sbiGreen flag is switched off
+    out.status = "green" if (ctx.get("bank") == "SBI" and getattr(kb, "sbi_green", True)) else "blue"
     out.documents = [a.id for a in kb.documents_for(ctx)]
     out.statements = [a.id for a in kb.statements_for(out.outcome, ctx)]
     out.scripts = [a.id for a in kb.scripts_for(out.outcome)]

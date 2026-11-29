@@ -1,25 +1,3 @@
-no_nominee_phrases:
-  - "no nominee"
-  - "nominee nahi"
-  - "nominee nahin"
-  - "nominee nhi"
-  - "nominee nai"
-  - "koi nominee nahi"
-  - "without nominee"
-  - "not a nominee"
-  - "नॉमिनी नहीं"
-  - "नॉमिनी नही"
-  - "नॉमिनी नहिं"
-
-not_me_phrases:
-  - "nominee main nahi"
-  - "main nominee nahi"
-  - "i am not the nominee"
-  - "i'm not the nominee"
-  - "nominee meri beti"
-  - "nominee mera beta"
-  - "नॉमिनी मैं नहीं"
-
 yes_words: ["haan", "han", "ha", "yes", "ji", "ji haan", "theek hai", "sahi", "ho gaya", "next", "ok", "okay", "हाँ", "हां", "जी", "ठीक है", "सही", "हो गया", "yeah"]
 no_words: ["nahi", "nahin", "nhi", "no", "galat", "नहीं", "नही", "गलत"]
 unsure_words: ["pata nahi", "pata nhi", "not sure", "dont know", "don't know", "maloom nahi", "पता नहीं", "पता नही", "मालूम नहीं"]
@@ -37,45 +15,38 @@ restart_words: ["start again", "shuru se", "restart", "शुरू से", "�
 walk_words: ["form samjha", "form kaise", "form bhar", "explain the form", "walk me through", "walkthrough", "fill the form", "फॉर्म समझा", "फ़ॉर्म समझा", "फॉर्म कैसे", "फ़ॉर्म कैसे", "फॉर्म भर", "फ़ॉर्म भर"]
 question_words: ["kya", "matlab", "kaise", "kyun", "kyon", "what", "why", "how", "meaning", "क्या", "मतलब", "कैसे", "क्यों"]
 
-# Words that point to an answer. Used by the no-model (guided) mode to read free sentences, in Roman letters and Devanagari.
-extract:
-  topic:
-    locker: ["locker", "safe deposit", "safe custody", "लॉकर", "सेफ डिपॉजिट", "सुरक्षित अभिरक्षा"]
-    delayed: ["delay", "delayed", "taking too long", "so long", "pending", "abhi tak", "nahi mila", "nahi aaya", "nahi diya", "der ho", "der lag", "bahut der", "shikayat", "complaint", "intezaar", "pavti", "acknowledgement", "not paid", "has not paid", "not received", "have not received", "not been paid", "still waiting", "not settled", "days ago", "weeks ago", "months ago", "din pehle", "din ho gaye", "hafte ho gaye", "mahine ho gaye", "paisa nahi", "bhugtan nahi", "देर", "अभी तक", "नहीं मिला", "नहीं दिया", "शिकायत", "इंतज़ार", "इंतजार", "पावती", "दिन हो गए", "दिन पहले"]
-    deposit: ["account", "khata", "खाता", "fd", "f d", "fixed deposit", "deposit", "paisa", "पैसा", "savings", "money", "balance"]
-  role:
-    nominee: ["main nominee hoon", "mai nominee hoon", "nominee hoon", "i am the nominee", "i am nominee", "i'm the nominee", "i m the nominee", "mera naam nominee", "mujhe nominee banaya", "मैं नॉमिनी हूँ", "मैं नॉमिनी हूं", "नॉमिनी हूँ", "नॉमिनी हूं"]
-    survivor: ["joint account", "joint holder", "doosra holder", "dusra holder", "other holder", "other joint", "survivor hoon", "i am the survivor", "सर्वाइवर", "संयुक्त खाता", "जॉइंट अकाउंट", "जॉइंट"]
-    heir: ["legal heir", "legal heirs", "vaaris", "varis", "warish", "waris", "heir", "parivaar", "family member", "वारिस", "कानूनी वारिस", "परिवार"]
-  survivorship:
-    "yes": ["either or survivor", "former or survivor", "e or s", "survivorship clause hai", "survivorship hai", "with survivorship", "उत्तरजीवी"]
-    "no": ["no survivorship", "without survivorship", "survivorship nahi", "survivor clause nahi", "no survivor clause"]
-  nominee_exists:
-    "yes": ["nominee hai", "nominee tha", "nominee darj", "there is a nominee", "has a nominee", "had a nominee", "नॉमिनी है", "नॉमिनी था", "नॉमिनी दर्ज"]
-  nominee_alive:
-    "yes": ["nominee jeevit", "nominee alive", "nominee zinda", "nominee is alive", "नॉमिनी जीवित", "नॉमिनी जिंदा"]
-    "no": ["nominee ki bhi mrityu", "nominee died", "nominee is dead", "nominee also died", "nominee nahi rahe", "nominee ka bhi", "नॉमिनी की भी मृत्यु", "नॉमिनी नहीं रहे"]
-  conflict:
-    court_order: ["court order", "stay order", "injunction", "court ne roka", "court ne rok", "कोर्ट का आदेश", "कोर्ट ने रोक", "स्टे ऑर्डर"]
-    heirs_dispute: ["dispute", "jhagda", "vivad", "vivaad", "disagree", "ladai", "sahmati nahi", "not agree", "does not agree", "more than one", "claim kar rahe hain", "विवाद", "झगड़ा", "सहमति नहीं"]
-    none: ["no dispute", "koi dispute nahi", "koi jhagda nahi", "koi vivad nahi", "koi vivaad nahi", "no court order", "koi court order nahi", "everyone agrees", "sab sahmat", "सब सहमत", "कोई विवाद नहीं", "कोई झगड़ा नहीं"]
-  will_exists:
-    "yes": ["will hai", "will chhodi", "vasiyat hai", "vasiyat chhodi", "there is a will", "has a will", "left a will", "वसीयत है", "वसीयत छोड़ी"]
-    "no": ["no will", "koi will nahi", "will nahi", "vasiyat nahi", "koi vasiyat nahi", "without a will", "intestate", "बिना वसीयत", "वसीयत नहीं", "कोई वसीयत नहीं"]
-  docs_acknowledged:
-    "yes": ["acknowledgement mila", "acknowledgement di", "pavti mili", "receipt mili", "rasid mili", "have the acknowledgement", "got an acknowledgement", "got the acknowledgement", "पावती मिली"]
-    "no": ["acknowledgement nahi", "pavti nahi", "receipt nahi", "rasid nahi", "no acknowledgement", "did not get an acknowledgement", "पावती नहीं"]
-# options a user may say or tap for a multiple-choice question
+# PRD section 8.1: the first sentence only picks the entry point. Checked in this order; the first match wins.
+router:
+  order: [heir, joint, nominee]
+  heir: ["no nominee", "nominee nahi", "nominee nahin", "nominee nhi", "bina nominee", "legal heir", "legal heirs", "vaaris", "varis", "warish", "waris", "कानूनी वारिस", "वारिस", "नॉमिनी नहीं"]
+  joint: ["joint", "survivor", "संयुक्त", "जॉइंट"]
+  # also the default entry for any death-related request
+  nominee: ["nominee", "claim", "mrityu", "pati", "patni", "died", "death", "deceased", "passed away", "expired", "nidhan", "guzar gaye", "नॉमिनी", "क्लेम", "मृत्यु", "पति", "पत्नी", "निधन"]
+
+# PRD section 8.1 rule 1a: out of scope. These go straight to a person.
+out_of_scope: ["locker", "safe deposit", "safe custody", "missing", "laapata", "lapata", "nri", "abroad", "videsh", "foreign", "लॉकर", "लापता", "विदेश"]
+
+# Multiple-choice answers by voice (the entry question)
 options:
-  topic:
-    deposit: ["account", "fd", "deposit", "paisa", "khata", "money", "खाता", "पैसा"]
-    locker: ["locker", "लॉकर", "safe"]
-    delayed: ["delay", "late", "der", "taking too long", "देर"]
-  role:
+  entry:
     nominee: ["nominee", "नॉमिनी"]
-    survivor: ["joint", "survivor", "doosra", "other holder", "संयुक्त", "सर्वाइवर"]
-    heir: ["family", "parivaar", "heir", "vaaris", "legal", "परिवार", "वारिस"]
-  conflict:
-    none: ["no", "nahi", "nahin", "none", "koi nahi", "नहीं", "कोई नहीं"]
-    court_order: ["court", "order", "कोर्ट", "आदेश"]
-    heirs_dispute: ["family", "parivaar", "dispute", "jhagda", "sahmati", "disagree", "परिवार", "विवाद", "सहमति"]
+    joint: ["joint", "survivor", "संयुक्त", "जॉइंट"]
+    heir: ["legal heir", "heir", "vaaris", "warish", "वारिस"]
+
+# A whole phrase that answers the pending yes/no question (checked before the plain yes/no words; "no" phrases first).
+answers:
+  dispute:
+    "no": ["no dispute", "koi dispute nahi", "koi jhagda nahi", "koi vivad nahi", "koi vivaad nahi", "no court order", "koi court order nahi", "no dispute and no court order", "कोई विवाद नहीं", "कोई झगड़ा नहीं", "कोई कोर्ट ऑर्डर नहीं"]
+    "yes": ["dispute hai", "jhagda hai", "vivad hai", "vivaad hai", "court order hai", "court order aaya", "stay order", "there is a dispute", "there is a court order", "विवाद है", "झगड़ा है", "कोर्ट का आदेश है"]
+  will_exists:
+    "no": ["no will", "koi will nahi", "will nahi", "vasiyat nahi", "koi vasiyat nahi", "without a will", "वसीयत नहीं", "कोई वसीयत नहीं"]
+    "yes": ["will hai", "will chhodi", "vasiyat hai", "vasiyat chhodi", "there is a will", "has a will", "वसीयत है", "वसीयत छोड़ी"]
+  nominee_registered:
+    "no": ["nominee nahi", "nominee nahin", "no nominee", "koi nominee nahi", "not the nominee", "नॉमिनी नहीं"]
+    "yes": ["nominee hai", "nominee darj", "nominee tha", "nominee hoon", "i am the nominee", "there is a nominee", "नॉमिनी है", "नॉमिनी दर्ज", "नॉमिनी हूँ"]
+  joint_account:
+    "no": ["joint nahi", "not joint", "joint account nahi", "single account", "संयुक्त नहीं"]
+    "yes": ["joint hai", "joint account hai", "it is a joint account", "संयुक्त है", "संयुक्त खाता है"]
+  survivorship:
+    "no": ["survivorship nahi", "no survivorship", "survivor nahi", "no survivor clause", "survivor clause nahi"]
+    "yes": ["either or survivor", "former or survivor", "survivorship hai", "survivor clause hai", "e or s"]

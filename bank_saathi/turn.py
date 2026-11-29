@@ -7,13 +7,46 @@ from pydantic import BaseModel
 
 from .agent import Agent
 from .commands import parse_nav, parse_yes_no, wants_handoff, wants_restart, wants_walk
-from .understand import match_option, understand
+from .understand import LIMIT_RUPEES
+from .forms import match_form
+from .understand import match_answer_phrase, match_option, out_of_scope, parse_amount, understand
+import re
+from datetime import datetime, timezone
 from .engine import Assessment, prune
 from .guard import decline_topic, has_long_digits, topic_terms
-from .kb import KB, LANGS
+from .kb import KB, LANGS, norm
 from .logs import EventLog
 from .state import SessionState, SessionStore
 from .tools import ToolCtx, apply_slot, current_assessment, run_tool, sync_phase
+
+
+NUMBER_WORDS = {
+    "en": ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"],
+    "hinglish": ["Zero", "Ek", "Do", "Teen", "Char", "Paanch", "Chhe", "Saat", "Aath"],
+    "hi": ["शून्य", "एक", "दो", "तीन", "चार", "पाँच", "छह", "सात", "आठ"],
+}
+THINGS = {"en": ("thing", "things"), "hinglish": ("cheez", "cheezein"), "hi": ("चीज़", "चीज़ें")}
+MAX_TURN_WORDS = 55
+
+
+def split_turns(text: str, limit: int = MAX_TURN_WORDS) -> list[str]:
+    """PRD 5.1: no spoken turn is longer than 60 words. A longer block is split at sentence ends."""
+    parts = [p.strip() for p in re.split(r"(?<=[.!?।])\s+", text.strip()) if p.strip()]
+    turns: list[str] = []
+    for p in parts:
+        if turns and len((turns[-1] + " " + p).split()) <= limit:
+            turns[-1] += " " + p
+        else:
+            turns.append(p)
+    return turns or [text]
+
+
+def is_plain(atom_id: str) -> bool:
+    return atom_id.startswith("s.plain")
+
+
+def is_timeline(atom_id: str) -> bool:
+    return atom_id.startswith("s.t_")
 
 
 class TurnIn(BaseModel):
@@ -37,6 +70,8 @@ class TurnController:
         lang = req.lang if req.lang in LANGS else "hinglish"
         state = self.store.get(req.session) or self.store.create(lang)
         state.lang = lang
+        if req.action == "form_code":
+            return self._form_code(state, (req.text or "").strip()[:80])
         if req.action:
             return self._action(state, req.action)
         if req.tap:
@@ -60,8 +95,33 @@ class TurnController:
             return self._action(state, "restart")
         if wants_handoff(kb, text):
             return self._action(state, "handoff")
-        if state.phase == "RESULT" and wants_walk(kb, text):
-            return self._action(state, "walk_start")
+        if state.awaiting_form:  # the last code was not recognised: this is another try, not a new request
+            return self._form_code(state, text)
+        if state.phase == "COLLECT" and out_of_scope(kb, text):
+            return self._out_of_scope(state)
+        if "annex" in norm(text):
+            return self._form_code(state, text)
+        if state.pending_form:
+            yn = parse_yes_no(kb, text)
+            if yn == "yes":
+                return self._action(state, "form_confirm")
+            if yn == "no":
+                state.pending_form = None
+                return self._envelope(state, kb.s("form_unknown", lang, "msg"), mode="system", pick_forms=True)
+        if state.reading is not None:
+            nav = parse_nav(kb, text)
+            if nav:
+                return self._action(state, {"next": "read_next", "back": "read_back", "repeat": "read_repeat",
+                                            "stop": "read_stop", "help": "read_stop"}[nav])
+        if state.phase == "RESULT":
+            if wants_walk(kb, text):
+                return self._action(state, "walk_start")
+            if state.offer:
+                yn = parse_yes_no(kb, text)
+                if yn == "yes":
+                    return self._action(state, "read_start")
+                if yn == "no":
+                    return self._action(state, "offer_no")
         if state.phase == "WALKTHROUGH":
             nav = parse_nav(kb, text)
             if nav:
@@ -70,12 +130,22 @@ class TurnController:
         before = state.phase
         if state.phase == "COLLECT" and state.pending_slot:
             slot = state.pending_slot
-            if "yes" in kb.slots[slot]["values"]:
-                answer = parse_yes_no(kb, text) or parse_yes_no(kb, text, loose=True)  # "nahi, koi will nahi hai" answers a yes/no question
-            else:
-                answer = match_option(kb, slot, text)  # "family", "court", "nominee" answer a multiple-choice question
+            answer = None
+            if slot == "amount_under_limit":
+                amount = parse_amount(text)
+                if amount is not None:
+                    answer = "yes" if amount < LIMIT_RUPEES else "no"
+            if answer is None:
+                if "yes" in kb.slots[slot]["values"]:
+                    answer = (match_answer_phrase(kb, slot, text) or parse_yes_no(kb, text)
+                              or parse_yes_no(kb, text, loose=True))  # "koi dispute nahi hai", "nahi, koi will nahi hai"
+                elif slot == "entry":
+                    answer = None  # the router below reads the situation
+                else:
+                    answer = match_option(kb, slot, text)
             if answer:
-                found = understand(kb, text)  # the sentence may also say more than the answer
+                found = understand(kb, text, have_entry="entry" in state.slots)  # the sentence may also name the bank
+                found.pop("entry", None)
                 found.setdefault(slot, answer)
                 ctx = ToolCtx(kb, state, state.lang)
                 self._apply_found(ctx, found)
@@ -84,21 +154,76 @@ class TurnController:
                 return self._respond(state, None, note, None, before, echo=text)
         return self._respond(state, text, None, text, before)
 
+    def _out_of_scope(self, state: SessionState) -> dict:
+        kb, lang = self.kb, state.lang
+        state.forced_handoff = kb.flow["out_of_scope_atom"]
+        state.cursor = None
+        ctx = ToolCtx(kb, state, lang)
+        sync_phase(ctx)
+        self.log.write("scope", sid=state.id, lang=lang, situation="out_of_scope")
+        atom = kb.atoms[kb.flow["out_of_scope_atom"]]
+        return self._envelope(state, atom.t("text", lang), mode="system", claims=[atom.id])
+
     def _tap(self, state: SessionState, tap: dict) -> dict:
+        state.awaiting_form = False
         before = state.phase
         ctx = ToolCtx(self.kb, state, state.lang)
-        ok, msg = apply_slot(ctx, str(tap.get("slot", "")), tap.get("value"))
+        slot = str(tap.get("slot", ""))
+        ok, msg = apply_slot(ctx, slot, tap.get("value"))
         if not ok:
             return self._envelope(state, self.kb.s("trouble", state.lang, "msg"), mode="system")
+        if slot == "entry":
+            state.slots["entry_ok"] = "yes"  # a button is its own confirmation
         prune(self.kb, state.slots)
         sync_phase(ctx)
-        note = f"The user tapped the button: {tap.get('slot')} = {msg}"
+        note = f"The user tapped the button: {slot} = {msg}"
         state.pending_slot = None
-        return self._respond(state, None, note, None, before, echo=f"(button) {tap.get('slot')} = {msg}")
+        return self._respond(state, None, note, None, before, echo=f"(button) {slot} = {msg}")
+
+    # ------------------------------------------------------------------ forms by code
+
+    def _form_code(self, state: SessionState, text: str) -> dict:
+        kb, lang = self.kb, state.lang
+        if has_long_digits(text):
+            return self._envelope(state, kb.s("blocked_digits", lang, "msg"), mode="system", status="grey")
+        m = match_form(kb, text)
+        state.awaiting_form = False
+        if m and m.get("form") and kb.form(m["form"]):
+            state.pending_form = m["form"]
+            self.log.write("form", sid=state.id, lang=lang, form_code=m["form"])
+            title = kb.form(m["form"]).t("title", lang)
+            return self._envelope(state, kb.s("form_found", lang, "msg", title=title), mode="system", form_confirm=m["form"])
+        state.pending_form = None
+        state.awaiting_form = True
+        if m and m.get("old_sbi"):
+            return self._envelope(state, kb.s("form_old_sbi", lang, "msg"), mode="system", status="blue", pick_forms=True)
+        if m and m.get("not_covered"):
+            state.awaiting_form = False
+            return self._envelope(state, kb.s("form_not_covered", lang, "msg"), mode="system", status="amber")
+        self.log.write("form", sid=state.id, lang=lang, form_code="unrecognised")
+        return self._envelope(state, kb.s("form_unknown", lang, "msg"), mode="system", status="amber", pick_forms=True)
+
+    def _start_walk(self, state: SessionState, form_id: str | None, standalone: bool) -> dict:
+        from .tools import TOOLS
+
+        kb, lang = self.kb, state.lang
+        ctx = ToolCtx(kb, state, lang)
+        args = {"action": "start", "standalone": standalone}
+        if form_id:
+            args["form"] = form_id
+        res = TOOLS["walkthrough"](ctx, args)
+        if res.get("error"):
+            key = "walk_unavailable" if res["error"] == "not_available" else "trouble"
+            return self._envelope(state, kb.s(key, lang, "msg"), mode="system")
+        state.pending_form = None
+        state.reading = None
+        say = self._field_say(res["field"], True, lang, res.get("title") or res.get("annex") or "")
+        return self._envelope(state, say, mode="system", claims=[res["field"]["id"]])
 
     # ------------------------------------------------------------------ actions (always deterministic)
 
     def _action(self, state: SessionState, action: str) -> dict:
+        state.awaiting_form = False
         kb, lang = self.kb, state.lang
         ctx = ToolCtx(kb, state, lang)
         if action == "restart":
@@ -106,8 +231,20 @@ class TurnController:
             return self._envelope(state, kb.s("greeting", lang, "msg"), mode="system")
         if action == "handoff":
             run_tool_phase_free(ctx, "handoff")
+            state.reading = None
             a = current_assessment(ctx)
             return self._envelope(state, kb.atoms[a.handoff_atom].t("text", lang), mode="system", claims=[a.handoff_atom])
+        if action == "form_confirm":
+            if not state.pending_form:
+                return self._envelope(state, kb.s("trouble", lang, "msg"), mode="system")
+            return self._start_walk(state, state.pending_form, standalone=True)
+        if action.startswith("walk_start") and ":" in action:
+            form_id = action.split(":", 1)[1]
+            if state.phase in ("RESULT", "WALKTHROUGH"):
+                return self._start_walk(state, form_id, standalone=False)
+            return self._start_walk(state, form_id, standalone=True)
+        if action in ("read_start", "read_next", "read_back", "read_repeat", "read_stop", "offer_no"):
+            return self._reading(state, action)
         if action == "back" and state.phase != "WALKTHROUGH":
             if state.slot_order:
                 last = state.slot_order.pop()
@@ -115,6 +252,7 @@ class TurnController:
                 state.unsure.pop(last, None)
             state.forced_handoff = None
             state.cursor = None
+            state.reading = None
             prune(kb, state.slots)
             state.pending_slot = None
             sync_phase(ctx)
@@ -124,6 +262,7 @@ class TurnController:
                     "walk_repeat": "repeat", "walk_stop": "stop"}[action]
             if verb == "start" and state.phase not in ("RESULT", "WALKTHROUGH"):
                 return self._envelope(state, kb.s("walk_not_ready", lang, "msg"), mode="system")
+            state.reading = None
             res = run_tool(ctx, "walkthrough", {"action": verb})
             if res.get("error"):
                 key = "walk_unavailable" if res["error"] == "not_available" else "trouble"
@@ -131,8 +270,8 @@ class TurnController:
             if res.get("done"):
                 return self._envelope(state, kb.s("walk_end", lang, "msg"), mode="system")
             if res.get("stopped"):
-                return self._envelope(state, self._result_say(state), mode="system")
-            say = self._field_say(res["field"], verb == "start", lang, res.get("annex") or "")
+                return self._envelope(state, self._result_say(state) if state.phase == "RESULT" else None, mode="system")
+            say = self._field_say(res["field"], verb == "start", lang, res.get("title") or res.get("annex") or "")
             return self._envelope(state, say, mode="system", claims=[res["field"]["id"]])
         if action == "refresh":  # the user switched language: show the same screen again
             if state.phase == "WALKTHROUGH":
@@ -142,11 +281,36 @@ class TurnController:
             return self._envelope(state, kb.s("ask_branch_line", lang, "msg"), mode="system")
         return self._envelope(state, kb.s("trouble", lang, "msg"), mode="system")
 
+    def _reading(self, state: SessionState, action: str) -> dict:
+        """PRD 5.1: after the plain answer, the checklist is read one item per turn."""
+        kb, lang = self.kb, state.lang
+        a = current_assessment(ToolCtx(kb, state, lang))
+        if state.phase != "RESULT" or not a.outcome:
+            return self._envelope(state, kb.s("trouble", lang, "msg"), mode="system")
+        n = len(a.documents)
+        if action == "offer_no":
+            state.offer = False
+            state.reading = None
+            return self._envelope(state, None, mode="system")
+        if action == "read_start":
+            state.offer, state.reading = False, 0
+        elif action == "read_next":
+            state.reading = (state.reading or 0) + 1
+        elif action == "read_back":
+            state.reading = max(0, (state.reading or 0) - 1)
+        elif action == "read_stop":
+            state.reading = None
+            return self._envelope(state, None, mode="system")
+        if state.reading is not None and state.reading >= n:
+            state.reading = None
+            return self._envelope(state, kb.s("list_end", lang, "msg"), mode="system")
+        return self._envelope(state, None, mode="system")
+
     def _field_say(self, f: dict, intro: bool, lang: str, annex: str = "") -> str:
         kb = self.kb
         parts = [kb.s("walk_intro", lang, "msg", annex=annex)] if intro else []
         if f["fill"] == "office":
-            parts += [f["label"] + ".", kb.s("bank_part", lang)]
+            parts += [f["label"] + ".", kb.s("bank_part_say", lang, "msg")]
         else:
             parts += [f["label"] + ".", f["explain"]]
             if f["confirm"]:
@@ -164,13 +328,14 @@ class TurnController:
             sync_phase(ToolCtx(kb, state, lang))
 
         result = None
+        pre_recorded = False
         phase_before = phase_before or state.phase  # before anything is recorded, so a result reached now is treated as new
         if self.agent is not None and state.phase in ("COLLECT", "RESULT", "WALKTHROUGH"):
             if text and state.phase == "COLLECT":
-                # The plain-rules reader goes first: whatever the sentence clearly says is recorded before the model
-                # runs, so the model's job is the wording, the side questions and anything ambiguous.
-                found = {k: v for k, v in understand(kb, text).items() if k not in state.slots}
+                # The plain-rules reader goes first: the first sentence only picks the entry point (and the bank).
+                found = {k: v for k, v in understand(kb, text, have_entry="entry" in state.slots).items() if k not in state.slots}
                 if found:
+                    pre_recorded = True
                     self._apply_found(ToolCtx(kb, state, lang), found)
                     recorded = [f"{k} = {state.slots[k]}" for k in found if k in state.slots]
                     if recorded:
@@ -188,7 +353,7 @@ class TurnController:
         if result is not None:
             self.log.write("agent_fail", sid=state.id, lang=lang, tool=result.error,
                            violation=",".join(v.code for v in result.violations) or None)
-        return self._fallback(state, text_for_gap)
+        return self._fallback(state, text_for_gap, pre_recorded)
 
     def _apply_found(self, ctx: ToolCtx, found: dict) -> None:
         """Record answers in the order the questions are asked, then drop any that no longer apply."""
@@ -199,13 +364,13 @@ class TurnController:
         prune(self.kb, ctx.state.slots)
         sync_phase(ctx)
 
-    def _fallback(self, state: SessionState, text: str | None) -> dict:
+    def _fallback(self, state: SessionState, text: str | None, pre_recorded: bool = False) -> dict:
         kb, lang = self.kb, state.lang
         ctx = ToolCtx(kb, state, lang)
         if text and state.phase == "COLLECT":
-            found = understand(kb, text)  # guided mode: plain rules read the sentence, no model
+            found = understand(kb, text, have_entry="entry" in state.slots)  # guided mode: plain rules read the sentence
             self._apply_found(ctx, found)
-            if not found:
+            if not found and not pre_recorded:
                 return self._no_match(state, text, mode="fallback")
         elif text:
             hit = kb.search(text)
@@ -235,7 +400,7 @@ class TurnController:
     def _with_question(self, state: SessionState, say: str) -> str:
         a = current_assessment(ToolCtx(self.kb, state, state.lang))
         if state.phase == "COLLECT" and a.missing:
-            return say + " " + self.kb.slot_ask(a.missing[0], state.lang)
+            return say + " " + self._question(state, a.missing[0], state.lang)
         return say
 
     @staticmethod
@@ -245,6 +410,26 @@ class TurnController:
             return ". ".join(p.rstrip(".") for p in parts if p) + "."
         return atom.t("text", lang)
 
+    def _question(self, state: SessionState, slot: str, lang: str) -> str:
+        kb = self.kb
+        q = kb.slot_ask(slot, lang)
+        if slot == "entry_ok" and state.slots.get("entry"):
+            q = kb.s("entry_confirm", lang, "msg", entry=kb.value_label(state.slots["entry"], lang)) + " " + q
+        return q
+
+    def _plain(self, a: Assessment, lang: str) -> str:
+        for i in a.statements:
+            if is_plain(i):
+                return self.kb.atoms[i].t("text", lang)
+        return ""
+
+    def _offer_line(self, a: Assessment, lang: str) -> str:
+        n = sum(1 for d in a.documents if not self.kb.atoms[d].optional)
+        words = NUMBER_WORDS.get(lang, NUMBER_WORDS["en"])
+        one, many = THINGS.get(lang, THINGS["en"])
+        count = f"{words[n] if n < len(words) else n} {one if n == 1 else many}"
+        return self.kb.s("offer_items", lang, "msg", n=count)
+
     def _result_say(self, state: SessionState) -> str:
         kb, lang = self.kb, state.lang
         a = current_assessment(ToolCtx(kb, state, lang))
@@ -252,22 +437,20 @@ class TurnController:
             return kb.atoms[a.handoff_atom].t("text", lang)
         if not a.outcome:
             return kb.slot_ask(a.missing[0], lang) if a.missing else kb.s("greeting", lang, "msg")
-        stmts = [kb.atoms[i] for i in a.statements][:2]
-        required = sum(1 for d in a.documents if not kb.atoms[d].optional)
-        tail = [kb.s("bring_n", lang, "msg", n=required)] if required else []
-        return " ".join([s.t("text", lang) for s in stmts] + tail)
+        return self._plain(a, lang)
 
     # ------------------------------------------------------------------ envelope
 
     def _envelope(self, state: SessionState, say: str | None, mode: str, status: str | None = None,
                   claims: list[str] | None = None, ask_slot: str | None = None,
-                  speak: str | None = None) -> dict:
+                  speak: str | None = None, pick_forms: bool = False, form_confirm: str | None = None) -> dict:
         kb, lang = self.kb, state.lang
         ctx = ToolCtx(kb, state, lang)
         a = current_assessment(ctx)
         phase = state.phase
         env: dict[str, Any] = {"session": state.id, "lang": lang, "mode": mode, "phase": phase,
                                "status": status or a.status, "claims": claims or [], "ask": None}
+        say_en: str | None = None
 
         if phase == "COLLECT" and a.missing:
             slot = ask_slot if ask_slot in a.missing else a.missing[0]
@@ -275,31 +458,56 @@ class TurnController:
             state.pending_slot = slot
             env["ask"] = {
                 "slot": slot,
-                "question": kb.slot_ask(slot, lang),
+                "question": self._question(state, slot, lang),
                 "options": [{"value": v, "label": kb.value_label(v, lang)} for v in spec["values"]],
             }
+            if lang != "en":
+                env["ask"]["question_en"] = self._question(state, slot, "en")
             hint_id = spec.get("hint_atom")
             if hint_id and state.unsure.get(slot):
                 env["ask"]["hint"] = kb.atoms[hint_id].t("text", lang)
             if say is None:
-                say = kb.s("pick_situation", lang, "msg") + " " + kb.slot_ask(slot, lang) if slot == "topic" else self._fallback_question(state, slot)
+                say = (kb.s("pick_situation", lang, "msg") + " " + kb.slot_ask(slot, lang)) if slot == "entry" else self._fallback_question(state, slot)
+                say_en = ((kb.s("pick_situation", "en", "msg") + " " + kb.slot_ask(slot, "en")) if slot == "entry"
+                          else self._question(state, slot, "en"))
         else:
             state.pending_slot = None
 
         if phase in ("RESULT", "WALKTHROUGH") and a.outcome:
             env["result"] = self._result_block(a, lang, state.slots.get("bank"))
-            if say is None:
-                say = self._result_say(state)
+            if phase == "RESULT" and state.result_announced != a.outcome:
+                state.result_announced = a.outcome
+                state.offer, state.reading = True, None
+            if say is None and phase == "RESULT":
+                say = self._plain(a, lang)
+                say_en = self._plain(a, "en")
+            if phase == "RESULT":
+                if state.reading is not None:
+                    docs = a.documents
+                    d = kb.atoms[docs[min(state.reading, len(docs) - 1)]]
+                    item = f"{d.t('name', lang)}. {d.t('reason', lang)}."
+                    env["reading"] = {"index": state.reading + 1, "total": len(docs), "name": d.t("name", lang),
+                                      "reason": d.t("reason", lang), "id": d.id}
+                    say = item
+                    say_en = f"{d.t('name', 'en')}. {d.t('reason', 'en')}."
+                elif state.offer:
+                    env["offer"] = self._offer_line(a, lang)
+                    if lang != "en":
+                        env["offer_en"] = self._offer_line(a, "en")
+                    speak = (speak or say or "") + " " + env["offer"]
         if phase == "HANDOFF" and a.handoff_atom:
             atom = kb.atoms[a.handoff_atom]
-            env["handoff"] = {"atom": atom.id, "text": atom.t("text", lang), "tags": self._tags(atom.tags, lang)}
+            env["handoff"] = {"atom": atom.id, "text": atom.t("text", lang), "tags": self._tags(atom.tags, lang),
+                              "summary": self._handoff_summary(state, atom, lang)}
             if say is None:
                 say = atom.t("text", lang)
+            say_en = atom.t("text", "en")
         if phase == "WALKTHROUGH" and state.cursor:
             fields = kb.form_fields(state.cursor["form"])
             idx = state.cursor["idx"]
             if idx < len(fields):
                 atom = fields[idx]
+                form_atom = kb.form(state.cursor["form"])
                 env["walk"] = {
                     "form": state.cursor["form"],
                     "index": idx + 1,
@@ -308,12 +516,25 @@ class TurnController:
                     "explain": atom.t("explain", lang),
                     "bank_only": atom.extra.get("fill") == "office",
                     "confirm": bool(atom.extra.get("confirm")),
-                    "annex": kb.form(state.cursor["form"]).extra.get("annex"),
+                    "annex": form_atom.extra.get("annex"),
+                    "title": form_atom.t("title", lang),
+                    "note": kb.s("walk_note", lang),
                 }
-        env["known"] = {"topic": state.slots.get("topic"), "bank": state.slots.get("bank")}  # categories only
+                if lang != "en":
+                    env["walk"]["label_en"] = atom.t("label", "en")
+                    env["walk"]["explain_en"] = atom.t("explain", "en")
+        env["known"] = {"entry": state.slots.get("entry"), "bank": state.slots.get("bank")}  # categories only
         env["can_walk"] = bool(phase == "RESULT" and a.outcome and any(kb.form(f) for f in a.forms))
+        if pick_forms:
+            env["pick_forms"] = True
+        if form_confirm:
+            f = kb.form(form_confirm)
+            env["form_confirm"] = {"id": form_confirm, "annex": f.extra.get("annex"), "title": f.t("title", lang)}
         env["say"] = say or ""
-        env["speak"] = speak or say or ""  # what the voice reads: may add the verbatim facts to the on-screen sentence
+        if say_en and lang != "en" and say_en != say:
+            env["say_en"] = say_en
+        env["speak"] = speak or say or ""  # what the voice reads: may add the offer line to the on-screen sentence
+        env["turns"] = split_turns(env["speak"]) if env["speak"] else []
         env["footer"] = kb.s("verified_footer", lang)
         if state.pending_user:
             state.add_history("user", state.pending_user)
@@ -323,9 +544,27 @@ class TurnController:
         self._log_turn(state, mode, a)
         return env
 
+    def _handoff_summary(self, state: SessionState, atom, lang: str) -> dict:
+        """The hand-off is a mock: a summary card with categories only. No names, no numbers."""
+        kb = self.kb
+        answers = []
+        for slot in state.slot_order:
+            if slot in ("entry_ok",) or slot not in state.slots:
+                continue
+            answers.append({"question": kb.slot_ask(slot, lang), "answer": kb.value_label(state.slots[slot], lang)})
+        entry = state.slots.get("entry")
+        bank = state.slots.get("bank")
+        return {
+            "situation": kb.value_label(entry, lang) if entry else None,
+            "bank": kb.s("bank_sbi" if bank == "SBI" else "bank_other", lang) if bank else None,
+            "answers": answers,
+            "reason": atom.t("text", lang),
+            "time": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        }
+
     def _fallback_question(self, state: SessionState, slot: str) -> str:
         kb, lang = self.kb, state.lang
-        q = kb.slot_ask(slot, lang)
+        q = self._question(state, slot, lang)
         hint_id = kb.slots[slot].get("hint_atom")
         if hint_id and state.unsure.get(slot):
             q = kb.atoms[hint_id].t("text", lang) + " " + q
@@ -336,37 +575,52 @@ class TurnController:
 
     def _result_block(self, a: Assessment, lang: str, bank: str | None = None) -> dict:
         kb = self.kb
-        script = None
-        if a.scripts:
-            sc = kb.atoms[a.scripts[0]]
-            script = {"id": sc.id, "lines": sc.t("say", lang).split("\n"), "lines_en": sc.t("say", "en").split("\n"),
-                      "tags": self._tags(sc.tags, lang)}
         docs = []
         for i in a.documents:
             d = kb.atoms[i]
             docs.append({
                 "id": d.id, "name": d.t("name", lang), "detail": d.t("detail", lang), "reason": d.t("reason", lang),
                 "tags": self._tags(d.tags, lang), "optional": d.optional, "form": d.form,
+                "name_en": d.t("name", "en") if lang != "en" else None,
+                "reason_en": d.t("reason", "en") if lang != "en" else None,
             })
-        stmts = [{"id": s.id, "text": s.t("text", lang), "tags": self._tags(s.tags, lang)}
-                 for s in (kb.atoms[i] for i in a.statements)]
-        forms = [{"id": f, "annex": kb.form(f).extra.get("annex"), "title": kb.form(f).t("title", lang), "available": True}
-                 for f in a.forms if kb.form(f)]
+        plain = self._plain(a, lang)
+        timeline, stmts, also = [], [], None
+        for i in a.statements:
+            atom = kb.atoms[i]
+            row = {"id": atom.id, "text": atom.t("text", lang), "tags": self._tags(atom.tags, lang),
+                   "text_en": atom.t("text", "en") if lang != "en" else None}
+            if is_plain(i):
+                continue
+            if is_timeline(i):
+                timeline.append(row)
+            elif i == "s.common_also":
+                also = row  # one line after the checklist: not ticked, not counted
+            else:
+                stmts.append(row)
+        forms = []
+        for f in a.forms:
+            fa = kb.form(f)
+            if fa:
+                forms.append({"id": f, "annex": fa.extra.get("annex"), "title": fa.t("title", lang),
+                              "also": fa.aliases, "available": True})
         required = sum(1 for d in docs if not d["optional"])
-        return {"outcome": a.outcome, "documents": docs, "statements": stmts, "forms": forms, "script": script,
-                "sources": kb.public_sources(bank), "required_count": required, "optional_count": len(docs) - required}
+        return {"outcome": a.outcome, "plain": plain, "plain_en": self._plain(a, "en") if lang != "en" else None,
+                "documents": docs, "statements": stmts, "timeline": timeline, "also_ask": also, "forms": forms,
+                "sources": kb.public_sources(bank), "required_count": required, "optional_count": 0,
+                "ready_note": kb.s("get_ready_note", lang)}
 
     def _log_turn(self, state: SessionState, mode: str, a: Assessment) -> None:
         state.mode_last = mode
         step = a.missing[0] if a.missing else state.phase
         self.log.write("turn", sid=state.id, lang=state.lang, mode=mode, route=a.route, bank=state.slots.get("bank"),
-                       situation=state.slots.get("topic"), phase=state.phase, status=a.status, step=step)
+                       situation=state.slots.get("entry"), phase=state.phase, status=a.status, step=step)
         if a.outcome and state.outcome_logged != a.outcome:
             state.outcome_logged = a.outcome
             self.log.write("outcome", sid=state.id, lang=state.lang, route=a.route, bank=state.slots.get("bank"),
                            outcome=a.outcome, status=a.status)
 
-    # ------------------------------------------------------------------ print summary
+    # ------------------------------------------------------------------ print summary (PRD section 14)
 
     def summary(self, state: SessionState) -> dict:
         kb, lang = self.kb, state.lang
@@ -375,17 +629,21 @@ class TurnController:
         bank = state.slots.get("bank")
         block = self._result_block(a, lang, bank) if a.outcome else {}
         docs, forms = block.get("documents", []), block.get("forms", [])
-        confirm = [d["name"] for d in docs if any(t["tag"] in ("CHECK", "COMMON") for t in d["tags"])]
-        confirm += [kb.atoms[i].t("text", lang) for i in a.statements if "CHECK" in kb.atoms[i].tags]
+        confirm = [kb.atoms[i].t("text", lang) for i in a.statements if "CHECK" in kb.atoms[i].tags and i != "s.common_also"]
+        if bank != "SBI" and bank:
+            pass  # the other-bank line is already one of the CHECK statements
         unanswered = [kb.slot_ask(s, lang) for s in a.missing]
+        unanswered += [kb.slot_ask(s, lang) for s, n in state.unsure.items() if n and s not in state.slots]
         handoff = kb.atoms[a.handoff_atom].t("text", lang) if a.handoff_atom else None
+        entry = state.slots.get("entry")
         return {
             "title": kb.s("summary_title", lang),
-            "situation": kb.value_label(state.slots["topic"], lang) if "topic" in state.slots else None,
-            "script": block.get("script"),
+            "situation": kb.value_label(entry, lang) if entry else None,
             "sources": block.get("sources", []),
             "bank": kb.s("bank_sbi" if bank == "SBI" else "bank_other", lang) if bank else None,
             "documents": docs,
+            "also_ask": block.get("also_ask"),
+            "must_give": [t["text"] for t in block.get("timeline", [])],
             "forms": forms,
             "hand_filled_note": kb.s("hand_banner", lang),
             "confirm": confirm,
@@ -395,7 +653,8 @@ class TurnController:
             "staff_line": kb.s("summary_staff", lang),
             "staff_line_en": kb.s("summary_staff", "en"),
             "labels": {k: kb.s(k, lang) for k in ("summary_docs", "summary_forms", "summary_confirm", "summary_situation",
-                                                  "summary_bank", "summary_sources", "print_now", "bring_if_have", "summary_counter", "counter_english")},
+                                                  "summary_bank", "summary_sources", "print_now", "summary_must_give",
+                                                  "summary_also_ask", "summary_unanswered", "summary_other_labels")},
         }
 
 

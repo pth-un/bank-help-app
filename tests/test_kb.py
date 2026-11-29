@@ -60,7 +60,7 @@ def test_search_never_returns_handoff_atoms(kb):
 def test_documents_follow_conditions(kb):
     nominee = {x.id for x in kb.documents_for({"route": "nominee"})}
     heir = {x.id for x in kb.documents_for({"route": "heir_small"})}
-    assert "doc.claim_form_nominee" in nominee - heir
+    assert "doc.claim_form_v" in nominee - heir
     assert "doc.indemnity_bond" in heir - nominee
 
 

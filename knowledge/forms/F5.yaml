@@ -1,0 +1,102 @@
+form:
+  id: F5
+  annex: Annex IX
+  aliases:
+  - Annex I-E
+  used_by: heir
+  provenance:
+  - src: src.rbi_rbc
+    loc: Annex IX text; para 315
+  title:
+    en: 'Annex IX (also Annex I-E): declaration on the legal heirs'
+    hinglish: 'Annex IX (Annex I-E bhi): legal heirs par declaration'
+    hi: 'Annex IX (Annex I-E भी): कानूनी वारिसों पर घोषणा'
+fields:
+- id: f5.stamp
+  seq: 1
+  fill: hand
+  label:
+    en: 'Top of the page: stamp paper'
+    hinglish: 'Page ke upar: stamp paper'
+    hi: 'पन्ने के ऊपर: स्टाम्प पेपर'
+  explain:
+    en: This declaration is to be duly stamped as per the Stamp Act of the State. It is made by an independent person, not by the claimants.
+    hinglish: Is declaration par State ke Stamp Act ke hisaab se stamp lagna hai. Ise ek independent vyakti banata hai, claim karne wale nahi.
+    hi: इस घोषणा पर राज्य के स्टाम्प अधिनियम के अनुसार स्टाम्प लगना है। इसे एक स्वतंत्र व्यक्ति बनाता है, दावा करने वाले नहीं।
+- id: f5.declarant
+  seq: 2
+  fill: hand
+  label:
+    en: 'The declarant: name, parentage and address'
+    hinglish: 'Declaration dene wala: naam, pita ka naam aur pata'
+    hi: 'घोषणा करने वाला: नाम, पिता का नाम और पता'
+  explain:
+    en: The independent person writes their own name, their father's or parent's name, and their address.
+    hinglish: Independent vyakti apna naam, pita ya abhibhavak ka naam, aur apna pata likhta hai.
+    hi: स्वतंत्र व्यक्ति अपना नाम, पिता या अभिभावक का नाम, और अपना पता लिखता है।
+- id: f5.deceased
+  seq: 3
+  fill: hand
+  label:
+    en: 'The person who died: name, date and place of death'
+    hinglish: 'Jinki mrityu hui: naam, mrityu ki tareekh aur jagah'
+    hi: 'जिनकी मृत्यु हुई: नाम, मृत्यु की तारीख़ और जगह'
+  explain:
+    en: Write the name of the person who died, the date and place of death, and that the person died without a will.
+    hinglish: Jinki mrityu hui unka naam, mrityu ki tareekh aur jagah likhiye, aur yeh ki unki mrityu bina will ke hui.
+    hi: जिनकी मृत्यु हुई उनका नाम, मृत्यु की तारीख़ और जगह लिखिए, और यह कि उनकी मृत्यु बिना वसीयत के हुई।
+- id: f5.years
+  seq: 4
+  fill: hand
+  label:
+    en: How many years the declarant has known the family
+    hinglish: Declaration dene wala parivaar ko kitne saal se jaanta hai
+    hi: घोषणा करने वाला परिवार को कितने साल से जानता है
+  explain:
+    en: Write how many years the independent person has known the family.
+    hinglish: Independent vyakti parivaar ko kitne saal se jaanta hai, woh likhiye.
+    hi: स्वतंत्र व्यक्ति परिवार को कितने साल से जानता है, वह लिखिए।
+- id: f5.heirs
+  seq: 5
+  fill: hand
+  label:
+    en: 'The legal heirs: name, age, relationship'
+    hinglish: 'Legal heirs: naam, umar, rishta'
+    hi: 'कानूनी वारिस: नाम, उम्र, रिश्ता'
+  explain:
+    en: List each legal heir with their name, age and relationship to the person who died.
+    hinglish: Har legal heir ka naam, umar aur mrit vyakti se rishta likhiye.
+    hi: हर कानूनी वारिस का नाम, उम्र और मृत व्यक्ति से रिश्ता लिखिए।
+- id: f5.independent
+  seq: 6
+  fill: hand
+  label:
+    en: Not related, no claim
+    hinglish: Rishtedaar nahi, koi claim nahi
+    hi: रिश्तेदार नहीं, कोई दावा नहीं
+  explain:
+    en: This says the declarant is not related to the person who died or to the heirs, and has no claim on the money.
+    hinglish: Isme likha hai ki declaration dene wala mrit vyakti ya vaarison ka rishtedaar nahi hai aur paise par uska koi claim nahi.
+    hi: इसमें लिखा है कि घोषणा करने वाला मृत व्यक्ति या वारिसों का रिश्तेदार नहीं है और पैसे पर उसका कोई दावा नहीं।
+- id: f5.bank
+  seq: 7
+  fill: hand
+  label:
+    en: The bank and the branch
+    hinglish: Bank aur branch
+    hi: बैंक और शाखा
+  explain:
+    en: Write the name of the bank and the branch where the claim is made.
+    hinglish: Jis bank aur branch mein claim ho raha hai, uska naam likhiye.
+    hi: जिस बैंक और शाखा में दावा हो रहा है, उसका नाम लिखिए।
+- id: f5.sign
+  seq: 8
+  fill: hand
+  label:
+    en: Signature of the declarant
+    hinglish: Declaration dene wale ka sign
+    hi: घोषणा करने वाले के हस्ताक्षर
+  explain:
+    en: 'The independent person signs here.'
+    hinglish: 'Independent vyakti yahan sign karta hai.'
+    hi: 'स्वतंत्र व्यक्ति यहाँ हस्ताक्षर करता है।'

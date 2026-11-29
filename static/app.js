@@ -8,7 +8,7 @@ const S = {
   modeChosen: localStorage.getItem("modeChosen") === "1",
   session: null, env: null, busy: false, listening: false, speaking: false, interim: "", idleHint: "",
   micDenied: false, micBroken: false, noSpeech: 0, warned: {}, audio: null,
-  topic: null, bank: null, sttOverride: null, transcribing: false,
+  entry: null, bank: null, sttOverride: null, transcribing: false, awaitForm: false, ready: null,
 };
 
 /* ------------------------------------------------------------------ helpers */
@@ -56,10 +56,23 @@ function scrollToNew(node) {
   });
 }
 
+/* PRD 3.3: if the device has no voice for the language, say so once and hide every Listen button. The screen text carries the content. */
+function voiceAvailable() {
+  if (!window.speechSynthesis) return false;
+  const vs = speechSynthesis.getVoices();
+  if (!vs.length) return true; // the list can load late: assume yes until it says otherwise
+  const want = S.lang === "en" ? ["en"] : ["hi"];
+  return vs.some((v) => want.some((w) => v.lang.toLowerCase().startsWith(w)));
+}
+
+function hindiNote() {
+  return S.lang === "en" ? null : h("p", { class: "tiny hindi-note" }, ui("hindi_note"));
+}
+
 function addAssistant(contents, hearText) {
   const bubble = h("div", { class: "bubble" }, contents);
-  if (hearText) bubble.append(h("button", { class: "hear", type: "button", "aria-label": ui("hear_icon"), title: ui("hear_icon"), html: ICON_SPEAKER,
-    onclick: () => { speak(hearText, true).then(afterSpeak); } }));
+  if (hearText && voiceAvailable()) bubble.append(h("button", { class: "hear", type: "button", "aria-label": ui("listen"), title: ui("listen"), html: ICON_SPEAKER,
+    onclick: () => { speakTurns(hearText, true).then(afterSpeak); } }));
   const node = h("div", { class: "msg assistant" }, bubble);
   $("chat").append(node);
   scrollToNew(node);
@@ -74,7 +87,7 @@ function addUser(text) {
 
 /* While the answer is being worked out, say what is happening. The lines move on every few seconds. */
 function thinkingSteps() {
-  const first = S.topic === "delayed" ? ui("think_delay") : (S.bank === "SBI" ? ui("think_sbi") : ui("think_other"));
+  const first = S.bank === "SBI" ? ui("think_sbi") : ui("think_other");
   return [first, ui("think_rules"), ui("think_docs"), ui("think_long")];
 }
 
@@ -99,19 +112,16 @@ function statusPill(status) {
 
 function tagChips(tags) { return h("div", { class: "chips" }, (tags || []).map((t) => h("span", { class: "chip-tag " + t.tag }, t.label))); }
 
+function enLine(text) {
+  return S.lang !== "en" && text ? h("p", { class: "en-line", lang: "en" }, text) : null;
+}
+
 function docRow(d) {
   return h("label", { class: "doc" },
     h("input", { type: "checkbox", "aria-label": d.name }),
-    h("div", {}, h("div", { class: "name" }, d.name), d.detail ? h("div", { class: "detail" }, d.detail) : null,
-      d.reason ? h("div", { class: "why" }, d.reason) : null, tagChips(d.tags)));
-}
-
-function scriptCard(sc) {
-  return h("div", {},
-    h("div", { class: "card-h" }, ui("counter_title")),
-    h("ul", { class: "script" }, sc.lines.map((l) => h("li", {}, l))),
-    h("button", { class: "linkbtn", type: "button", onclick: () => { speak(sc.lines.join(" "), true).then(afterSpeak); } }, ui("counter_hear")),
-    S.lang !== "en" ? h("details", { class: "visit" }, h("summary", {}, ui("counter_english")), h("ul", { class: "script" }, sc.lines_en.map((l) => h("li", {}, l)))) : null);
+    h("div", {}, h("div", { class: "name" }, d.name), enLine(d.name_en),
+      d.detail ? h("div", { class: "detail" }, d.detail) : null,
+      d.reason ? h("div", { class: "why" }, d.reason) : null, enLine(d.reason_en), tagChips(d.tags)));
 }
 
 function sourcesBlock(list, footer) {
@@ -122,45 +132,76 @@ function sourcesBlock(list, footer) {
     footer ? h("p", { class: "banner" }, footer) : null);
 }
 
+function ruleLine(s) {
+  return h("div", { class: "rules" }, h("div", {}, s.text), enLine(s.text_en), tagChips(s.tags));
+}
+
 function resultCard(env) {
   const r = env.result;
-  const need = r.documents.filter((d) => !d.optional), opt = r.documents.filter((d) => d.optional);
   return h("div", {},
     h("div", { class: "card-h" }, `${ui("what_to_bring")}: ${ui("n_items", { n: r.required_count })}`),
-    h("div", { class: "docs" }, need.map(docRow)),
-    opt.length ? h("div", { class: "card-h" }, ui("bring_if_have")) : null,
-    opt.length ? h("div", { class: "docs" }, opt.map(docRow)) : null,
-    h("div", { class: "card-h" }, ui("rules_heading")),
-    r.statements.map((s) => h("div", { class: "rules" }, h("div", {}, s.text), tagChips(s.tags))),
-    r.script ? scriptCard(r.script) : null,
-    r.forms.length ? h("p", { class: "banner" }, `${ui("forms_title")}: ` + r.forms.map((f) => f.annex).join(", ")) : null,
+    h("div", { class: "docs" }, r.documents.map(docRow)),
+    r.also_ask ? h("div", { class: "also" }, h("div", {}, r.also_ask.text), enLine(r.also_ask.text_en), tagChips(r.also_ask.tags)) : null,
+    r.timeline.length ? h("div", { class: "card-h" }, ui("summary_must_give")) : null,
+    r.timeline.map(ruleLine),
+    r.statements.length ? h("div", { class: "card-h" }, ui("rules_heading")) : null,
+    r.statements.map(ruleLine),
+    r.forms.length ? h("p", { class: "banner" }, `${ui("forms_title")}: ` + r.forms.map((f) => [f.annex].concat(f.also || []).join(" = ")).join("; ")) : null,
     sourcesBlock(r.sources, env.footer),
-    h("button", { class: "linkbtn", type: "button", onclick: () => {
-      speak(r.documents.filter((d) => !d.optional).map((d, i) => `${i + 1}. ${d.name}. ${d.reason || ""}`).join(" "), true).then(afterSpeak);
-    } }, ui("hear_all")),
     visitBlock());
+}
+
+function readingCard(rd) {
+  return h("div", {},
+    h("p", { class: "field-meta" }, `${rd.index} / ${rd.total}`),
+    h("div", { class: "progress" }, h("span", { style: `width:${Math.round((rd.index / rd.total) * 100)}%` })),
+    h("div", { class: "field-label" }, rd.name), h("p", { class: "field-explain" }, rd.reason));
+}
+
+function handoffCard(hd) {
+  const m = hd.summary;
+  if (!m) return null;
+  return h("div", { class: "card" },
+    h("div", { class: "card-h" }, ui("handoff_summary")),
+    m.situation ? h("p", {}, `${ui("summary_situation")}: ${m.situation}`) : null,
+    m.bank ? h("p", {}, `${ui("summary_bank")}: ${m.bank}`) : null,
+    m.answers.length ? h("ul", { class: "sources" }, m.answers.map((x) => h("li", {}, `${x.question} ${x.answer}`))) : null,
+    h("p", {}, m.reason), h("p", { class: "tiny" }, m.time));
 }
 
 function walkCard(w) {
   return h("div", {},
     h("p", { class: "field-meta" }, `${w.annex} · ${ui("field_of", { i: w.index, n: w.total })}`),
     h("div", { class: "progress" }, h("span", { style: `width:${Math.round((w.index / w.total) * 100)}%` })),
-    h("div", { class: "field-label" }, w.label),
+    h("div", { class: "field-label" }, w.label), enLine(w.label_en),
     w.bank_only ? h("div", { class: "note" }, ui("bank_part")) : h("p", { class: "field-explain" }, w.explain),
+    w.bank_only ? null : enLine(w.explain_en),
     w.confirm ? h("div", { class: "note" }, ui("confirm_branch")) : null,
-    w.index === 1 ? h("p", { class: "banner" }, ui("hand_banner")) : null);
+    w.index === 1 ? h("p", { class: "banner" }, ui("hand_banner")) : null,
+    h("p", { class: "tiny" }, w.note));
 }
 
+/* Optional, anonymous: categories only. */
 function visitBlock() {
   const body = h("div", {});
   const box = h("details", { class: "visit" }, h("summary", {}, ui("visit_title") + " · " + ui("visit_optional")), body);
-  const send1 = (extra) => { api("/api/outcome", { session: S.session, ...extra }).catch(() => {}); body.replaceChildren(h("p", { class: "field-meta" }, ui("visit_done"))); };
-  body.append(h("button", { class: "opt", type: "button", onclick: () => send1({ worked: "yes" }) }, label("yes")),
+  const done = () => body.replaceChildren(h("p", { class: "field-meta" }, ui("visit_done")));
+  const post = (extra) => api("/api/outcome", { session: S.session, ...extra }).catch(() => {});
+  const useful = (first) => {
+    body.replaceChildren(h("p", { class: "field-meta" }, ui("walk_useful_q")),
+      ...["yes", "no", "did_not_use"].map((k) => h("button", { class: "opt", type: "button", onclick: () => { post({ ...first, walkthrough_useful: k }); done(); } },
+        k === "did_not_use" ? ui("did_not_use") : label(k))));
+  };
+  const another = (first) => {
+    body.replaceChildren(h("p", { class: "field-meta" }, ui("another_visit_q")),
+      ...["yes", "no"].map((k) => h("button", { class: "opt", type: "button", onclick: () => useful({ ...first, another_visit: k }) }, label(k))));
+  };
+  body.append(h("button", { class: "opt", type: "button", onclick: () => another({ worked: "yes" }) }, label("yes")),
     h("button", { class: "opt", type: "button", onclick: () => {
       body.replaceChildren(...["missing_document", "unclear_form", "bank_said_another_visit", "other", "not_sure"].map((k) =>
-        h("button", { class: "opt", type: "button", onclick: () => send1({ worked: "no", reason: k, another_visit: k === "other" || k === "not_sure" ? null : "yes" }) }, ui("reason_" + k))));
+        h("button", { class: "opt", type: "button", onclick: () => another({ worked: "no", reason: k }) }, ui("reason_" + k))));
     } }, label("no")),
-    h("button", { class: "opt", type: "button", onclick: () => send1({ worked: "not_yet" }) }, ui("not_yet")));
+    h("button", { class: "opt", type: "button", onclick: () => another({ worked: "not_yet" }) }, ui("not_yet")));
   return box;
 }
 
@@ -168,11 +209,18 @@ function renderEnv(env) {
   const parts = [];
   if (env.status) parts.push(statusPill(env.status));
   const walking = env.phase === "WALKTHROUGH" && env.walk;
-  if (env.say && !(walking && env.mode === "system")) parts.push(h("p", { class: "say" }, env.say));
+  const reading = env.phase === "RESULT" && env.reading;
+  if (env.say && !(walking && env.mode === "system") && !reading) parts.push(h("p", { class: "say" }, env.say), enLine(env.say_en));
   if (env.ask && env.ask.hint) parts.push(h("div", { class: "hint" }, env.ask.hint));
   if (walking) parts.push(walkCard(env.walk));
-  else if (env.result && (env.phase === "RESULT")) parts.push(resultCard(env));
-  addAssistant(parts, env.speak || env.say);
+  else if (env.result && env.phase === "RESULT") {
+    if (reading) parts.push(readingCard(env.reading));
+    else if (env.offer) parts.push(h("p", { class: "say" }, env.offer), enLine(env.offer_en));
+    parts.push(resultCard(env));
+  }
+  if (env.handoff) parts.push(handoffCard(env.handoff));
+  parts.push(hindiNote());
+  addAssistant(parts, env.turns && env.turns.length ? env.turns : (env.speak || env.say));
 }
 
 /* ------------------------------------------------------------------ quick replies */
@@ -186,29 +234,69 @@ function setChips(list) {
   requestAnimationFrame(() => { if (!S.tallLast) chat.scrollTop = chat.scrollHeight; });
 }
 const choose = (payload) => (text) => {
-  if (payload.tap && payload.tap.slot === "topic") S.topic = payload.tap.value;
+  if (payload.tap && payload.tap.slot === "entry") S.entry = payload.tap.value;
   if (payload.tap && payload.tap.slot === "bank") S.bank = payload.tap.value;
+  S.ready = null; S.awaitForm = false;
   addUser(text); send(payload);
 };
 
 function situationChips() {
-  return S.cfg.situations.map((s) => chip(label(s.value), choose({ tap: { slot: "topic", value: s.value } })));
+  const c = S.cfg.situations.map((s) => chip(label(s.value), choose({ tap: { slot: "entry", value: s.value } })));
+  c.push(chip(ui("form_code_btn"), askFormCode, "quiet"));
+  return c;
+}
+
+function askFormCode() {
+  S.awaitForm = true;
+  addUser(ui("form_code_btn"));
+  addAssistant([h("p", { class: "say" }, ui("form_code_prompt")), enLine(msg_en("form_code_prompt"))], ui("form_code_prompt"));
+  setChips(formPickChips());
+  $("typed").focus();
+}
+const msg_en = (k) => ((S.cfg.strings.ui[k] || {}).en);
+
+function formPickChips() {
+  return S.cfg.forms.map((f) => chip(`${f.annex}`, () => { addUser(f.annex); send({ action: "form_code", text: f.annex }); }));
+}
+
+/* PRD 4.5: before the walkthrough, the checklist and the note that the form is filled by hand. */
+function getReady(env, formId) {
+  S.ready = formId;
+  const r = env.result;
+  addAssistant([h("div", { class: "card-h" }, ui("get_ready_title")),
+    h("ul", { class: "sources" }, r.documents.map((d) => h("li", {}, `${d.name}: ${d.reason}`))),
+    h("p", { class: "banner" }, r.ready_note)], `${ui("get_ready_title")}. ${r.documents.map((d) => d.name).join(". ")}. ${r.ready_note}`);
+  setChips([chip(ui("have_these"), choose({ action: "walk_start:" + formId }), "primary"),
+    chip(ui("repeat"), () => getReady(env, formId)), chip(ui("back"), () => setChips(chipsFor(env)), "quiet")]);
 }
 
 function chipsFor(env) {
+  if (env.form_confirm) {
+    return [chip(label("yes"), choose({ action: "form_confirm" }), "primary"), chip(ui("walk_another"), () => { setChips(formPickChips()); }, "quiet")];
+  }
+  if (env.pick_forms) return formPickChips().concat([chip(ui("talk_person"), choose({ action: "handoff" }), "quiet")]);
   if (env.phase === "WALKTHROUGH" && env.walk) {
-    return [chip(ui("next"), choose({ action: "walk_next" }), "primary"), chip(ui("repeat"), choose({ action: "walk_repeat" })),
+    return [chip(label("yes"), choose({ action: "walk_next" }), "primary"), chip(ui("repeat"), choose({ action: "walk_repeat" })),
       chip(ui("back"), choose({ action: "walk_back" })), chip(ui("ask_branch"), choose({ action: "ask_branch" })),
       chip(ui("stop"), choose({ action: "walk_stop" }), "quiet")];
   }
   if (env.ask) {
     const c = env.ask.options.map((o) => chip(o.label, choose({ tap: { slot: env.ask.slot, value: o.value } }), ["yes", "SBI"].includes(o.value) ? "primary" : ""));
-    c.push(chip(ui("back"), choose({ action: "back" }), "quiet"));
+    c.push(chip(ui("hear_question"), () => speak(env.ask.question, true).then(afterSpeak), "quiet"));
+    c.push(chip(ui("back"), choose({ action: "back" }), "quiet"), chip(ui("restart"), startChat, "quiet"));
     return c;
+  }
+  if (env.phase === "RESULT" && env.reading) {
+    return [chip(ui("list_next"), choose({ action: "read_next" }), "primary"), chip(ui("repeat"), choose({ action: "read_repeat" })),
+      chip(ui("back"), choose({ action: "read_back" })), chip(ui("stop"), choose({ action: "read_stop" }), "quiet")];
   }
   if (env.phase === "RESULT") {
     const c = [];
-    if (env.can_walk) c.push(chip(ui("walk_form"), choose({ action: "walk_start" }), "primary"));
+    if (env.offer) c.push(chip(ui("hear_list_yes"), choose({ action: "read_start" }), "primary"), chip(ui("no_thanks"), choose({ action: "offer_no" })));
+    if (env.can_walk) {
+      env.result.forms.forEach((f, i) => c.push(chip(env.result.forms.length > 1 ? `${ui("walk_form")}: ${f.annex}` : ui("walk_form"),
+        () => { addUser(ui("walk_form")); getReady(env, f.id); }, i === 0 && !env.offer ? "primary" : "")));
+    }
     c.push(chip(ui("print"), showSummary), chip(ui("talk_person"), choose({ action: "handoff" })), chip(ui("restart"), startChat, "quiet"));
     return c;
   }
@@ -227,7 +315,8 @@ async function send(payload) {
   try {
     env = await api("/api/turn", { session: S.session, lang: S.lang, ...payload });
     S.session = env.session; S.env = env;
-    if (env.known) { S.topic = env.known.topic || S.topic; S.bank = env.known.bank || S.bank; }
+    if (env.known) { S.entry = env.known.entry || S.entry; S.bank = env.known.bank || S.bank; }
+    paintProgress(env);
     stopTyping(typing);
     renderEnv(env);
     setChips(chipsFor(env));
@@ -238,13 +327,23 @@ async function send(payload) {
   } finally {
     S.busy = false; paintDock();
   }
-  if (env && S.voiceMode) speak(env.speak || env.say).then(afterSpeak);
+  if (env && S.voiceMode) speakTurns(env.turns && env.turns.length ? env.turns : [env.speak || env.say]).then(afterSpeak);
 }
 
 function sendText(text) {
   if (/\bsbi\b|state bank|एसबीआई/i.test(text)) S.bank = "SBI"; // only used to word the progress line
-  if (/locker|लॉकर/i.test(text)) S.topic = "locker";
-  addUser(text); send({ text });
+  addUser(text);
+  if (S.awaitForm) { S.awaitForm = false; send({ action: "form_code", text }); return; }
+  send({ text });
+}
+
+/* PRD 4.1: 1 Tell us, 2 Questions, 3 Documents and form. Hidden on home. */
+function paintProgress(env) {
+  const bar = $("progress");
+  if (!env) { bar.hidden = true; return; }
+  const step = (env.phase === "RESULT" || env.phase === "WALKTHROUGH") ? 3 : (env.known && env.known.entry ? 2 : 1);
+  bar.hidden = false;
+  [...bar.children].forEach((li, i) => { li.classList.toggle("on", i + 1 <= step); li.classList.toggle("now", i + 1 === step); });
 }
 
 $("composer").addEventListener("submit", (e) => {
@@ -370,6 +469,13 @@ function speak(text, force) {
       })();
     } else viaBrowser(text);
   });
+}
+
+/* PRD 5.1: each spoken turn is under 60 words. The server splits the reply into turns; speak them one after another. */
+async function speakTurns(list, force) {
+  const turns = (Array.isArray(list) ? list : [list]).filter(Boolean);
+  for (const t of turns) { if (!(await speak(t, force))) return false; }
+  return turns.length > 0;
 }
 
 /* In voice mode, listen again as soon as the reply has been spoken. */
@@ -539,6 +645,7 @@ function applyStrings() {
   $("menu-lang-label").textContent = ui("menu_language");
   $("menu-restart").textContent = ui("restart");
   $("menu-btn").setAttribute("aria-label", ui("menu"));
+  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = ui(el.dataset.i18n); });
   paintHeader(); paintDock();
 }
 
@@ -548,8 +655,8 @@ function setVoiceMode(on) {
   paintHeader();
   if (on) {
     S.micBroken = false; S.warned = {};
-    const last = S.env ? (S.env.speak || S.env.say) : msg("greeting");
-    speak(last).then(afterSpeak); // switching voice mode on starts talking straight away
+    const last = S.env ? (S.env.turns && S.env.turns.length ? S.env.turns : [S.env.speak || S.env.say]) : [msg("greeting")];
+    speakTurns(last).then(afterSpeak); // switching voice mode on starts talking straight away
   } else { stopSpeaking(); stopListening(true); }
 }
 
@@ -598,7 +705,8 @@ function showGate(kind) {
 
 function startChat() {
   stopSpeaking(); stopListening(true);
-  S.session = null; S.env = null; S.busy = false; S.warned = {}; S.micBroken = false; S.noSpeech = 0; S.idleHint = ""; S.topic = null; S.bank = null;
+  S.session = null; S.env = null; S.busy = false; S.warned = {}; S.micBroken = false; S.noSpeech = 0; S.idleHint = ""; S.entry = null; S.bank = null; S.awaitForm = false; S.ready = null;
+  paintProgress(null);
   $("chat").replaceChildren();
   const greet = msg("greeting");
   addAssistant([h("p", { class: "say" }, greet)], greet);
@@ -622,12 +730,13 @@ async function showSummary() {
     s.bank ? h("p", {}, `${L.summary_bank}: ${s.bank}`) : null,
     s.handoff ? h("p", {}, h("b", {}, s.handoff)) : null,
     s.documents.length ? h("h2", {}, L.summary_docs) : null, h("ul", { style: "list-style:none;padding:0" }, s.documents.map(li)),
-    s.script ? h("h2", {}, L.summary_counter) : null, s.script ? h("ul", {}, s.script.lines.map((x) => h("li", {}, x))) : null,
-    s.script && S.lang !== "en" ? h("p", { class: "small" }, L.counter_english) : null,
-    s.script && S.lang !== "en" ? h("ul", { lang: "en" }, s.script.lines_en.map((x) => h("li", {}, x))) : null,
-    s.forms.length ? h("h2", {}, L.summary_forms) : null, h("ul", {}, s.forms.map((f) => h("li", {}, `${f.annex}: ${f.title}`))),
+    s.also_ask ? h("p", {}, h("i", {}, `${L.summary_also_ask}: ${s.also_ask.text}`)) : null,
+    s.forms.length ? h("h2", {}, L.summary_forms) : null,
+    h("ul", {}, s.forms.map((f) => h("li", {}, `${f.annex}${(f.also || []).length ? " (" + f.also.join(", ") + ")" : ""}: ${f.title}`))),
     s.forms.length ? h("p", { class: "small" }, s.hand_filled_note) : null,
+    s.must_give.length ? h("h2", {}, L.summary_must_give) : null, h("ul", {}, s.must_give.map((c) => h("li", {}, c))),
     s.confirm.length ? h("h2", {}, L.summary_confirm) : null, h("ul", {}, s.confirm.map((c) => h("li", {}, c))),
+    s.unanswered.length ? h("h2", {}, L.summary_unanswered) : null,
     s.unanswered.length ? h("ul", {}, s.unanswered.map((c) => h("li", {}, c))) : null,
     s.sources && s.sources.length ? h("h2", {}, L.summary_sources) : null, h("ul", {}, (s.sources || []).map((x) => h("li", {}, `${x.title} · ${x.url}`))),
     h("p", { class: "small" }, s.footer), h("p", {}, s.staff_line), h("p", { lang: "en" }, s.staff_line_en)].filter(Boolean));

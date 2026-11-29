@@ -25,9 +25,9 @@ from bank_saathi.config import ROOT, load_settings  # noqa: E402
 
 CASES = [
     # (lang, voice used to speak, what the "user" says, words the transcript should contain, expected state afterwards)
-    ("en", "en-IN-PrabhatNeural", "My husband died. I am the nominee and the account is in SBI.", ["nominee", "SBI"], {"role": "nominee", "bank": "SBI"}),
-    ("hi", "hi-IN-MadhurNeural", "मेरे पिता का खाता है, कोई नॉमिनी नहीं है", ["नॉमिनी"], {"role": "heir", "nominee_exists": "no"}),
-    ("en", "en-IN-NeerjaNeural", "I want to open my late mother's locker.", ["locker"], {"topic": "locker"}),
+    ("en", "en-IN-PrabhatNeural", "My husband died. I am the nominee and the account is in SBI.", ["nominee", "SBI"], {"entry": "nominee", "bank": "SBI"}),
+    ("hi", "hi-IN-MadhurNeural", "मेरे पिता का खाता है, कोई नॉमिनी नहीं है", ["नॉमिनी"], {"entry": "heir"}),
+    ("en", "en-IN-NeerjaNeural", "I am the survivor of a joint account.", ["joint"], {"entry": "joint"}),
 ]
 
 

@@ -1,0 +1,80 @@
+form:
+  id: F3
+  annex: Annex VII
+  aliases:
+  - Annex I-C
+  used_by: heir
+  provenance:
+  - src: src.rbi_rbc
+    loc: Annex VII text; para 315
+  title:
+    en: 'Annex VII (also Annex I-C): bond of indemnity'
+    hinglish: 'Annex VII (Annex I-C bhi): indemnity bond'
+    hi: 'Annex VII (Annex I-C भी): क्षतिपूर्ति बॉन्ड'
+fields:
+- id: f3.stamp
+  seq: 1
+  fill: hand
+  label:
+    en: 'Top of the page: stamp paper'
+    hinglish: 'Page ke upar: stamp paper'
+    hi: 'पन्ने के ऊपर: स्टाम्प पेपर'
+  explain:
+    en: This bond is to be duly stamped as per the Stamp Act of the State. Get it stamped before you sign.
+    hinglish: Is bond par State ke Stamp Act ke hisaab se stamp lagna hai. Sign karne se pehle stamp lagwaiye.
+    hi: इस बॉन्ड पर राज्य के स्टाम्प अधिनियम के अनुसार स्टाम्प लगना है। हस्ताक्षर से पहले स्टाम्प लगवाइए।
+- id: f3.claimants
+  seq: 2
+  fill: hand
+  label:
+    en: Names of the claimants
+    hinglish: Claim karne walon ke naam
+    hi: दावा करने वालों के नाम
+  explain:
+    en: Write the names of the people who are claiming the money.
+    hinglish: Jo log paisa claim kar rahe hain unke naam likhiye.
+    hi: जो लोग पैसा दावा कर रहे हैं उनके नाम लिखिए।
+- id: f3.accounts
+  seq: 3
+  fill: hand
+  label:
+    en: The sum and the deposit accounts
+    hinglish: Raashi aur deposit account
+    hi: राशि और जमा खाते
+  explain:
+    en: Write the deposit accounts of the person who died and the total sum being claimed.
+    hinglish: Jinki mrityu hui unke deposit account aur claim ki ja rahi kul raashi likhiye.
+    hi: जिनकी मृत्यु हुई उनके जमा खाते और दावा की जा रही कुल राशि लिखिए।
+- id: f3.promise
+  seq: 4
+  fill: hand
+  label:
+    en: The promise to protect the bank
+    hinglish: Bank ko surakshit rakhne ka vaada
+    hi: बैंक को सुरक्षित रखने का वादा
+  explain:
+    en: Read this part. It says that if another heir claims later, the claimants will protect the bank. You agree to this by signing.
+    hinglish: Yeh hissa padhiye. Isme likha hai ki agar baad mein koi aur vaaris claim kare, to claim karne wale bank ko bachayenge. Sign karke aap ismein sahmat hote hain.
+    hi: यह हिस्सा पढ़िए। इसमें लिखा है कि अगर बाद में कोई और वारिस दावा करे, तो दावा करने वाले बैंक को बचाएँगे। हस्ताक्षर करके आप इससे सहमत होते हैं।
+- id: f3.sign
+  seq: 5
+  fill: hand
+  label:
+    en: Signatures of the claimants
+    hinglish: Claim karne walon ke sign
+    hi: दावा करने वालों के हस्ताक्षर
+  explain:
+    en: Each claimant signs here. Sign at the branch.
+    hinglish: Har claim karne wala yahan sign karta hai. Branch mein sign kijiye.
+    hi: हर दावा करने वाला यहाँ हस्ताक्षर करता है। शाखा में हस्ताक्षर कीजिए।
+- id: f3.surety
+  seq: 6
+  fill: hand
+  label:
+    en: 'Surety signatures: only for claims above the limit'
+    hinglish: 'Surety ke sign: sirf limit se upar ke claim ke liye'
+    hi: 'ज़मानती के हस्ताक्षर: सिर्फ़ सीमा से ऊपर के दावे के लिए'
+  explain:
+    en: Sureties sign only when the claim is above the limit. Leave this empty for your claim.
+    hinglish: Surety tabhi sign karte hain jab claim limit se upar ho. Aapke claim ke liye ise khaali chhodiye.
+    hi: ज़मानती तभी हस्ताक्षर करते हैं जब दावा सीमा से ऊपर हो। आपके दावे के लिए इसे खाली छोड़िए।

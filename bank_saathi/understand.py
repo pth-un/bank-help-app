@@ -66,65 +66,52 @@ def parse_days(text: str) -> int | None:
     return None
 
 
-def understand(kb: KB, text: str) -> dict:
-    """Return {slot: value} for everything the sentence clearly says."""
+def route_entry(kb: KB, text: str) -> str | None:
+    """PRD 8.1: the first sentence picks the entry point only. Legal heir, then joint, then nominee."""
+    t = norm(text)
+    router = kb.lexicon["router"]
+    for key in router["order"]:
+        if _has(t, router[key]):
+            return key
+    return None
+
+
+def out_of_scope(kb: KB, text: str) -> bool:
+    """PRD 8.1 rule 1a: locker, missing person, NRI or abroad. Goes straight to a person."""
+    return _has(norm(text), kb.lexicon["out_of_scope"])
+
+
+def understand(kb: KB, text: str, have_entry: bool = False) -> dict:
+    """Return {slot: value} for what the sentence clearly says: the entry point (until one is set) and the bank.
+    No other answer is ever read from a free sentence: the questions decide the path."""
     t = norm(text)
     if not t:
         return {}
-    lex, ex = kb.lexicon, kb.lexicon["extract"]
     found: dict[str, str] = {}
-
-    # topic: a locker or a delay is explicit; otherwise a claim about money
-    for topic in ("locker", "delayed", "deposit"):
-        if _has(t, ex["topic"][topic]):
-            found["topic"] = topic
-            break
-
-    # bank
+    if not have_entry:
+        entry = route_entry(kb, text)
+        if entry:
+            found["entry"] = entry
     if re.search(r"\bsbi\b|state bank|एसबीआई", t):
         found["bank"] = "SBI"
     elif re.search(BANK_OTHER, t) or _has(t, ["doosra bank", "dusra bank", "another bank", "other bank", "दूसरा बैंक"]):
         found["bank"] = "other"
-
-    # who is claiming. 'I am not the nominee' and 'there is no nominee' are checked before 'nominee'
-    if _has(t, lex["not_me_phrases"]):
-        found["role"] = "heir"
-        found["nominee_exists"] = "yes"
-    elif _has(t, lex["no_nominee_phrases"]):
-        found["role"] = "heir"
-        found["nominee_exists"] = "no"
-    elif _has(t, ex["role"]["nominee"]):
-        found["role"] = "nominee"
-        found["nominee_registered"] = "yes"
-    elif _has(t, ex["role"]["heir"]):
-        found["role"] = "heir"
-    elif _has(t, ex["role"]["survivor"]):
-        found["role"] = "survivor"
-    if "nominee_exists" not in found and _has(t, ex["nominee_exists"]["yes"]) and found.get("role") != "nominee":
-        found["nominee_exists"] = "yes"
-    if "topic" not in found and "role" in found:
-        found["topic"] = "deposit"  # a nominee, survivor or heir with no mention of a locker or a delay: money in an account
-
-    for slot in ("survivorship", "nominee_alive", "will_exists", "docs_acknowledged"):
-        for value in ("no", "yes"):  # 'no X' phrases are more specific, so they win
-            if _has(t, ex[slot].get(value, [])):
-                found[slot] = value
-                break
-
-    if _has(t, ex["conflict"]["none"]):
-        found["conflict"] = "none"
-    elif _has(t, ex["conflict"]["court_order"]):
-        found["conflict"] = "court_order"
-    elif _has(t, ex["conflict"]["heirs_dispute"]):
-        found["conflict"] = "heirs_dispute"
-
-    amount = parse_amount(text)
-    if amount is not None:
-        found["amount_under_limit"] = "yes" if amount < LIMIT_RUPEES else "no"
-    days = parse_days(text)
-    if days is not None and found.get("topic", "delayed") == "delayed" and ("delay" in t or "din" in t or "days" in t or "दिन" in t or "mahine" in t or "महीने" in t):
-        found["delay_over_15"] = "yes" if days > 15 else "no"
     return found
+
+
+def match_answer_phrase(kb: KB, slot: str, text: str) -> str | None:
+    """A whole phrase that answers a yes/no question, such as 'koi dispute nahi hai'. 'No' phrases are checked first."""
+    phrases = kb.lexicon.get("answers", {}).get(slot)
+    if not phrases:
+        return None
+    t = norm(text)
+    questions = {norm(q) for q in kb.lexicon["question_words"]}
+    if "?" in text or any(w in questions for w in t.split()):
+        return None
+    for value in ("no", "yes"):
+        if _has(t, phrases.get(value, [])):
+            return value
+    return None
 
 
 def match_option(kb: KB, slot: str, text: str) -> str | None:
@@ -135,8 +122,6 @@ def match_option(kb: KB, slot: str, text: str) -> str | None:
     t = norm(text)
     questions = {norm(q) for q in kb.lexicon["question_words"]}
     if "?" in text or any(w in questions for w in t.split()):
-        return None  # "nahi, will ka matlab kya hai?" is a question, not an answer
+        return None  # "will ka matlab kya hai?" is a question, not an answer
     hits = [v for v, ws in words.items() if _has(t, ws)]
-    if slot == "conflict" and len(hits) > 1 and "none" in hits:
-        hits.remove("none")  # 'no, the family disagrees' is a dispute
     return hits[0] if len(hits) == 1 else None

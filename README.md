@@ -1,10 +1,10 @@
-# Bank Saathi (v0.1)
+# Bank Saathi (v0.2, PRD v2)
 
-A voice-first helper, in Hindi, English and Hinglish, that tells a person what to bring to a bank branch after a family member has died, why, and what to say at the counter. It covers money in a deceased person's account or FD (nominee, joint account, legal heir under or over the limit, a will, a family dispute), lockers, and a claim the bank is taking too long over. It also explains SBI's claim forms (Annex I-A and I-B) one field at a time.
+A voice-first helper, in Hindi, English and Hinglish, that tells a person what to bring to a bank branch to settle a deceased person's deposit, why, and which RBI form to fill. It covers three situations: claim as a **nominee**, claim as the **survivor of a joint account**, and claim as a **legal heir when there is no nominee**. It also explains five standard RBI claim forms (Annex V to IX, also printed as Annex I-A to I-E) one field at a time.
 
 It gives guidance only. It never sees or moves money, and never asks for an account number, PIN, OTP, password, name or phone number.
 
-Specification: [docs/SRS.md](docs/SRS.md). The content in `knowledge/` is a draft written from the PRD. **A person must check every atom against the RBI Directions 2025 and the annex forms before real use.**
+Specification: [docs/Bank_Saathi_PRD.md](docs/Bank_Saathi_PRD.md) (v2, the source of truth) and the older [docs/SRS.md](docs/SRS.md). The content in `knowledge/` follows PRD Part B. **A person must check the Hindi and Hinglish wording (no native review yet) and re-verify the rules against the RBI Directions at least monthly.**
 
 ## Run it (no keys, no setup)
 
@@ -135,19 +135,33 @@ On the first visit you pick a language once, then "Talk to me" or "Type or tap" 
 
 - **Listening.** Chrome's own recognition is tried first. If the browser's speech service is unreachable (Brave, Arc, VPNs, ad blockers) or the browser has none, the page records your voice and the server transcribes it with a built-in Whisper model (`small`, about 480 MB, downloaded on first run and baked into the Docker image). Set `LOCAL_STT=off` to disable it. The in-app preview panes block the microphone entirely; use Chrome.
 - **Check voice end to end without a microphone:** `.venv/bin/python scripts/voice_e2e.py` speaks sentences, recognises them, runs the conversation and speaks the replies.
-- **Spoken replies: built in, nothing to set up.** The server makes the voice with Microsoft's Indian neural voices through the `edge-tts` package: Swara for Hindi, Neerja for English and Hinglish, slowed slightly for a calm pace. It needs no key and no model download, only an internet connection. Each line is cached, and the browser's own voice takes over if the service cannot be reached. Set `NEURAL_TTS=off` to turn it off. Caveat: `edge-tts` uses Microsoft's free read-aloud service without an official agreement, which is fine for a prototype but not a production dependency. List it in the pitch deck with its fallback.
-- **Even more natural, optional.** Set `SARVAM_API_KEY` (see below) to use Sarvam's Bulbul voices, and to have Sarvam listen instead of the browser, which also avoids the browser speech-service errors. Not yet tested with a real key.
+- **Spoken replies: the browser's own voice, nothing to set up** (PRD design decision). Every answer block has a **Listen** button. If the phone has no voice for the language, the button is hidden and the screen text carries the content. The optional neural voice (`NEURAL_TTS=on`), the optional local Whisper model (`LOCAL_STT=on`) and Sarvam are **off by default**.
+- **Privacy line shown on the home menu:** your voice may be turned into text by your browser's speech service; the app does not save your voice.
 
 ## Privacy
 
-- No audio, photo, name, number or transcript is stored. The log (`data/logs.jsonl`) holds categories only: session id, language, route, bank, phase, status, mode, and fixed topic words.
+- No audio, photo, name, number or transcript is stored. The log (`data/logs.json`, one JSON object per line) holds categories only: session id, language, route, bank, phase, status, mode, and fixed topic words.
 - Typed or spoken input with 6 or more digits in a row is blocked and never sent to the model.
 - The browser's speech service, or Sarvam, and the model server see what the user says. The screen says so.
 - `/admin` has no login. Do not expose it publicly.
 
-## Known limits of v0.1
+## What changed in v0.2 (PRD v2)
 
-- Only Annex I-A has a walkthrough. The other four annexes, photo recognition and highlight boxes are not built.
-- The hand-off is a mock: it shows a summary and contacts nobody.
-- All Hindi and Hinglish text is a machine-written draft awaiting a native speaker's review.
-- Run one server process only: sessions are in memory.
+- Questions follow PRD section 9 (Q-N, Q-J1, Q-D, Q-S3a/b/c). The first sentence only picks the entry point; a short confirm line follows.
+- Results are exactly R1 (3 items) and R2 (6 items), the indemnity bond is an RBI item on the legal-heir route, and "some banks also ask" is one untickable line.
+- A dispute, a will (no-nominee route) and ₹15 lakh or more are red hand-offs with a summary card. A nominee in a joint account without survivorship is amber.
+- Out of scope, straight to a person: locker, missing person, NRI or abroad.
+- Walkthroughs for all five forms (F1 to F5), opened from a result, from a form code (V, I-A, Annex 1 ...), or by picking a form.
+- Spoken delivery: plain answer, then "Three things to bring. Would you like to hear them?", then one checklist item per turn. No turn is over 60 words.
+- Removed because they are not in PRD Part B: lockers, the delayed-claim route, the "nominee is alive" hand-off, counter scripts, a will as a hand-off on the nominee route.
+- `SBI_GREEN=off` shows SBI as blue ("Confirm at your branch") if SBI changes its forms.
+- `/admin` lists unmatched topic words and unrecognised forms with count, first-seen date and a Verified toggle.
+
+## Known limits
+
+- **Photo recognition of a blank form is not built.** It needs Tesseract.js and its `eng` and `hin` data bundled in the repo (a download). Forms are opened by code or by picking one.
+- **No page images or highlight boxes.** The `forms/` page images and `Bank_Saathi_Context.md` were not available, so every walkthrough shows the field label and explanation only. Boxes for F1 and F2 need the images and a hand-placed `x, y, w, h` per field.
+- F1 and F2 field text was written from SBI's published Annex I-A and I-B, and F3 to F5 from PRD section 13.5. Check them against the RBI annex images.
+- Hindi and Hinglish wording has had no native review. The app says so under every Hindi or Hinglish answer.
+- Stack: the PRD names Node and Express and JSON packs. This repo keeps its existing Python (FastAPI) server and YAML knowledge files; behaviour follows the PRD.
+- Dispute, will and amount are asked as plain yes/no questions. The `₹15 lakh` figure is never raised, even if a bank sets a higher limit.

@@ -44,8 +44,8 @@ def current_assessment(ctx: ToolCtx) -> Assessment:
 def sync_phase(ctx: ToolCtx) -> Assessment:
     a = current_assessment(ctx)
     s = ctx.state
-    if s.phase == "WALKTHROUGH" and a.phase == "RESULT":
-        return a  # stay in the walkthrough while the result is unchanged
+    if s.phase == "WALKTHROUGH" and (a.phase == "RESULT" or s.standalone):
+        return a  # stay in the walkthrough while the result is unchanged, or when it was started from a form code
     if s.phase != a.phase:
         s.event("phase", frm=s.phase, to=a.phase)
     s.phase = a.phase
@@ -120,6 +120,12 @@ def apply_slot(ctx: ToolCtx, slot: str, value: Any) -> tuple[bool, str]:
     if canon is None:
         return False, f"value {value!r} is not allowed for {slot}; allowed: {spec['values']}"
     s = ctx.state
+    if slot == "entry_ok" and canon == "no":  # "No" at the confirm line: forget the entry and count a failure
+        s.slots.pop("entry", None)
+        s.slots.pop("entry_ok", None)
+        s.failures += 1
+        s.event("entry_rejected")
+        return True, "no"
     if canon == "unsure":
         s.unsure[slot] = s.unsure.get(slot, 0) + 1
         s.event("unsure", slot=slot, count=s.unsure[slot])
@@ -207,13 +213,17 @@ def walkthrough(ctx: ToolCtx, args: dict) -> dict:
     action = str(args.get("action", "start")).lower()
     available = [f for f in current_assessment(ctx).forms if kb.form(f)]
     form_id = str(args.get("form") or (s.cursor or {}).get("form") or (available[0] if available else ""))
+    standalone = bool(args.get("standalone"))
     if action == "start":
-        if s.phase not in ("RESULT", "WALKTHROUGH"):
+        if s.phase not in ("RESULT", "WALKTHROUGH") and not standalone:
             return {"error": "the walkthrough is available only after the result"}
         if not kb.form(form_id):
             return {"error": "not_available", "note": "there is no walkthrough for this form yet"}
+        if not standalone and form_id not in available:
+            return {"error": "not_available", "note": "this form is not part of your result"}
         s.cursor = {"form": form_id, "idx": 0}
         s.phase = "WALKTHROUGH"
+        s.standalone = standalone
     else:
         if not s.cursor:
             return {"error": "no walkthrough is running; use action 'start'"}
@@ -223,18 +233,20 @@ def walkthrough(ctx: ToolCtx, args: dict) -> dict:
         elif action == "back":
             s.cursor["idx"] = max(0, s.cursor["idx"] - 1)
         elif action == "stop":
-            s.cursor, s.phase = None, "RESULT"
+            s.cursor, s.standalone = None, False
+            s.phase = current_assessment(ctx).phase  # back to the question or the result the person was on
             return {"stopped": True}
         elif action != "repeat":
             return {"error": f"unknown action {action!r}; use start, next, back, repeat or stop"}
     fields = kb.form_fields(form_id)
     idx = s.cursor["idx"]
     if idx >= len(fields):
-        s.cursor, s.phase = None, "RESULT"
+        s.cursor, s.standalone = None, False
+        s.phase = current_assessment(ctx).phase
         return {"done": True}
     s.event("walk", form=form_id, idx=idx)
     return {"field": _field_view(ctx, fields[idx], idx, len(fields)), "done": False, "form": form_id,
-            "annex": kb.form(form_id).extra.get("annex")}
+            "annex": kb.form(form_id).extra.get("annex"), "title": kb.form(form_id).t("title", ctx.lang)}
 
 
 def handoff(ctx: ToolCtx, args: dict) -> dict:

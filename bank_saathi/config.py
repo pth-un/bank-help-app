@@ -84,6 +84,9 @@ class Settings:
 
     session_ttl_seconds: int = 2 * 60 * 60
 
+    # PRD 8.2: SBI shows green because its published forms match the RBI annexes. Switch off to show blue for SBI too.
+    sbi_green: bool = True
+
     @property
     def llm_enabled(self) -> bool:
         return bool(self.llm_base_url)
@@ -98,7 +101,7 @@ class Settings:
 
     @property
     def log_path(self) -> Path:
-        return self.data_dir / "logs.jsonl"
+        return self.data_dir / "logs.json"  # one JSON object per line (PRD section 16)
 
 
 def load_settings() -> Settings:
@@ -116,11 +119,13 @@ def load_settings() -> Settings:
     s.llm_max_tokens = _num("LLM_MAX_TOKENS", s.llm_max_tokens, int)
     s.llm_json_mode = _env("LLM_JSON_MODE", s.llm_json_mode)
     s.llm_extra_body = _json_env("LLM_EXTRA_BODY")
-    s.neural_tts = _env("NEURAL_TTS", "on").lower() not in ("off", "0", "false", "no")
+    # PRD design decision: speech output uses the browser voice only. The neural voice and local speech model are opt-in.
+    s.neural_tts = _env("NEURAL_TTS", "off").lower() in ("on", "1", "true", "yes")
     s.neural_voice_hi = _env("TTS_VOICE_HI", s.neural_voice_hi)
     s.neural_voice_en = _env("TTS_VOICE_EN", s.neural_voice_en)
-    s.local_stt = _env("LOCAL_STT", "on").lower() not in ("off", "0", "false", "no")
+    s.local_stt = _env("LOCAL_STT", "off").lower() in ("on", "1", "true", "yes")
     s.whisper_model = _env("WHISPER_MODEL", s.whisper_model)
+    s.sbi_green = _env("SBI_GREEN", "on").lower() not in ("off", "0", "false", "no")
     s.sarvam_api_key = _env("SARVAM_API_KEY")
     s.sarvam_stt_model = _env("SARVAM_STT_MODEL", s.sarvam_stt_model)
     s.sarvam_tts_model = _env("SARVAM_TTS_MODEL", s.sarvam_tts_model)

@@ -1,7 +1,7 @@
 import pytest
 
 from bank_saathi.commands import parse_nav, parse_yes_no
-from bank_saathi.understand import match_option, parse_amount, parse_days, understand
+from bank_saathi.understand import match_option, out_of_scope, parse_amount, understand
 from bank_saathi.guard import VerifyCtx, decline_topic, has_long_digits, topic_terms, verify
 
 
@@ -55,32 +55,33 @@ def test_nav(kb, text, expected):
 
 
 @pytest.mark.parametrize("text,expected", [
-    ("mere pati ka FD claim karna hai, main nominee hoon", {"topic": "deposit", "role": "nominee", "nominee_registered": "yes"}),
-    ("pati ki mrityu ho gayi, unka account band karna hai", {"topic": "deposit"}),
-    ("joint account mein survivor hoon, either or survivor", {"role": "survivor", "survivorship": "yes"}),
-    ("mere paas koi nominee nahi hai, main legal heir hoon", {"role": "heir", "nominee_exists": "no"}),
-    ("main nominee nahi hoon meri beti nominee hai", {"role": "heir", "nominee_exists": "yes"}),
-    ("SBI mein locker kholna hai", {"topic": "locker", "bank": "SBI"}),
-    ("HDFC mein nominee claim", {"bank": "other"}),
-    ("claim kiya tha, 20 din ho gaye, abhi tak paisa nahi mila", {"topic": "delayed", "delay_over_15": "yes"}),
-    ("I submitted my claim 20 days ago and the bank still has not paid", {"topic": "delayed", "delay_over_15": "yes"}),
-    ("my father died, I am the nominee", {"topic": "deposit", "role": "nominee"}),
-    ("I want to claim", {}),
-    ("koi will nahi hai", {"will_exists": "no"}),
-    ("vasiyat hai", {"will_exists": "yes"}),
-    ("family mein jhagda hai", {"conflict": "heirs_dispute"}),
-    ("court order aaya hai", {"conflict": "court_order"}),
-    ("koi dispute nahi hai", {"conflict": "none"}),
-    ("कोई वसीयत नहीं है, 50 लाख हैं", {"will_exists": "no", "amount_under_limit": "no"}),
-    ("kul das lakh hain", {"amount_under_limit": "yes"}),
+    ("mere pati ka FD claim karna hai, main nominee hoon", {"entry": "nominee"}),
+    ("pati ki mrityu ho gayi, unka account band karna hai", {"entry": "nominee"}),
+    ("joint account mein survivor hoon, either or survivor", {"entry": "joint"}),
+    ("mere paas koi nominee nahi hai, main legal heir hoon", {"entry": "heir"}),
+    ("main legal heir hoon", {"entry": "heir"}),
+    ("मैं कानूनी वारिस हूँ", {"entry": "heir"}),
+    ("संयुक्त खाता है", {"entry": "joint"}),
+    ("मेरे पति की मृत्यु हो गई", {"entry": "nominee"}),
+    ("my father died", {"entry": "nominee"}),
+    ("HDFC mein nominee claim", {"entry": "nominee", "bank": "other"}),
+    ("SBI mein joint account", {"entry": "joint", "bank": "SBI"}),
     ("mera ghar kahan hai", {}),
 ])
-def test_the_sentence_reader_handles_negation_and_amounts(kb, text, expected):
-    got = understand(kb, text)
-    for k, v in expected.items():
-        assert got.get(k) == v, got
-    if not expected:
-        assert got == {}
+def test_the_router_picks_only_the_entry_point_and_the_bank(kb, text, expected):
+    assert understand(kb, text) == expected
+
+
+def test_the_entry_is_not_read_again_once_it_is_set(kb):
+    assert understand(kb, "main nominee hoon", have_entry=True) == {}
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("mere pita ka locker hai", True), ("NRI hoon", True), ("woh laapata hain", True), ("videsh mein hain", True),
+    ("लॉकर है", True), ("mere pati ka FD claim", False),
+])
+def test_out_of_scope_words(kb, text, expected):
+    assert out_of_scope(kb, text) is expected
 
 
 @pytest.mark.parametrize("text,rupees", [("10 lakh", 1e6), ("das lakh", 1e6), ("dedh crore", 1.5e7), ("50 hazaar", 5e4), ("15 lakh", 1.5e6), ("kuch nahi", None)])
@@ -88,16 +89,10 @@ def test_amounts_in_words_and_numbers(text, rupees):
     assert parse_amount(text) == rupees
 
 
-@pytest.mark.parametrize("text,days", [("20 din", 20), ("2 hafte", 14), ("ek mahina", 30), ("10 days", 10), ("kuch nahi", None)])
-def test_days(text, days):
-    assert parse_days(text) == days
-
-
 def test_a_question_is_never_taken_as_an_option(kb):
-    assert match_option(kb, "role", "nominee") == "nominee"
-    assert match_option(kb, "conflict", "family mein jhagda") == "heirs_dispute"
-    assert match_option(kb, "conflict", "nahi") == "none"
-    assert match_option(kb, "conflict", "nahi, will ka matlab kya hai?") is None
+    assert match_option(kb, "entry", "nominee") == "nominee"
+    assert match_option(kb, "entry", "legal heir") == "heir"
+    assert match_option(kb, "entry", "nominee ka matlab kya hai?") is None
 
 
 # ---------------------------------------------------------------- verifier
@@ -182,3 +177,13 @@ def test_an_english_reply_must_not_be_hinglish():
     assert "wrong_language" in V("Samajh gaya. Ab bataiye, kya koi court order hai?", lang="en", ask="will_court_dispute")
     assert "wrong_language" not in V("Is there a court order stopping payment?", lang="en", ask="will_court_dispute")
     assert "wrong_language" not in V("Samajh gaya. Kya koi court order hai?", lang="hinglish", ask="will_court_dispute")
+
+
+@pytest.mark.parametrize("slot,text,expected", [
+    ("dispute", "koi dispute nahi hai", "no"), ("dispute", "court order hai", "yes"), ("will_exists", "koi will nahi hai", "no"),
+    ("will_exists", "vasiyat hai", "yes"), ("nominee_registered", "koi nominee nahi hai", "no"),
+    ("survivorship", "either or survivor hai", "yes"), ("dispute", "dispute ka matlab kya hai?", None),
+])
+def test_a_whole_phrase_can_answer_the_pending_question(kb, slot, text, expected):
+    from bank_saathi.understand import match_answer_phrase
+    assert match_answer_phrase(kb, slot, text) == expected

@@ -1,9 +1,10 @@
 form:
   id: F1
-  annex: "Annex I-A"
+  annex: "Annex V"
   used_by: nominee
   provenance: [{src: src.sbi_forms, loc: "Annex I-A text read in full (form dated 18 Dec 2025)"}]
-  title: {en: "Annex I-A: claim by a nominee or survivor", hinglish: "Annex I-A: nominee ya survivor ka claim form", hi: "Annex I-A: नॉमिनी या उत्तरजीवी का क्लेम फ़ॉर्म"}
+  aliases: ["Annex I-A", "Annex 1", "Annexure-I-A"]
+  title: {en: "Annex V (also Annex I-A): claim form for a nominee or survivor", hinglish: "Annex V (Annex I-A bhi): nominee ya survivor ka claim form", hi: "Annex V (Annex I-A भी): नॉमिनी या उत्तरजीवी का क्लेम फ़ॉर्म"}
 
 fields:
   - id: f1.header
@@ -16,13 +17,13 @@ fields:
     seq: 2
     fill: hand
     label: {en: "The heading: claim as nominee or survivor", hinglish: "Heading: nominee ya survivor ke roop mein claim", hi: "शीर्षक: नॉमिनी या उत्तरजीवी के रूप में दावा"}
-    explain: {en: "Write the full name of the person who died, or who is missing. Some words on the form are marked with a star. Strike out the ones that do not apply to you, for example deposit accounts or lockers.", hinglish: "Jinki mrityu hui ya jo laapata hain, unka poora naam likhiye. Form ke kuch shabdon par tara (star) hai. Jo aap par lagu nahi, unhein kaat dijiye, jaise deposit account ya locker.", hi: "जिनकी मृत्यु हुई या जो लापता हैं, उनका पूरा नाम लिखिए। फ़ॉर्म के कुछ शब्दों पर तारा (star) है। जो आप पर लागू नहीं, उन्हें काट दीजिए, जैसे जमा खाता या लॉकर।"}
+    explain: {en: "Write the full name of the person who died. Some words on the form are marked with a star. Strike out the ones that do not apply to you, for example deposit accounts or lockers.", hinglish: "Jinki mrityu hui, unka poora naam likhiye. Form ke kuch shabdon par tara (star) hai. Jo aap par lagu nahi, unhein kaat dijiye, jaise deposit account ya locker.", hi: "जिनकी मृत्यु हुई, उनका पूरा नाम लिखिए। फ़ॉर्म के कुछ शब्दों पर तारा (star) है। जो आप पर लागू नहीं, उन्हें काट दीजिए, जैसे जमा खाता या लॉकर।"}
 
   - id: f1.declaration
     seq: 3
     fill: hand
     label: {en: "Section 1: who you are", hinglish: "Section 1: aap kaun hain", hi: "भाग 1: आप कौन हैं"}
-    explain: {en: "Write your own name. Say whether you are the nominee, the survivor of a joint account, or the guardian of a minor nominee. Write the date the person died, or since when they are missing.", hinglish: "Apna naam likhiye. Batayiye ki aap nominee hain, joint account ke survivor hain, ya naabalig nominee ke guardian. Mrityu ki tareekh likhiye, ya jab se woh laapata hain.", hi: "अपना नाम लिखिए। बताइए कि आप नॉमिनी हैं, संयुक्त खाते के उत्तरजीवी हैं, या नाबालिग नॉमिनी के अभिभावक। मृत्यु की तारीख़ लिखिए, या जबसे वे लापता हैं।"}
+    explain: {en: "Write your own name. Say whether you are the nominee, the survivor of a joint account, or the guardian of a minor nominee. Write the date the person died.", hinglish: "Apna naam likhiye. Batayiye ki aap nominee hain, joint account ke survivor hain, ya naabalig nominee ke guardian. Mrityu ki tareekh likhiye.", hi: "अपना नाम लिखिए। बताइए कि आप नॉमिनी हैं, संयुक्त खाते के उत्तरजीवी हैं, या नाबालिग नॉमिनी के अभिभावक। मृत्यु की तारीख़ लिखिए।"}
 
   - id: f1.death_info
     seq: 4
@@ -71,7 +72,7 @@ fields:
     seq: 11
     fill: hand
     label: {en: "Section 6: documents you attach", hinglish: "Section 6: jo documents aap lagate hain", hi: "भाग 6: जो दस्तावेज़ आप लगाते हैं"}
-    explain: {en: "Tick the death certificate (or, for a missing person, the police FIR and the non-traceable report) and your ID and address proof.", hinglish: "Death certificate par tick kijiye (ya laapata vyakti ke liye police FIR aur non-traceable report), aur apne ID aur address proof par.", hi: "मृत्यु प्रमाण पत्र पर टिक कीजिए (या लापता व्यक्ति के लिए पुलिस FIR और अप्राप्य रिपोर्ट), और अपने पहचान व पते के प्रमाण पर।"}
+    explain: {en: "Tick the death certificate and your ID and address proof.", hinglish: "Death certificate aur apne ID aur address proof par tick kijiye.", hi: "मृत्यु प्रमाण पत्र और अपने पहचान व पते के प्रमाण पर टिक कीजिए।"}
 
   - id: f1.truth
     seq: 12

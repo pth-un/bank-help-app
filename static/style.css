@@ -132,3 +132,13 @@ details.visit summary::-webkit-details-marker { display: none; }
   @page { size: A4; margin: 16mm; }
 }
 @media (prefers-reduced-motion: reduce) { #chat { scroll-behavior: auto; } .mic.on, .typing span { animation: none; } }
+
+/* PRD additions: progress, English line, hindi note, also-ask line */
+.progress-steps { display: flex; gap: 6px; list-style: none; margin: 0; padding: 6px 12px; font-size: 14px; background: #fff; border-bottom: 1px solid #d8e2dc; }
+.progress-steps li { flex: 1; padding: 4px 6px; border-radius: 8px; color: #4a5a52; background: #eef3f0; text-align: center; }
+.progress-steps li.on { background: #dcefe5; color: #0B5D3B; }
+.progress-steps li.now { background: #0B5D3B; color: #fff; font-weight: 600; }
+.en-line { margin: 2px 0 6px; font-size: 0.9em; color: #3b4a43; border-left: 3px solid #b9cfc3; padding-left: 8px; }
+.hindi-note { margin-top: 6px; color: #3b4a43; }
+.also { margin: 10px 0; padding: 10px 12px; border: 1px dashed #8aa595; border-radius: 12px; background: #f6faf8; }
+.card { padding: 12px; border: 1px solid #cfdcd5; border-radius: 16px; margin-top: 10px; background: #fff; }

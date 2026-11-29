@@ -1,0 +1,81 @@
+form:
+  id: F4
+  annex: Annex VIII
+  aliases:
+  - Annex I-D
+  used_by: heir
+  provenance:
+  - src: src.rbi_rbc
+    loc: Annex VIII text; para 315
+  title:
+    en: 'Annex VIII (also Annex I-D): letter of no objection'
+    hinglish: 'Annex VIII (Annex I-D bhi): no-objection letter'
+    hi: 'Annex VIII (Annex I-D भी): अनापत्ति पत्र'
+fields:
+- id: f4.stamp
+  seq: 1
+  fill: hand
+  label:
+    en: 'Top of the page: stamp paper'
+    hinglish: 'Page ke upar: stamp paper'
+    hi: 'पन्ने के ऊपर: स्टाम्प पेपर'
+  explain:
+    en: This letter is to be duly stamped as per the Stamp Act of the State.
+    hinglish: Is letter par State ke Stamp Act ke hisaab se stamp lagna hai.
+    hi: इस पत्र पर राज्य के स्टाम्प अधिनियम के अनुसार स्टाम्प लगना है।
+- id: f4.accounts
+  seq: 2
+  fill: hand
+  label:
+    en: The accounts of the person who died
+    hinglish: Jinki mrityu hui unke account
+    hi: जिनकी मृत्यु हुई उनके खाते
+  explain:
+    en: Write the deposit accounts of the person who died.
+    hinglish: Jinki mrityu hui unke deposit account likhiye.
+    hi: जिनकी मृत्यु हुई उनके जमा खाते लिखिए।
+- id: f4.statement
+  seq: 3
+  fill: hand
+  label:
+    en: 'Statement: no interest and no objection'
+    hinglish: 'Bayaan: koi hak nahi aur koi aapatti nahi'
+    hi: 'बयान: कोई हक़ नहीं और कोई आपत्ति नहीं'
+  explain:
+    en: This says the person signing has no interest in the money and has no objection to the claim. Read it before you sign.
+    hinglish: Isme likha hai ki sign karne wale ka paise par koi hak nahi aur claim par koi aapatti nahi. Sign karne se pehle padhiye.
+    hi: इसमें लिखा है कि हस्ताक्षर करने वाले का पैसे पर कोई हक़ नहीं और दावे पर कोई आपत्ति नहीं। हस्ताक्षर से पहले पढ़िए।
+- id: f4.payees
+  seq: 4
+  fill: hand
+  label:
+    en: Names of those to be paid
+    hinglish: Jinhe paisa milna hai unke naam
+    hi: जिन्हें पैसा मिलना है उनके नाम
+  explain:
+    en: Write the names of the people who will be paid.
+    hinglish: Jinhe paisa milega unke naam likhiye.
+    hi: जिन्हें पैसा मिलेगा उनके नाम लिखिए।
+- id: f4.promise
+  seq: 5
+  fill: hand
+  label:
+    en: The promise not to revoke
+    hinglish: Wapas na lene ka vaada
+    hi: वापस न लेने का वादा
+  explain:
+    en: Read this part. The person signing promises not to take back the letter later.
+    hinglish: Yeh hissa padhiye. Sign karne wala vaada karta hai ki woh baad mein yeh letter wapas nahi lega.
+    hi: यह हिस्सा पढ़िए। हस्ताक्षर करने वाला वादा करता है कि वह बाद में यह पत्र वापस नहीं लेगा।
+- id: f4.heirs
+  seq: 6
+  fill: hand
+  label:
+    en: Names, ages and signatures of the heirs who give up their rights
+    hinglish: Jo vaaris apna hak chhodte hain unke naam, umar aur sign
+    hi: जो वारिस अपना हक़ छोड़ते हैं उनके नाम, उम्र और हस्ताक्षर
+  explain:
+    en: Each legal heir who is not claiming writes their name and age and signs here.
+    hinglish: Har legal heir jo claim nahi kar raha, yahan apna naam aur umar likhta hai aur sign karta hai.
+    hi: हर कानूनी वारिस जो दावा नहीं कर रहा, यहाँ अपना नाम और उम्र लिखता है और हस्ताक्षर करता है।
+  confirm: true

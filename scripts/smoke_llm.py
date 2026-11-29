@@ -21,13 +21,13 @@ from bank_saathi.api import create_app  # noqa: E402
 from bank_saathi.config import load_settings  # noqa: E402
 
 CASES = [
-    ("hinglish", "mere pati ka FD claim karna hai, main nominee hoon", {"topic": "deposit", "role": "nominee"}),
-    ("hinglish", "joint account mein survivor hoon, SBI mein", {"role": "survivor", "bank": "SBI"}),
-    ("hinglish", "mere paas koi nominee nahi hai, main legal heir hoon", {"role": "heir", "nominee_exists": "no"}),
-    ("hinglish", "SBI mein account hai, nominee main hi hoon, pati ki mrityu ho gayi", {"topic": "deposit", "bank": "SBI", "role": "nominee"}),
-    ("hi", "मेरे पिता का खाता है, कोई नॉमिनी नहीं है", {"role": "heir", "nominee_exists": "no"}),
-    ("en", "My husband died. I am the nominee. The account is in HDFC.", {"topic": "deposit", "bank": "other", "role": "nominee"}),
-    ("hinglish", "SBI locker kholna hai, mere paas koi nominee nahi hai", {"topic": "locker", "bank": "SBI"}),
+    ("hinglish", "mere pati ka FD claim karna hai, main nominee hoon", {"entry": "nominee"}),
+    ("hinglish", "joint account mein survivor hoon, SBI mein", {"entry": "joint", "bank": "SBI"}),
+    ("hinglish", "mere paas koi nominee nahi hai, main legal heir hoon", {"entry": "heir"}),
+    ("hinglish", "SBI mein account hai, nominee main hi hoon, pati ki mrityu ho gayi", {"entry": "nominee", "bank": "SBI"}),
+    ("hi", "मेरे पिता का खाता है, कोई नॉमिनी नहीं है", {"entry": "heir"}),
+    ("en", "My husband died. I am the nominee. The account is in HDFC.", {"entry": "nominee", "bank": "other"}),
+    ("hinglish", "SBI mein joint account hai, main survivor hoon", {"entry": "joint", "bank": "SBI"}),
     ("en", "I submitted my claim 20 days ago and the bank still has not paid", {"topic": "delayed"}),
 ]
 

@@ -70,13 +70,14 @@ def taps(client, sid, pairs, lang="en"):
     return env
 
 
-NOMINEE = [("topic", "deposit"), ("bank", "SBI"), ("role", "nominee"), ("nominee_registered", "yes"), ("conflict", "none")]
-HEIR_SMALL = [("topic", "deposit"), ("bank", "SBI"), ("role", "heir"), ("nominee_exists", "no"), ("conflict", "none"),
+NOMINEE = [("entry", "nominee"), ("bank", "SBI"), ("nominee_registered", "yes"), ("dispute", "no")]
+HEIR_SMALL = [("entry", "heir"), ("bank", "SBI"), ("nominee_registered", "no"), ("joint_account", "no"), ("dispute", "no"),
               ("will_exists", "no"), ("amount_under_limit", "yes")]
+JOINT = [("entry", "joint"), ("bank", "SBI"), ("survivorship", "yes"), ("dispute", "no")]
 
 
-def reach_result(client, sid, lang="en", bank="SBI"):
-    pairs = [(s, bank if s == "bank" else v) for s, v in NOMINEE]
+def reach_result(client, sid, lang="en", bank="SBI", pairs=None):
+    pairs = [(s, bank if s == "bank" else v) for s, v in (pairs or NOMINEE)]
     return taps(client, sid, pairs, lang)
 
 

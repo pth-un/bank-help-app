@@ -139,7 +139,7 @@ def load_sources(kb_dir: Path) -> dict:
         form_id = meta["id"]
         form_atom = _atom_from_raw(
             {"id": f"form.{form_id}", "kind": "form", "title": meta["title"], "annex": meta.get("annex"),
-             "used_by": meta.get("used_by"), "provenance": meta.get("provenance", [])}
+             "used_by": meta.get("used_by"), "provenance": meta.get("provenance", []), "aliases": meta.get("aliases", [])}
         )
         form_atom.form = form_id
         atoms.append(form_atom)
@@ -201,7 +201,7 @@ def lint(data: dict) -> list[str]:
     for d in flow["decisions"]:
         if d["atom"] not in id_set:
             errors.append(f"decision {d['id']}: atom {d['atom']} does not exist")
-    for key in ("unsure_atom", "user_handoff_atom", "stuck_atom"):
+    for key in ("unsure_atom", "user_handoff_atom", "stuck_atom", "out_of_scope_atom"):
         if flow.get(key) and flow[key] not in id_set:
             errors.append(f"flow.{key}: atom {flow[key]} does not exist")
     for name, spec in data["slots"].items():

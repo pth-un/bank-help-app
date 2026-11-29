@@ -1,9 +1,10 @@
 form:
   id: F2
-  annex: "Annex I-B"
+  annex: "Annex VI"
   used_by: heir
   provenance: [{src: src.sbi_forms, loc: "Annex I-B text read in full (form dated 18 Dec 2025)"}]
-  title: {en: "Annex I-B: claim by legal heirs and others (no nominee)", hinglish: "Annex I-B: legal heir aur doosron ka claim form (nominee nahi)", hi: "Annex I-B: कानूनी वारिस और अन्य का क्लेम फ़ॉर्म (नॉमिनी नहीं)"}
+  aliases: ["Annex I-B", "Annex 2"]
+  title: {en: "Annex VI (also Annex I-B): claim form for legal heirs, no nominee", hinglish: "Annex VI (Annex I-B bhi): legal heir ka claim form, nominee nahi", hi: "Annex VI (Annex I-B भी): कानूनी वारिस का क्लेम फ़ॉर्म, नॉमिनी नहीं"}
 
 fields:
   - id: f2.header
@@ -16,13 +17,13 @@ fields:
     seq: 2
     fill: hand
     label: {en: "The heading: claim for the deceased customer's deposits, locker or articles", hinglish: "Heading: jinki mrityu hui unke deposit, locker ya saaman ka claim", hi: "शीर्षक: जिनकी मृत्यु हुई उनके जमा, लॉकर या सामान का दावा"}
-    explain: {en: "Write the full name of the person who died, or who is missing. Strike out the options marked with a star that do not apply, such as lockers or safe custody.", hinglish: "Jinki mrityu hui ya jo laapata hain, unka poora naam likhiye. Tara (star) wale jo vikalp lagu nahi, jaise locker ya safe custody, unhein kaat dijiye.", hi: "जिनकी मृत्यु हुई या जो लापता हैं, उनका पूरा नाम लिखिए। तारे (star) वाले जो विकल्प लागू नहीं, जैसे लॉकर या सुरक्षित अभिरक्षा, उन्हें काट दीजिए।"}
+    explain: {en: "Write the full name of the person who died. Strike out the options marked with a star that do not apply, such as lockers or safe custody.", hinglish: "Jinki mrityu hui, unka poora naam likhiye. Tara (star) wale jo vikalp lagu nahi, jaise locker ya safe custody, unhein kaat dijiye.", hi: "जिनकी मृत्यु हुई, उनका पूरा नाम लिखिए। तारे (star) वाले जो विकल्प लागू नहीं, जैसे लॉकर या सुरक्षित अभिरक्षा, उन्हें काट दीजिए।"}
 
   - id: f2.declaration
     seq: 3
     fill: hand
     label: {en: "Section 1: who you are", hinglish: "Section 1: aap kaun hain", hi: "भाग 1: आप कौन हैं"}
-    explain: {en: "Write your name as a claimant. If several people claim, each one writes their name. Write the date of death, or since when the person is missing.", hinglish: "Claim karne wale ke roop mein apna naam likhiye. Agar kai log claim kar rahe hain, to har ek apna naam likhe. Mrityu ki tareekh likhiye, ya jab se woh laapata hain.", hi: "दावा करने वाले के रूप में अपना नाम लिखिए। अगर कई लोग दावा कर रहे हैं, तो हर एक अपना नाम लिखे। मृत्यु की तारीख़ लिखिए, या जबसे वे लापता हैं।"}
+    explain: {en: "Write your name as a claimant. If several people claim, each one writes their name. Write the date of death.", hinglish: "Claim karne wale ke roop mein apna naam likhiye. Agar kai log claim kar rahe hain, to har ek apna naam likhe. Mrityu ki tareekh likhiye.", hi: "दावा करने वाले के रूप में अपना नाम लिखिए। अगर कई लोग दावा कर रहे हैं, तो हर एक अपना नाम लिखे। मृत्यु की तारीख़ लिखिए।"}
 
   - id: f2.death_info
     seq: 4

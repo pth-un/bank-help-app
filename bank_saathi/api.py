@@ -31,6 +31,11 @@ class OutcomeIn(BaseModel):
     walkthrough_useful: Literal["yes", "no", "did_not_use"] | None = None
 
 
+class VerifyIn(BaseModel):
+    term: str
+    verified: bool = True
+
+
 class TtsIn(BaseModel):
     text: str
     lang: str = "hinglish"
@@ -39,6 +44,7 @@ class TtsIn(BaseModel):
 def create_app(settings: Settings | None = None, llm: object | None = None) -> FastAPI:
     settings = settings or load_settings()
     kb = KB(settings.kb_dir, settings.db_path)
+    kb.sbi_green = settings.sbi_green
     store = SessionStore(settings.session_ttl_seconds)
     log = EventLog(settings.log_path)
     if llm is None and settings.llm_enabled:
@@ -67,7 +73,10 @@ def create_app(settings: Settings | None = None, llm: object | None = None) -> F
             "voice": {"stt": "sarvam" if settings.sarvam_enabled else "browser", "tts": tts_provider(settings),
                       "local_stt": local_stt_available(settings) and not settings.sarvam_enabled},
             "strings": {"ui": s["ui"], "msg": s["msg"], "values": s["values"], "tags": s["tags"]},
-            "situations": [{"value": v} for v in kb.slots["topic"]["values"]],
+            "situations": [{"value": v} for v in kb.slots["entry"]["values"]],
+            "forms": [{"id": f.form, "annex": f.extra.get("annex"), "aliases": f.aliases,
+                       "title": {lg: f.t("title", lg) for lg in LANGS}} for f in kb.by_kind("form")],
+            "sbi_green": settings.sbi_green,
         }
 
     @app.post("/api/session")
@@ -122,13 +131,33 @@ def create_app(settings: Settings | None = None, llm: object | None = None) -> F
     def gaps() -> dict:
         return {"gaps": log.gaps()}
 
+    @app.post("/api/admin/verify")
+    def verify(body: VerifyIn) -> dict:
+        """The Verified toggle changes only the log record. It never changes the knowledge base."""
+        log.write("verified", term=body.term[:60], verified=body.verified)
+        return {"ok": True}
+
     @app.get("/admin", response_class=HTMLResponse)
     def admin() -> str:
-        rows = "".join(f"<tr><td>{g['term']}</td><td>{g['count']}</td></tr>" for g in log.gaps())
+        import html
+        from datetime import datetime, timezone
+
+        def day(ts: int) -> str:
+            return datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%d")
+
+        rows = "".join(
+            f"<tr><td>{html.escape(g['term'])}</td><td>{g['kind']}</td><td>{g['count']}</td><td>{day(g['first_seen'])}</td>"
+            f"<td><input type=checkbox {'checked' if g['verified'] else ''} data-term=\"{html.escape(g['term'], quote=True)}\"></td></tr>"
+            for g in log.gaps())
+        script = ("<script>document.querySelectorAll('input[data-term]').forEach(c=>c.addEventListener('change',()=>"
+                  "fetch('/api/admin/verify',{method:'POST',headers:{'Content-Type':'application/json'},"
+                  "body:JSON.stringify({term:c.dataset.term,verified:c.checked})})))</script>")
         return ("<!doctype html><meta charset=utf-8><title>Coverage gaps</title>"
                 "<body style='font:18px system-ui;margin:2rem'><h1>Coverage gaps</h1>"
-                "<p>Topic words only. No transcripts are stored. Prototype page, no login: do not expose publicly.</p>"
-                f"<table border=1 cellpadding=8><tr><th>Topic</th><th>Count</th></tr>{rows or '<tr><td colspan=2>None yet</td></tr>'}</table></body>")
+                "<p>Unmatched topic words and unrecognised photos. No transcripts are stored. "
+                "Prototype page, no login: do not expose publicly.</p>"
+                "<table border=1 cellpadding=8><tr><th>Term</th><th>Kind</th><th>Count</th><th>First seen</th><th>Verified</th></tr>"
+                f"{rows or '<tr><td colspan=5>None yet</td></tr>'}</table>{script}</body>")
 
     if settings.static_dir.exists():
         app.mount("/static", StaticFiles(directory=str(settings.static_dir)), name="static")

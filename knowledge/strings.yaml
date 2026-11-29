@@ -29,12 +29,37 @@ ui:
   field_of: {en: "Field {i} of {n}", hinglish: "Field {i} / {n}", hi: "भाग {i} / {n}"}
   hand_banner: {en: "This form is filled by hand at the branch. Nothing is typed here.", hinglish: "Yeh form branch mein haath se bharna hai. Yahan kuch type nahi karna hai.", hi: "यह फ़ॉर्म शाखा में हाथ से भरना है। यहाँ कुछ टाइप नहीं करना है।"}
   confirm_branch: {en: "Confirm this at your branch.", hinglish: "Yeh branch se confirm karein.", hi: "यह शाखा से पक्का कर लें।"}
-  bank_part: {en: "This part is for the bank only.", hinglish: "Yeh hissa sirf bank ke liye hai.", hi: "यह हिस्सा सिर्फ़ बैंक के लिए है।"}
+  bank_part: {en: "This part is for the bank only. You do not fill it.", hinglish: "Yeh bank ke liye hai. Aapko ise nahi bharna.", hi: "यह हिस्सा सिर्फ़ बैंक के लिए है। आपको इसे नहीं भरना।"}
   walk_note: {en: "This is only to explain. The bank's own form is the one that counts.", hinglish: "Yeh sirf samjhane ke liye hai. Bank ka form hi sahi hai.", hi: "यह सिर्फ़ समझाने के लिए है। बैंक का फ़ॉर्म ही सही है।"}
   privacy: {en: "Never share your PIN, OTP or password here.", hinglish: "Yahan apna PIN, OTP ya password kabhi na batayein.", hi: "यहाँ अपना पिन, ओटीपी या पासवर्ड कभी न बताएँ।"}
-  voice_privacy: {en: "Your voice may be turned into text by your browser's speech service. The assistant's spoken replies are made by a cloud speech service (Microsoft by default), which receives only the reply text. This app does not save your voice.", hinglish: "Aapki awaaz aapke browser ki speech service shabd mein badal sakti hai. Assistant ke bole hue jawab ek cloud speech service (aam taur par Microsoft) banati hai, jise sirf jawab ka text milta hai. Yeh app awaaz save nahi karta.", hi: "आपकी आवाज़ आपके ब्राउज़र की स्पीच सर्विस शब्द में बदल सकती है। असिस्टेंट के बोले हुए जवाब एक क्लाउड स्पीच सर्विस (आमतौर पर Microsoft) बनाती है, जिसे सिर्फ़ जवाब का टेक्स्ट मिलता है। यह ऐप आवाज़ सेव नहीं करता।"}
-  verified_footer: {en: "Checked on 29 Nov 2026 against the RBI Directions (Section E) and SBI's guidelines and forms (revised 16 Dec 2025). Please confirm at your branch.", hinglish: "29 Nov 2026 ko RBI Directions (Section E) aur SBI ki guidelines aur forms (16 Dec 2025 ka sanskaran) se jaancha gaya. Kripya branch se confirm karein.", hi: "29 नवंबर 2026 को RBI निर्देश (धारा E) और SBI के दिशानिर्देश व फ़ॉर्म (16 दिसंबर 2025 का संस्करण) से जाँचा गया। कृपया शाखा से पक्का करें।"}
-  draft_notice: {en: "Hindi and Hinglish text is a machine-written draft. Please confirm important points at the branch.", hinglish: "Hindi aur Hinglish text machine se likha draft hai. Zaroori baatein branch se confirm karein.", hi: "हिंदी और हिंग्लिश पाठ मशीन से लिखा मसौदा है। ज़रूरी बातें शाखा से पक्का करें।"}
+  voice_privacy: {en: "Your voice may be turned into text by your browser's speech service. This app does not save your voice.", hinglish: "Aapki awaaz browser ki speech service se shabd mein badli ja sakti hai. Yeh app awaaz save nahi karta.", hi: "आपकी आवाज़ ब्राउज़र की स्पीच सर्विस से शब्द में बदली जा सकती है। यह ऐप आवाज़ सेव नहीं करता।"}
+  verified_footer: {en: "Rules checked against the RBI Directions on 29 Nov 2026. Confirm at your branch.", hinglish: "Niyam RBI Directions se 29 Nov 2026 ko jaanche gaye. Branch se confirm karein.", hi: "नियम RBI निर्देशों से 29 नवंबर 2026 को जाँचे गए। शाखा से पक्का करें।"}
+  draft_notice: {en: "Hindi and Hinglish wording has not had a native-speaker review yet. English is the reference.", hinglish: "Hindi aur Hinglish wording ka abhi native review nahi hua hai. English reference hai.", hi: "हिंदी और हिंग्लिश शब्दों की अभी किसी मूल वक्ता ने समीक्षा नहीं की है। अंग्रेज़ी ही आधार है।"}
+  step1: {en: "Tell us", hinglish: "Batayiye", hi: "बताइए"}
+  step2: {en: "Questions", hinglish: "Sawaal", hi: "सवाल"}
+  step3: {en: "Documents and form", hinglish: "Documents aur form", hi: "दस्तावेज़ और फ़ॉर्म"}
+  walk_useful_q: {en: "Was the form walkthrough useful?", hinglish: "Kya form samjhana kaam aaya?", hi: "क्या फ़ॉर्म समझाना काम आया?"}
+  another_visit_q: {en: "Did you need another visit?", hinglish: "Kya dobara jaana pada?", hi: "क्या दोबारा जाना पड़ा?"}
+  did_not_use: {en: "I did not use it", hinglish: "Maine use nahi kiya", hi: "मैंने इस्तेमाल नहीं किया"}
+  hindi_note: {en: "Hindi wording is being improved. English is the reference.", hinglish: "Hindi wording is being improved. English is the reference.", hi: "Hindi wording is being improved. English is the reference."}
+  english_line: {en: "In English", hinglish: "In English", hi: "In English"}
+  listen: {en: "Listen", hinglish: "Suniye", hi: "सुनिए"}
+  hear_question: {en: "Hear question", hinglish: "Sawaal suniye", hi: "सवाल सुनिए"}
+  get_ready_title: {en: "Get ready: documents to bring", hinglish: "Taiyaari: laane wale documents", hi: "तैयारी: लाने वाले दस्तावेज़"}
+  get_ready_note: {en: "The form is filled by hand at the branch. Nothing is typed here.", hinglish: "Form branch mein haath se bharna hai. Yahan kuch type nahi hota.", hi: "फ़ॉर्म शाखा में हाथ से भरना है। यहाँ कुछ टाइप नहीं होता।"}
+  have_these: {en: "Yes, I have these", hinglish: "Haan, mere paas hain", hi: "हाँ, मेरे पास हैं"}
+  form_code_btn: {en: "I have a form code", hinglish: "Mere paas form code hai", hi: "मेरे पास फ़ॉर्म कोड है"}
+  form_code_prompt: {en: "Type or say the form code, for example V or I-A.", hinglish: "Form code likhiye ya boliye, jaise V ya I-A.", hi: "फ़ॉर्म कोड लिखिए या बोलिए, जैसे V या I-A।"}
+  pick_form: {en: "Or pick a form", hinglish: "Ya form chuniye", hi: "या फ़ॉर्म चुनिए"}
+  list_next: {en: "Haan, next", hinglish: "Haan, aage", hi: "हाँ, आगे"}
+  hear_list_yes: {en: "Yes, read them", hinglish: "Haan, sunaiye", hi: "हाँ, सुनाइए"}
+  no_thanks: {en: "No, thanks", hinglish: "Nahin, rehne dijiye", hi: "नहीं, रहने दीजिए"}
+  handoff_summary: {en: "Summary for the person", hinglish: "Vyakti ke liye summary", hi: "व्यक्ति के लिए सारांश"}
+  summary_must_give: {en: "What the bank must give you", hinglish: "Bank ko aapko kya dena hai", hi: "बैंक को आपको क्या देना है"}
+  summary_also_ask: {en: "Not ticked: some banks also ask", hinglish: "Tick nahi: kuch bank yeh bhi maangte hain", hi: "टिक नहीं: कुछ बैंक यह भी माँगते हैं"}
+  summary_unanswered: {en: "Questions I could not answer", hinglish: "Jin sawaalon ka jawab nahi de paaya", hi: "जिन सवालों का जवाब नहीं दे पाया"}
+  summary_other_labels: {en: "Other names for this form", hinglish: "Is form ke doosre naam", hi: "इस फ़ॉर्म के दूसरे नाम"}
+  walk_another: {en: "Pick another form", hinglish: "Doosra form chuniye", hi: "दूसरा फ़ॉर्म चुनिए"}
   mode_basic: {en: "Basic mode: tap the buttons", hinglish: "Basic mode: buttons dabaiye", hi: "सरल मोड: बटन दबाइए"}
   mode_agent: {en: "Assistant on", hinglish: "Assistant chalu", hi: "सहायक चालू"}
   status_green: {en: "Answer", hinglish: "Jawab", hi: "जवाब"}
@@ -111,31 +136,33 @@ values:
   unsure: {en: "Not sure", hinglish: "Pata nahi", hi: "पता नहीं"}
   SBI: {en: "SBI", hinglish: "SBI", hi: "SBI"}
   other: {en: "Another bank", hinglish: "Doosra bank", hi: "दूसरा बैंक"}
-  deposit: {en: "Money in an account or FD", hinglish: "Account ya FD ka paisa", hi: "खाते या FD का पैसा"}
-  locker: {en: "A locker or safe custody", hinglish: "Locker ya safe custody", hi: "लॉकर या सुरक्षित अभिरक्षा"}
-  delayed: {en: "The bank is taking too long", hinglish: "Bank der laga raha hai", hi: "बैंक देर लगा रहा है"}
-  nominee: {en: "I am the nominee", hinglish: "Main nominee hoon", hi: "मैं नॉमिनी हूँ"}
-  survivor: {en: "I am the other joint holder", hinglish: "Main joint account ka doosra holder hoon", hi: "मैं संयुक्त खाते का दूसरा खाताधारक हूँ"}
-  heir: {en: "I am family, no nominee", hinglish: "Main parivaar se hoon, nominee nahi", hi: "मैं परिवार से हूँ, नॉमिनी नहीं"}
-  none: {en: "No", hinglish: "Nahin", hi: "नहीं"}
-  court_order: {en: "Yes, a court order", hinglish: "Haan, court order hai", hi: "हाँ, कोर्ट का आदेश है"}
-  heirs_dispute: {en: "Yes, the family disagrees", hinglish: "Haan, parivaar mein sahmati nahi", hi: "हाँ, परिवार में सहमति नहीं"}
+  nominee: {en: "Claim as a nominee", hinglish: "Nominee ke roop mein claim", hi: "नॉमिनी के रूप में क्लेम"}
+  joint: {en: "Settle a joint account", hinglish: "Joint account ka hisaab", hi: "संयुक्त खाते का निपटारा"}
+  heir: {en: "Claim as a legal heir (no nominee)", hinglish: "Legal heir ke roop mein claim (nominee nahi)", hi: "कानूनी वारिस के रूप में क्लेम (नॉमिनी नहीं)"}
 msg:
   greeting: {en: "Namaste. How can I help you today?", hinglish: "Namaste. Aapko kis cheez mein madad chahiye?", hi: "नमस्ते। आपको किस चीज़ में मदद चाहिए?"}
   confirm_readback: {en: "Did I understand you correctly?", hinglish: "Kya maine sahi samjha?", hi: "क्या मैंने सही समझा?"}
-  dont_know: {en: "I don't know about this. I help with claims on a deceased person's bank account, FD or locker, and with a delayed claim. For anything else, please ask at the branch.", hinglish: "Mujhe iske baare mein nahi pata. Main mrityu ke baad bank account, FD ya locker ke claim, aur der se hue claim mein madad karta hoon. Baaki baat branch mein poochhiye.", hi: "मुझे इसके बारे में नहीं पता। मैं मृत्यु के बाद बैंक खाते, FD या लॉकर के क्लेम, और देरी से हुए क्लेम में मदद करता हूँ। बाकी बात शाखा में पूछिए।"}
+  dont_know: {en: "I don't know about this. I help with claims on a deceased person's deposit: as a nominee, as the survivor of a joint account, or as a legal heir. For anything else, please ask at the branch.", hinglish: "Mujhe iske baare mein nahi pata. Main mrityu ke baad deposit ke claim mein madad karta hoon: nominee, joint account ke survivor, ya legal heir ke roop mein. Baaki baat branch mein poochhiye.", hi: "मुझे इसके बारे में नहीं पता। मैं मृत्यु के बाद जमा राशि के क्लेम में मदद करता हूँ: नॉमिनी, संयुक्त खाते के उत्तरजीवी, या कानूनी वारिस के रूप में। बाकी बात शाखा में पूछिए।"}
   decline: {en: "I can't do that. I can't see balances, move money, or handle a PIN, OTP or password. I only tell you what to bring to the branch.", hinglish: "Yeh main nahi kar sakta. Main balance nahi dekh sakta, paisa nahi bhej sakta, aur PIN, OTP ya password nahi sambhalta. Main sirf batata hoon ki branch mein kya laana hai.", hi: "यह मैं नहीं कर सकता। मैं बैलेंस नहीं देख सकता, पैसे नहीं भेज सकता, और पिन, ओटीपी या पासवर्ड नहीं संभालता। मैं सिर्फ़ बताता हूँ कि शाखा में क्या लाना है।"}
   blocked_digits: {en: "Please don't type or say account numbers, OTPs or PINs here.", hinglish: "Kripya yahan account number, OTP ya PIN na likhein aur na bolein.", hi: "कृपया यहाँ खाता नंबर, ओटीपी या पिन न लिखें और न बोलें।"}
   trouble: {en: "Something went wrong. Please try again, or ask at the branch.", hinglish: "Kuch gadbad ho gayi. Dobara koshish kijiye, ya branch mein poochhiye.", hi: "कुछ गड़बड़ हो गई। दोबारा कोशिश कीजिए, या शाखा में पूछिए।"}
   didnt_catch: {en: "I couldn't hear that clearly. Please say it again, or tap a button.", hinglish: "Mujhe saaf sunai nahi diya. Dobara boliye, ya button dabaiye.", hi: "मुझे साफ़ सुनाई नहीं दिया। दोबारा बोलिए, या बटन दबाइए।"}
   pick_situation: {en: "Please choose what you need help with.", hinglish: "Kripya chuniye ki aapko kis cheez mein madad chahiye.", hi: "कृपया चुनिए कि आपको किस चीज़ में मदद चाहिए।"}
   bring_n: {en: "Please bring these {n} things. Each one has a reason below.", hinglish: "Kripya yeh {n} cheezein laayiye. Har ek ka kaaran neeche likha hai.", hi: "कृपया ये {n} चीज़ें लाइए। हर एक का कारण नीचे लिखा है।"}
-  walk_intro: {en: "This is {annex}. I will explain one field at a time. Tap Next after each one. The form is filled by hand at the branch.", hinglish: "Yeh {annex} hai. Main ek-ek field samjhaunga. Har field ke baad Aage dabaiye. Yeh form branch mein haath se bharna hai.", hi: "यह {annex} है। मैं एक-एक भाग समझाऊँगा। हर भाग के बाद आगे दबाइए। यह फ़ॉर्म शाखा में हाथ से भरना है।"}
-  walk_end: {en: "All fields are done. At the branch, show this form and your documents.", hinglish: "Form ke saare hisse ho gaye. Branch mein yeh form aur apne documents dikhaiye.", hi: "फ़ॉर्म के सारे हिस्से हो गए। शाखा में यह फ़ॉर्म और अपने दस्तावेज़ दिखाइए।"}
+  walk_intro: {en: "This is {annex}. I will explain one field at a time. After each field, say 'haan'. The form is filled by hand at the branch.", hinglish: "Yeh {annex} hai. Main ek-ek field batata hoon. Har field ke baad 'haan' boliye. Yeh form branch mein haath se bharna hai.", hi: "यह {annex} है। मैं एक-एक फ़ील्ड बताता हूँ। हर फ़ील्ड के बाद 'हाँ' बोलिए। यह फ़ॉर्म शाखा में हाथ से भरना है।"}
+  walk_end: {en: "All fields of the form are done. Now show this form and your documents at the branch.", hinglish: "Form ki sab fields ho gayi. Ab branch mein yeh form aur documents dikhayein.", hi: "फ़ॉर्म की सब फ़ील्ड हो गईं। अब शाखा में यह फ़ॉर्म और दस्तावेज़ दिखाइए।"}
   walk_unavailable: {en: "I do not have a walkthrough for this form yet. Please ask at the branch.", hinglish: "Abhi mere paas is form ka walkthrough nahi hai. Branch mein poochhiye.", hi: "अभी मेरे पास इस फ़ॉर्म का वॉकथ्रू नहीं है। शाखा में पूछिए।"}
   walk_not_ready: {en: "The form walkthrough is available after you see the list of documents.", hinglish: "Form samjhana documents ki list dekhne ke baad ho sakta hai.", hi: "फ़ॉर्म समझाना दस्तावेज़ों की सूची देखने के बाद हो सकता है।"}
   ask_branch_line: {en: "Please ask the branch about this field.", hinglish: "Is field ke baare mein branch se poochhiye.", hi: "इस भाग के बारे में शाखा से पूछिए।"}
   fallback_nominee_hint: {en: "Look on your passbook or FD receipt for the words 'Nomination Registered'.", hinglish: "Passbook ya FD receipt par 'Nomination Registered' dekhiye.", hi: "पासबुक या FD रसीद पर 'Nomination Registered' देखिए।"}
+  offer_items: {en: "{n} to bring. Would you like to hear them?", hinglish: "{n} laayiye. Sunna chahenge?", hi: "{n} लाइए। सुनना चाहेंगे?"}
+  list_end: {en: "That was the whole list. Show these documents at the branch.", hinglish: "Poori list ho gayi. Branch mein yeh documents dikhaiye.", hi: "पूरी सूची हो गई। शाखा में ये दस्तावेज़ दिखाइए।"}
+  entry_confirm: {en: "You want help with: {entry}.", hinglish: "Aapko madad chahiye: {entry}.", hi: "आपको मदद चाहिए: {entry}।"}
+  form_unknown: {en: "I cannot tell which form this is. Please pick one of the five forms, or talk to a person.", hinglish: "Mujhe yeh form pehchaanne mein dikkat ho rahi hai. Paanch forms mein se ek chuniye, ya insaan se baat kijiye.", hi: "मुझे यह फ़ॉर्म पहचानने में दिक्कत हो रही है। पाँच फ़ॉर्म में से एक चुनिए, या किसी व्यक्ति से बात कीजिए।"}
+  form_not_covered: {en: "This form is not covered here. Please ask at the branch.", hinglish: "Yeh form yahan shaamil nahi hai. Branch mein poochhiye.", hi: "यह फ़ॉर्म यहाँ शामिल नहीं है। शाखा में पूछिए।"}
+  form_old_sbi: {en: "This looks like SBI's older form. SBI now gives the standard forms (Annex I-A to I-E). Ask the branch which form is accepted.", hinglish: "Yeh SBI ka purana form lagta hai. SBI ab standard form (Annex I-A se I-E) deta hai. Branch se poochhiye kaun sa form chalega.", hi: "यह SBI का पुराना फ़ॉर्म लगता है। SBI अब standard फ़ॉर्म (Annex I-A से I-E) देता है। शाखा से पूछिए कौन सा फ़ॉर्म चलेगा।"}
+  form_found: {en: "This is {title}. Say or tap Haan to go through it.", hinglish: "Yeh {title} hai. Shuru karne ke liye Haan boliye ya dabaiye.", hi: "यह {title} है। शुरू करने के लिए हाँ बोलिए या दबाइए।"}
+  bank_part_say: {en: "This is for the bank. You do not fill it.", hinglish: "Yeh bank ke liye hai. Aapko ise nahi bharna.", hi: "यह बैंक के लिए है। आपको इसे नहीं भरना।"}
 tags:
   FORM: {en: "On the form", hinglish: "Form mein likha hai", hi: "फ़ॉर्म में लिखा है"}
   SBI: {en: "SBI guidance", hinglish: "SBI ki guidance", hi: "SBI के दिशानिर्देश"}

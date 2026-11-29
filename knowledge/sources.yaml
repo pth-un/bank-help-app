@@ -12,7 +12,7 @@ sources:
     url: "https://sbi.bank.in/web/personal-banking/information-services/deceased-settlement"
     ref: "last updated 5 January 2026"
     checked: "2026-11-29"
-    public: true
+    public: false
   src.sbi_forms:
     title: "State Bank of India: Revised Deceased Claim Forms for Deposits and Safe Deposit Lockers (Annex I-A to I-F)"
     short: "SBI claim forms (Annex I-A to I-F)"

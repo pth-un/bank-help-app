@@ -9,6 +9,7 @@ from pathlib import Path
 ALLOWED = {
     "ts", "event", "sid", "lang", "mode", "route", "bank", "situation", "phase", "status", "outcome", "step",
     "topic_terms", "worked", "reason", "another_visit", "walkthrough_useful", "tool", "violation",
+    "form_code", "photo_outcome", "term", "verified",
 }
 _lock = threading.Lock()
 
@@ -39,11 +40,20 @@ class EventLog:
         return out
 
     def gaps(self) -> list[dict]:
+        """Unmatched topic terms and unrecognised photos or form codes: count, first-seen date, verified flag."""
         seen: dict[str, dict] = {}
+        verified: dict[str, bool] = {}
         for rec in self.read():
-            if rec.get("event") != "gap":
-                continue
-            for term in rec.get("topic_terms", ["other"]):
-                item = seen.setdefault(term, {"term": term, "count": 0, "first_seen": rec["ts"]})
+            ev = rec.get("event")
+            if ev == "verified":
+                verified[rec.get("term", "")] = bool(rec.get("verified"))
+            elif ev == "gap":
+                for term in rec.get("topic_terms", ["other"]):
+                    item = seen.setdefault(term, {"term": term, "kind": "topic", "count": 0, "first_seen": rec["ts"]})
+                    item["count"] += 1
+            elif ev == "form" and rec.get("form_code") == "unrecognised":
+                item = seen.setdefault("photo:unrecognised", {"term": "photo:unrecognised", "kind": "photo", "count": 0, "first_seen": rec["ts"]})
                 item["count"] += 1
+        for term, item in seen.items():
+            item["verified"] = verified.get(term, False)
         return sorted(seen.values(), key=lambda x: -x["count"])

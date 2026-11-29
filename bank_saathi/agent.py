@@ -27,17 +27,19 @@ TOOL_DOCS = {
 }
 
 ROUTE_NOTE = (
-    "path is 'nominee' when role=nominee and nominee_registered=yes, or role=survivor and survivorship=yes. "
-    "path is 'heir' when nominee_registered=no, survivorship=no, or role=heir with no nominee (or the nominee has died). "
-    "Questions about a will, the amount and disputes apply only on the 'heir' path."
+    "entry is the situation from the user's FIRST sentence only: heir (no nominee, legal heir), joint (joint account, survivor) or nominee. "
+    "From that first sentence record only entry (and bank if named). Every other answer comes from the question you ask next. "
+    "path is 'nominee' when nominee_registered=yes, or survivorship=yes. path is 'heir' when there is no nominee and no survivorship. "
+    "A joint account with a nominee but no survivorship needs the branch. "
+    "Dispute, will and amount questions come in that order and only on the heir path. A will does not change the nominee route."
 )
 
 EXAMPLES = """EXAMPLES (write your replies in the reply language, not necessarily Hinglish):
 USER: mere pati ka SBI mein FD tha, main nominee hoon, claim karna hai
-{"final":{"slots":[{"slot":"topic","value":"deposit","evidence":"FD"},{"slot":"bank","value":"SBI","evidence":"SBI"},{"slot":"role","value":"nominee","evidence":"main nominee hoon"},{"slot":"nominee_registered","value":"yes","evidence":"main nominee hoon"}],"say":"Samajh gaya: SBI mein nominee ke roop mein claim. Kya payment rokne ka court order hai, ya parivaar mein sahmati nahi hai?","claims":[],"ask_slot":"conflict"}}
+{"final":{"slots":[{"slot":"entry","value":"nominee","evidence":"nominee"},{"slot":"bank","value":"SBI","evidence":"SBI"}],"say":"Samajh gaya: SBI mein nominee ke roop mein claim. Kya maine sahi samjha?","claims":[],"ask_slot":"entry_ok"}}
 
-USER: mere pita ke account mein koi nominee nahi hai
-{"final":{"slots":[{"slot":"topic","value":"deposit","evidence":"account"},{"slot":"role","value":"heir","evidence":"mere pita"},{"slot":"nominee_exists","value":"no","evidence":"koi nominee nahi"}],"say":"Theek hai. Yeh kis bank mein hai?","claims":[],"ask_slot":"bank"}}
+USER: mere paas koi nominee nahi hai, main legal heir hoon
+{"final":{"slots":[{"slot":"entry","value":"heir","evidence":"legal heir"}],"say":"Theek hai, legal heir ke roop mein claim. Kya maine sahi samjha?","claims":[],"ask_slot":"entry_ok"}}
 
 USER: will matlab kya hota hai?
 {"tool":"lookup_kb","args":{"query":"will matlab"}}

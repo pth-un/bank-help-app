@@ -90,13 +90,13 @@
 
 - id: term.succession_certificate
   kind: term
-  tags: [COMMON]
+  tags: [RBI, CHECK]
   aliases: ["succession certificate", "succession", "uttaradhikar", "सक्सेशन सर्टिफिकेट", "उत्तराधिकार प्रमाण पत्र", "succession kya hota hai"]
-  provenance: [{src: src.prd, loc: "glossary"}]
+  provenance: [{src: src.rbi_rbc, loc: "para 286, 288-289: not in the list for the nominee route or the simplified no-nominee route"}]
   text:
-    en: "A succession certificate is a court paper that names the legal heirs. Above the limit, the bank may ask for it. For a registered nominee the bank must not ask for it."
-    hinglish: "Succession certificate court ka kaagaz hai jo legal heir ke naam batata hai. Limit se upar bank ise maang sakta hai. Registered nominee se bank ko ise nahi maangna chahiye."
-    hi: "उत्तराधिकार प्रमाण पत्र कोर्ट का कागज़ है जो कानूनी वारिसों के नाम बताता है। सीमा से ऊपर बैंक इसे माँग सकता है। रजिस्टर्ड नॉमिनी से बैंक को इसे नहीं माँगना चाहिए।"
+    en: "A succession certificate is a court paper that names the legal heirs. RBI's list for your route does not include one. If the branch asks for it, ask for the request in writing."
+    hinglish: "Succession certificate court ka kaagaz hai jo legal heir ke naam batata hai. RBI ki aapke raaste ki list mein yeh nahi hai. Agar branch ise maange, to request likhit mein dene ko kahiye."
+    hi: "उत्तराधिकार प्रमाण पत्र कोर्ट का कागज़ है जो कानूनी वारिसों के नाम बताता है। आपके रास्ते की RBI सूची में यह नहीं है। अगर शाखा इसे माँगे, तो अनुरोध लिखित में देने को कहिए।"
 
 - id: term.legal_heir_certificate
   kind: term
@@ -167,13 +167,3 @@
     en: "The limit is the amount below which the simplified route applies. It is ₹15 lakh, or higher if the bank sets a higher figure. The interest up to the date of the claim counts."
     hinglish: "Limit woh raashi hai jiske neeche aasaan raasta lagu hota hai. Yeh ₹15 lakh hai, ya usse zyada agar bank zyada tay kare. Claim ki tareekh tak ka byaj gina jaata hai."
     hi: "सीमा वह राशि है जिसके नीचे आसान रास्ता लागू होता है। यह ₹15 लाख है, या उससे ज़्यादा अगर बैंक ज़्यादा तय करे। दावे की तारीख़ तक का ब्याज गिना जाता है।"
-
-- id: term.locker_inventory
-  kind: term
-  tags: [COMMON]
-  aliases: ["inventory", "locker inventory", "inventory kya hai", "सूची", "इन्वेंट्री"]
-  provenance: [{src: src.rbi_rbc, loc: "para 305"}]
-  text:
-    en: "An inventory is a written list of everything in the locker, made when it is opened in front of you, two independent witnesses and bank staff."
-    hinglish: "Inventory locker ki har cheez ki likhit list hai, jo tab banti hai jab locker aapke, do independent gawaahon aur bank staff ke saamne khola jaata hai."
-    hi: "इन्वेंट्री लॉकर की हर चीज़ की लिखित सूची है, जो तब बनती है जब लॉकर आपके, दो स्वतंत्र गवाहों और बैंक स्टाफ़ के सामने खोला जाता है।"

@@ -27,6 +27,12 @@ class SessionState:
     worked_logged: bool = False
     outcome_logged: str | None = None
     pending_user: str | None = None  # the user's line this turn, added to history with the reply
+    standalone: bool = False  # a walkthrough started from a form code, with no result behind it
+    reading: int | None = None  # index of the checklist item being read aloud
+    offer: bool = False  # the "n things to bring, want to hear them?" question is waiting for an answer
+    pending_form: str | None = None  # a form recognised from a code, waiting for Haan
+    awaiting_form: bool = False  # after an unrecognised form code, the next text is another try at the code
+    result_announced: str | None = None  # the route whose plain answer and offer were already given
 
     def event(self, kind: str, **data) -> None:
         self.events.append({"t": round(time.time(), 2), "kind": kind, **data})

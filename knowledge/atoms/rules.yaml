@@ -1,315 +1,300 @@
-# Rule statements shown on the result, and hand-off reasons. Provenance is internal.
+# Rule statements shown on the result, and hand-off reasons (PRD sections 10 and 11). Provenance is internal and never shown.
 
 - id: check.other_bank
   kind: rule
-  outcome: [nominee, locker_nominee, heir_small, heir_large, will, dispute, locker_heir, locker_other, delay_docs, delay_wait, delay_late]
+  tags:
+  - CHECK
+  applies_when:
+    slot: bank
+    eq: other
+  provenance:
+  - src: src.rbi_rbc
+    loc: 'another bank: RBI rules apply to all banks'
+  text:
+    en: You chose another bank. These are the RBI's rules, which every bank must follow. Confirm at your branch.
+    hinglish: Aapne doosra bank chuna hai. Yeh RBI ke niyam hain jo har bank ko maanne hote hain. Branch se confirm karein.
+    hi: आपने दूसरा बैंक चुना है। ये RBI के नियम हैं जो हर बैंक को मानने होते हैं। शाखा से पक्का करें।
+  outcome: &id001
+  - nominee
+  - heir_small
   order: 5
-  tags: [CHECK]
-  applies_when: {slot: bank, eq: other}
-  provenance: [{src: src.prd, loc: "another bank: RBI rules apply to all banks; forms and limit may differ"}]
-  text:
-    en: "You chose another bank. These are the RBI's rules, which every bank must follow. Form names, form numbers and the limit can differ: SBI's are shown as examples, so please confirm at the branch."
-    hinglish: "Aapne doosra bank chuna hai. Yeh RBI ke niyam hain jo har bank ko maanne hote hain. Form ke naam, number aur limit alag ho sakte hain: SBI ke udaharan ke roop mein dikhaye gaye hain, isliye branch se confirm karein."
-    hi: "आपने दूसरा बैंक चुना है। ये RBI के नियम हैं जो हर बैंक को मानने होते हैं। फ़ॉर्म के नाम, नंबर और सीमा अलग हो सकते हैं: SBI के उदाहरण के रूप में दिखाए गए हैं, इसलिए शाखा से पक्का करें।"
-
-- id: s.nominee_no_succession
+- id: s.plain_nominee
   kind: rule
-  outcome: [nominee, locker_nominee]
+  tags:
+  - RBI
+  - FORM
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: 'para 284-286: three documents; no succession certificate, probate, letter of administration or bond, whatever the amount'
+  text:
+    en: You can claim without a court paper. Bring the signed claim form, the death certificate, and your ID with address proof. The bank should not ask for a succession certificate, probate or an indemnity bond.
+    hinglish: Aap bina court ke kaagaz ke claim kar sakte hain. Signed claim form, death certificate, aur apna ID aur address proof laayiye. Bank aapse succession certificate, probate ya indemnity bond nahi maang sakta.
+    hi: आप कोर्ट के कागज़ के बिना क्लेम कर सकते हैं। दस्तख़त किया हुआ क्लेम फ़ॉर्म, मृत्यु प्रमाण पत्र, और अपना ID और पते का प्रमाण लाइए। बैंक आपसे सक्सेशन सर्टिफिकेट, प्रोबेट या इंडेम्निटी बॉन्ड नहीं माँग सकता।
+  outcome:
+  - nominee
   order: 10
-  tags: [RBI, SBI]
+- id: s.plain_heir
+  kind: rule
+  tags:
+  - RBI
+  - FORM
   applies_when: always
-  provenance: [{src: src.rbi_rbc, loc: "para 284-286: no succession certificate, letter of administration, probate, indemnity or surety, irrespective of amount"}, {src: src.sbi_deceased, loc: "nominee checklist lists only claim form, death certificate, KYC"}]
+  provenance:
+  - src: src.rbi_rbc
+    loc: 'para 287-288: simplified route, six documents'
   text:
-    en: "Because you are the registered nominee (or the surviving holder of a joint account with a survivorship clause), the bank must not insist on a succession certificate, letter of administration, probate, indemnity or surety, whatever the amount."
-    hinglish: "Kyunki aap registered nominee hain (ya survivorship clause wale joint account ke jeevit holder hain), bank ko succession certificate, letter of administration, probate, indemnity ya surety par zor nahi dena chahiye, chahe raashi kitni bhi ho."
-    hi: "क्योंकि आप रजिस्टर्ड नॉमिनी हैं (या उत्तरजीविता खंड वाले संयुक्त खाते के जीवित खाताधारक हैं), बैंक को उत्तराधिकार प्रमाण पत्र, लेटर ऑफ़ एडमिनिस्ट्रेशन, प्रोबेट, क्षतिपूर्ति या ज़मानत पर ज़ोर नहीं देना चाहिए, राशि चाहे कितनी भी हो।"
-
-- id: s.nominee_trustee
-  kind: rule
-  outcome: [nominee, locker_nominee]
-  order: 11
-  tags: [RBI, FORM]
-  applies_when: always
-  provenance: [{src: src.rbi_rbc, loc: "para 284(3): nominee told in writing that they receive as trustee"}, {src: src.sbi_forms, loc: "Annex I-A section 5(i)"}]
-  text:
-    en: "The bank will ask you to confirm in writing that you receive the money as a trustee for the rightful heirs. This does not take their rights away."
-    hinglish: "Bank aapse likhit mein confirm karwayega ki aap paisa sahi vaarison ke trustee ke roop mein le rahe hain. Isse unke adhikar khatam nahi hote."
-    hi: "बैंक आपसे लिखित में पक्का करवाएगा कि आप पैसा सही वारिसों के ट्रस्टी के रूप में ले रहे हैं। इससे उनके अधिकार खत्म नहीं होते।"
-
-- id: s.joint_survivor
-  kind: rule
-  outcome: [nominee]
-  order: 12
-  tags: [RBI, CHECK]
-  applies_when: {slot: role, eq: survivor}
-  provenance: [{src: src.rbi_rbc, loc: "para 284 survivorship clause; para 297 joint term deposits"}]
-  text:
-    en: "In a joint account with a survivorship clause, the surviving holder is paid in the same way as a nominee. For a joint fixed deposit, closing it early needs the consent of the survivors and the legal heirs, unless a joint instruction for the survivor was given earlier."
-    hinglish: "Survivorship clause wale joint account mein jeevit holder ko nominee ki tarah hi bhugtan hota hai. Joint fixed deposit ko jaldi band karne ke liye jeevit holder aur legal heir dono ki sahmati chahiye, jab tak pehle se survivor ke liye joint instruction na di gayi ho."
-    hi: "उत्तरजीविता खंड वाले संयुक्त खाते में जीवित खाताधारक को नॉमिनी की तरह ही भुगतान होता है। संयुक्त सावधि जमा को जल्दी बंद करने के लिए जीवित खाताधारक और कानूनी वारिस दोनों की सहमति चाहिए, जब तक पहले से survivor के लिए संयुक्त निर्देश न दिया गया हो।"
-
-- id: s.fd_early_close
-  kind: rule
-  outcome: [nominee, heir_small, heir_large, will, dispute]
-  order: 15
-  tags: [RBI]
-  applies_when: always
-  provenance: [{src: src.rbi_rbc, loc: "para 296: premature termination on death without penal charge"}]
-  text:
-    en: "If the money is in a fixed deposit, the bank must allow it to be closed early because of the death, without any penalty."
-    hinglish: "Agar paisa fixed deposit mein hai, to mrityu ke kaaran bank ko use jaldi band karne dena hoga, bina kisi penalty ke."
-    hi: "अगर पैसा सावधि जमा (FD) में है, तो मृत्यु के कारण बैंक को उसे जल्दी बंद करने देना होगा, बिना किसी जुर्माने के।"
-
-- id: s.heir_small_route
-  kind: rule
-  outcome: [heir_small]
+    en: Because the amount is small and there is no will or dispute, the bank follows a simpler route. Bring a claim form, the death certificate, your ID, a bond of indemnity, a no-objection letter from other heirs if any, and a legal heir certificate or a declaration by an independent person.
+    hinglish: Rakam chhoti hai aur koi will ya vivaad nahi hai, isliye bank aasaan raasta apnata hai. Claim form, death certificate, aapka ID, indemnity bond, doosre vaaris ka no-objection letter (agar hai), aur legal heir certificate ya kisi doosre vyakti ka declaration laayiye.
+    hi: रकम छोटी है और कोई वसीयत या विवाद नहीं है, इसलिए बैंक आसान रास्ता अपनाता है। क्लेम फ़ॉर्म, मृत्यु प्रमाण पत्र, आपका ID, इंडेम्निटी बॉन्ड, दूसरे वारिसों का अनापत्ति पत्र (अगर है), और कानूनी वारिस प्रमाण पत्र या किसी दूसरे व्यक्ति की घोषणा लाइए।
+  outcome:
+  - heir_small
   order: 10
-  tags: [RBI, SBI]
-  applies_when: always
-  provenance: [{src: src.rbi_rbc, loc: "para 287-289 simplified procedure, no third-party surety"}, {src: src.sbi_deceased, loc: "up to Rs 15 lacs"}]
-  text:
-    en: "With no nominee (or no survivorship clause), no will, no dispute, no court order, and a total under the limit, the simplified route applies. The bank cannot ask for a third-party surety."
-    hinglish: "Nominee nahi (ya survivorship clause nahi), koi will nahi, koi vivaad nahi, koi court order nahi, aur kul raashi limit se kam, to aasaan raasta lagu hota hai. Bank teesre vyakti se surety nahi maang sakta."
-    hi: "नॉमिनी नहीं (या उत्तरजीविता खंड नहीं), कोई वसीयत नहीं, कोई विवाद नहीं, कोई कोर्ट आदेश नहीं, और कुल राशि सीमा से कम, तो आसान रास्ता लागू होता है। बैंक किसी तीसरे व्यक्ति से ज़मानत नहीं माँग सकता।"
-
-- id: s.threshold
+- id: s.heir_no_surety
   kind: rule
-  outcome: [heir_small, heir_large, will]
+  tags:
+  - RBI
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: 'para 289: no third-party surety up to the threshold'
+  text:
+    en: No surety from a third party is needed up to the limit.
+    hinglish: Limit tak kisi teesre vyakti ki surety ki zaroorat nahi hai.
+    hi: सीमा तक किसी तीसरे व्यक्ति की ज़मानत (surety) की ज़रूरत नहीं है।
+  outcome:
+  - heir_small
   order: 20
-  tags: [RBI, SBI]
-  applies_when: always
-  provenance: [{src: src.rbi_rbc, loc: "para 283(3): threshold Rs 15 lakh or higher as fixed by the bank; para 287 aggregate including accrued interest"}, {src: src.sbi_deceased, loc: "revised guidelines effective 16.12.2025: up to Rs 15 lacs"}]
-  text:
-    en: "The limit is ₹15 lakh, or a higher amount if the bank sets one. SBI's guidelines from 16 December 2025 use ₹15 lakh. The interest up to the date of the claim counts towards the total."
-    hinglish: "Limit ₹15 lakh hai, ya usse zyada agar bank tay kare. SBI ki 16 December 2025 se lagu guidelines mein ₹15 lakh hai. Claim ki tareekh tak ka byaj kul raashi mein gina jaata hai."
-    hi: "सीमा ₹15 लाख है, या उससे ज़्यादा अगर बैंक तय करे। SBI के 16 दिसंबर 2025 से लागू दिशानिर्देशों में ₹15 लाख है। दावे की तारीख़ तक का ब्याज कुल राशि में गिना जाता है।"
-
-- id: s.heir_large_route
+- id: s.heir_stamp
   kind: rule
-  outcome: [heir_large]
-  order: 10
-  tags: [RBI, SBI]
+  tags:
+  - FORM
+  - CHECK
   applies_when: always
-  provenance: [{src: src.rbi_rbc, loc: "para 290: above the threshold"}, {src: src.sbi_deceased, loc: "above Rs 15 lacs: surety document added"}]
+  provenance:
+  - src: src.rbi_rbc
+    loc: 'Annex VII, VIII, IX: stamping; notarisation not settled'
   text:
-    en: "Above the limit, the bank needs a succession certificate, or a legal heir certificate or a sworn affidavit, along with the usual documents. It may also ask for a surety bond."
-    hinglish: "Limit se upar bank ko succession certificate, ya legal heir certificate ya shapath patra, aam documents ke saath chahiye. Woh surety bond bhi maang sakta hai."
-    hi: "सीमा से ऊपर बैंक को उत्तराधिकार प्रमाण पत्र, या कानूनी वारिस प्रमाण पत्र या शपथ पत्र, आम दस्तावेज़ों के साथ चाहिए। वह ज़मानत बॉन्ड भी माँग सकता है।"
-
-- id: s.will_route
+    en: 'The bond, the no-objection letter and the declaration are to be duly stamped as per the Stamp Act of the State. Whether the no-objection letter must also be notarised: confirm at your branch.'
+    hinglish: 'Bond, no-objection letter aur declaration par State ke Stamp Act ke hisaab se stamp lagna hai. No-objection letter notarise bhi karwana hai ya nahi: branch se confirm karein.'
+    hi: 'बॉन्ड, अनापत्ति पत्र और घोषणा पर राज्य के स्टाम्प अधिनियम के अनुसार स्टाम्प लगना है। अनापत्ति पत्र नोटरी से भी करवाना है या नहीं: शाखा से पक्का करें।'
+  outcome:
+  - heir_small
+  order: 30
+- id: s.t_ack
   kind: rule
-  outcome: [will]
-  order: 10
-  tags: [RBI]
+  tags:
+  - RBI
   applies_when: always
-  provenance: [{src: src.rbi_rbc, loc: "para 291-292 Will, probate, letter of administration"}, {src: src.sbi_forms, loc: "Annex I-B section 4.2 and 4.3"}]
+  provenance:
+  - src: src.rbi_rbc
+    loc: 'para 317: any branch, acknowledgment, confirmation or pending list'
   text:
-    en: "If there is a Will that nobody disputes, the bank settles on the probate of the Will or a letter of administration, with the claim form, death certificate and ID. If there is no probate, the bank may still act on a lawful, genuine Will that nobody disputes, but then it also asks for the indemnity bond and no-objection letters."
-    hinglish: "Agar koi Will hai jise koi chunauti nahi deta, to bank Will ke probate ya letter of administration par, claim form, death certificate aur ID ke saath, nipatata hai. Agar probate nahi hai, to bank kanooni aur sachchi Will par phir bhi kaam kar sakta hai, par tab indemnity bond aur no-objection letter bhi maangta hai."
-    hi: "अगर कोई वसीयत है जिसे कोई चुनौती नहीं देता, तो बैंक वसीयत के प्रोबेट या लेटर ऑफ़ एडमिनिस्ट्रेशन पर, क्लेम फ़ॉर्म, मृत्यु प्रमाण पत्र और पहचान पत्र के साथ, निपटाता है। अगर प्रोबेट नहीं है, तो बैंक कानूनी और सच्ची वसीयत पर फिर भी काम कर सकता है, पर तब क्षतिपूर्ति बॉन्ड और अनापत्ति पत्र भी माँगता है।"
-
-- id: s.dispute_route
+    en: You can lodge the claim at any branch, and the bank must give you an acknowledgment. If all your documents are in, it must also give you a confirmation. If something is missing, it must tell you what is missing when it acknowledges the claim, and give the confirmation once you submit the rest.
+    hinglish: Aap kisi bhi branch mein claim jama kar sakte hain, aur bank ko aapko acknowledgment dena hoga. Agar saare documents hain to confirmation bhi dena hoga. Agar kuch kam hai to acknowledgment dete samay batana hoga ki kya kam hai, aur baaki jama karne par confirmation dena hoga.
+    hi: आप किसी भी शाखा में क्लेम जमा कर सकते हैं, और बैंक को आपको पावती (acknowledgment) देनी होगी। अगर सारे दस्तावेज़ हैं तो पुष्टि (confirmation) भी देनी होगी। अगर कुछ कम है तो पावती देते समय बताना होगा कि क्या कम है, और बाकी जमा करने पर पुष्टि देनी होगी।
+  outcome: *id001
+  order: 40
+- id: s.t_15
   kind: rule
-  outcome: [dispute]
-  order: 10
-  tags: [RBI, SBI]
+  tags:
+  - RBI
   applies_when: always
-  provenance: [{src: src.rbi_rbc, loc: "para 293 disputed claims"}, {src: src.sbi_forms, loc: "Annex I-B note 2"}, {src: src.sbi_deceased, loc: "disputes among heirs"}]
+  provenance:
+  - src: src.rbi_rbc
+    loc: 'para 319: 15 calendar days from receipt of all required documents'
   text:
-    en: "If family members disagree, more than one person claims, or someone else produces a Will, the bank settles only on a court order or decree, probate, a letter of administration or a succession certificate. Until then the claim stays on hold."
-    hinglish: "Agar parivaar ke log sahmat nahi hain, ek se zyada log claim kar rahe hain, ya koi aur Will dikhata hai, to bank sirf court order ya decree, probate, letter of administration ya succession certificate par nipatata hai. Tab tak claim ruka rehta hai."
-    hi: "अगर परिवार के लोग सहमत नहीं हैं, एक से ज़्यादा लोग दावा कर रहे हैं, या कोई और वसीयत दिखाता है, तो बैंक सिर्फ़ कोर्ट के आदेश या डिक्री, प्रोबेट, लेटर ऑफ़ एडमिनिस्ट्रेशन या उत्तराधिकार प्रमाण पत्र पर निपटाता है। तब तक दावा रुका रहता है।"
-
-- id: s.timeline_15d
+    en: Once the bank has all your documents, it must settle the claim within 15 days.
+    hinglish: Bank ke paas saare documents aane ke baad use 15 din ke andar claim settle karna hoga.
+    hi: बैंक के पास सारे दस्तावेज़ आने के बाद उसे 15 दिन के अंदर क्लेम निपटाना होगा।
+  outcome: *id001
+  order: 41
+- id: s.t_interest
   kind: rule
-  outcome: [nominee, heir_small, heir_large, will, dispute]
+  tags:
+  - RBI
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: 'para 321: not less than Bank Rate + 4% a year'
+  text:
+    en: If the bank is late for its own reasons, RBI requires it to pay interest on the amount for the delay.
+    hinglish: Agar bank apni wajah se der kare, to RBI ke anusaar use der ke liye raashi par byaj dena hoga.
+    hi: अगर बैंक अपनी वजह से देर करे, तो RBI के अनुसार उसे देरी के लिए रकम पर ब्याज देना होगा।
+  outcome: *id001
+  order: 42
+- id: s.t_forms
+  kind: rule
+  tags:
+  - RBI
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: para 316 and 318
+  text:
+    en: Banks must keep the standard forms and the list of required documents at all branches and on their websites. Some banks also take claims online.
+    hinglish: Banks ko standard forms aur zaroori documents ki list sabhi branches aur apni website par rakhni hoti hai. Kuch bank claim online bhi lete hain.
+    hi: बैंकों को मानक फ़ॉर्म और ज़रूरी दस्तावेज़ों की सूची सभी शाखाओं और अपनी वेबसाइट पर रखनी होती है। कुछ बैंक क्लेम ऑनलाइन भी लेते हैं।
+  outcome: *id001
+  order: 43
+- id: s.thumb
+  kind: rule
+  tags:
+  - FORM
+  - CHECK
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: 'Annex V note: thumb impression with witness; witness relationship not settled'
+  text:
+    en: 'If you cannot sign, a thumb impression is allowed in the presence of a witness known to the bank. The form asks for the witness''s name, address and signature. Whether the witness must be unrelated to you: confirm at your branch.'
+    hinglish: 'Agar aap sign nahi kar sakte, to bank ke jaane-pehchaane gawaah ke saamne angootha chalta hai. Form mein gawaah ka naam, pata aur sign maange jaate hain. Gawaah aapka rishtedaar na ho, yeh zaroori hai ya nahi: branch se confirm karein.'
+    hi: 'अगर आप दस्तख़त नहीं कर सकते, तो बैंक के जाने-पहचाने गवाह की मौजूदगी में अँगूठे का निशान चलता है। फ़ॉर्म में गवाह का नाम, पता और दस्तख़त माँगे जाते हैं। गवाह आपका रिश्तेदार न हो, यह ज़रूरी है या नहीं: शाखा से पक्का करें।'
+  outcome: *id001
+  order: 50
+- id: s.nominee_branch_asks
+  kind: rule
+  tags:
+  - RBI
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: 'para 284-286: bank shall not insist'
+  text:
+    en: 'If the branch asks for a succession certificate, probate or an indemnity bond: RBI''s rule says the bank should not ask for this when you are the nominee or survivor. Ask the branch to give the request in writing.'
+    hinglish: 'Agar branch succession certificate, probate ya indemnity bond maange: RBI ka niyam kehta hai ki nominee ya survivor se bank ko yeh nahi maangna chahiye. Branch se request likhit mein dene ko kahiye.'
+    hi: 'अगर शाखा सक्सेशन सर्टिफिकेट, प्रोबेट या इंडेम्निटी बॉन्ड माँगे: RBI का नियम कहता है कि नॉमिनी या उत्तरजीवी से बैंक को यह नहीं माँगना चाहिए। शाखा से अनुरोध लिखित में देने को कहिए।'
+  outcome:
+  - nominee
+  order: 60
+- id: s.heir_branch_asks
+  kind: rule
+  tags:
+  - RBI
+  - CHECK
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: 'para 288-289: not in the list below the threshold'
+  text:
+    en: 'If the branch asks for a succession certificate: RBI''s list for this route does not include one. If the branch asks for it, ask for the request in writing.'
+    hinglish: 'Agar branch succession certificate maange: is raaste ki RBI list mein yeh nahi hai. Agar branch ise maange, to request likhit mein dene ko kahiye.'
+    hi: 'अगर शाखा सक्सेशन सर्टिफिकेट माँगे: इस रास्ते की RBI सूची में यह नहीं है। अगर शाखा इसे माँगे, तो अनुरोध लिखित में देने को कहिए।'
+  outcome:
+  - heir_small
+  order: 60
+- id: s.common_also
+  kind: rule
+  tags:
+  - COMMON
+  - CHECK
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: Not in the RBI text. Not verified (K-21).
+  text:
+    en: Some banks also ask for photographs, a PAN card or the passbook. Ask your branch before you go.
+    hinglish: Kuch bank photographs, PAN card ya passbook bhi maangte hain. Jaane se pehle branch se poochh lijiye.
+    hi: कुछ बैंक फ़ोटो, PAN कार्ड या पासबुक भी माँगते हैं। जाने से पहले शाखा से पूछ लीजिए।
+  outcome: *id001
   order: 90
-  tags: [RBI]
-  applies_when: always
-  provenance: [{src: src.rbi_rbc, loc: "para 319: 15 calendar days from receipt of all required documents"}]
-  text:
-    en: "The bank must settle the claim within 15 calendar days of receiving all the required documents."
-    hinglish: "Bank ko saare zaroori documents milne ke 15 kalender din ke andar claim nipatana hota hai."
-    hi: "बैंक को सारे ज़रूरी दस्तावेज़ मिलने के 15 कैलेंडर दिन के अंदर दावा निपटाना होता है।"
-
-- id: s.acknowledgement
+- id: handoff.dispute
   kind: rule
-  outcome: [nominee, heir_small, heir_large, will, dispute]
-  order: 91
-  tags: [RBI]
+  tags:
+  - RBI
+  - CHECK
   applies_when: always
-  provenance: [{src: src.rbi_rbc, loc: "para 317: lodge at any branch against acknowledgement; missing documents listed; confirmation when all received"}, {src: src.sbi_deceased, loc: "any branch of choice"}]
+  provenance:
+  - src: src.rbi_rbc
+    loc: para 293, 284(2); Annex V undertaking 5(ii)
   text:
-    en: "You can lodge the claim at any branch of the bank, against a written acknowledgement. The bank must list anything that is missing and confirm when it has everything. The 15 days run from that date."
-    hinglish: "Aap claim bank ki kisi bhi branch mein de sakte hain, likhit pavti ke saath. Bank ko jo kuch kam hai woh likhna hoga aur jab sab mil jaaye tab confirm karna hoga. 15 din usi tareekh se gine jaate hain."
-    hi: "आप दावा बैंक की किसी भी शाखा में दे सकते हैं, लिखित पावती के साथ। बैंक को जो कुछ कम है वह लिखना होगा और जब सब मिल जाए तब पक्का करना होगा। 15 दिन उसी तारीख़ से गिने जाते हैं।"
-
-- id: s.delay_interest
+    en: Because there is a dispute or a court order, the bank needs a court document, and a restraining order stops the claim while it is in force. This case needs a person. Please ask the branch.
+    hinglish: Vivaad ya court order hone par bank ko court ka kaagaz chahiye, aur rok ka order lagu rehne tak claim ruk jaata hai. Is maamle mein insaan ki madad zaroori hai. Kripya branch se poochhiye.
+    hi: विवाद या कोर्ट का आदेश होने पर बैंक को कोर्ट का कागज़ चाहिए, और रोक का आदेश लागू रहने तक क्लेम रुक जाता है। इस मामले में किसी व्यक्ति की मदद ज़रूरी है। कृपया शाखा से पूछिए।
+- id: handoff.will
   kind: rule
-  outcome: [nominee, heir_small, heir_large, will, dispute]
-  order: 92
-  tags: [RBI]
+  tags:
+  - RBI
+  - CHECK
   applies_when: always
-  provenance: [{src: src.rbi_rbc, loc: "para 321: reasons for delay; interest not less than Bank Rate plus 4 per cent per annum"}]
+  provenance:
+  - src: src.rbi_rbc
+    loc: para 291-292
   text:
-    en: "If the bank is late through its own fault, it must give you the reasons, and pay interest of at least the Bank Rate plus 4% a year on the amount for the days of delay."
-    hinglish: "Agar der bank ki apni galti se ho, to use kaaran batane honge, aur der ke dinon ke liye raashi par kam se kam Bank Rate plus 4% saalana byaj dena hoga."
-    hi: "अगर देरी बैंक की अपनी गलती से हो, तो उसे कारण बताने होंगे, और देरी के दिनों के लिए राशि पर कम से कम बैंक दर (Bank Rate) जमा 4% सालाना ब्याज देना होगा।"
-
-- id: s.locker_procedure
+    en: With a will and no nominee, the bank settles on probate or a letter of administration, or may act on a will nobody disputes if it is satisfied. This case needs a person. Please ask the branch.
+    hinglish: Will ho aur nominee na ho, to bank probate ya letter of administration par settle karta hai, ya bina vivaad wali will par, agar use santosh ho, karyavahi kar sakta hai. Is maamle mein insaan ki madad zaroori hai. Kripya branch se poochhiye.
+    hi: वसीयत हो और नॉमिनी न हो, तो बैंक प्रोबेट या लेटर ऑफ़ एडमिनिस्ट्रेशन पर निपटाता है, या बिना विवाद वाली वसीयत पर, अगर उसे संतोष हो, कार्रवाई कर सकता है। इस मामले में किसी व्यक्ति की मदद ज़रूरी है। कृपया शाखा से पूछिए।
+- id: handoff.large
   kind: rule
-  outcome: [locker_nominee, locker_heir, locker_other]
-  order: 20
-  tags: [RBI, SBI]
+  tags:
+  - RBI
+  - CHECK
   applies_when: always
-  provenance: [{src: src.rbi_rbc, loc: "para 305: inventory in presence of nominee, two independent witnesses, bank staff"}, {src: src.sbi_forms, loc: "Annex I-F"}, {src: src.sbi_deceased, loc: "locker claims go to the branch where the locker was hired"}]
+  provenance:
+  - src: src.rbi_rbc
+    loc: para 290
   text:
-    en: "The bank fixes a date, in writing, to open the locker in front of you. Two independent witnesses and bank staff are present, and everything in the locker is listed in an inventory (SBI: Annex I-F). Make the claim at the branch where the locker is."
-    hinglish: "Bank likhit mein ek tareekh tay karta hai jab locker aapke saamne khola jaayega. Do independent gawaah aur bank staff maujood rehte hain, aur locker ki har cheez ki inventory banti hai (SBI: Annex I-F). Claim usi branch mein kijiye jahan locker hai."
-    hi: "बैंक लिखित में एक तारीख़ तय करता है जब लॉकर आपके सामने खोला जाएगा। दो स्वतंत्र गवाह और बैंक स्टाफ़ मौजूद रहते हैं, और लॉकर की हर चीज़ की सूची (inventory) बनती है (SBI: Annex I-F)। दावा उसी शाखा में कीजिए जहाँ लॉकर है।"
-
-- id: s.locker_timeline
+    en: For ₹15 lakh or more, the bank may ask for a succession certificate, or a legal heir certificate or a sworn affidavit, and may also ask for sureties. This case needs a person. Please ask the branch.
+    hinglish: ₹15 lakh ya usse zyada par bank succession certificate, ya legal heir certificate ya sworn affidavit maang sakta hai, aur surety bhi maang sakta hai. Is maamle mein insaan ki madad zaroori hai. Kripya branch se poochhiye.
+    hi: ₹15 लाख या उससे ज़्यादा पर बैंक सक्सेशन सर्टिफिकेट, या कानूनी वारिस प्रमाण पत्र या शपथ पत्र माँग सकता है, और ज़मानती (surety) भी माँग सकता है। इस मामले में किसी व्यक्ति की मदद ज़रूरी है। कृपया शाखा से पूछिए।
+- id: handoff.out_of_scope
   kind: rule
-  outcome: [locker_nominee, locker_heir, locker_other]
-  order: 90
-  tags: [RBI]
+  tags:
+  - CHECK
   applies_when: always
-  provenance: [{src: src.rbi_rbc, loc: "para 320: process and fix inventory date within 15 days; para 322: Rs 5,000 per day"}]
+  provenance:
+  - src: src.rbi_rbc
+    loc: 'PRD 8.1 rule 1a: locker, missing person, NRI or abroad are out of scope'
   text:
-    en: "Within 15 calendar days of receiving all the documents, the bank must process the claim and fix the date for the inventory. For delay, the bank owes you ₹5,000 for each day."
-    hinglish: "Saare documents milne ke 15 kalender din ke andar bank ko claim process karna aur inventory ki tareekh tay karni hoti hai. Der hone par bank ko har din ke liye ₹5,000 dene hote hain."
-    hi: "सारे दस्तावेज़ मिलने के 15 कैलेंडर दिन के अंदर बैंक को दावा प्रोसेस करना और इन्वेंट्री की तारीख़ तय करनी होती है। देरी होने पर बैंक को हर दिन के लिए ₹5,000 देने होते हैं।"
-
-- id: s.locker_heir_route
-  kind: rule
-  outcome: [locker_heir]
-  order: 10
-  tags: [RBI, SBI]
-  applies_when: always
-  provenance: [{src: src.rbi_rbc, loc: "para 308-309 and 313: simplified route for lockers; bond of indemnity with valuation"}, {src: src.sbi_deceased, loc: "locker, no nominee"}]
-  text:
-    en: "With no nominee, no will and no dispute, the simplified route applies. The bank may also ask for a bond of indemnity, with the value of the contents recorded by an independent valuer."
-    hinglish: "Nominee nahi, will nahi aur vivaad nahi, to aasaan raasta lagu hota hai. Bank indemnity bond bhi maang sakta hai, jisme saaman ki keemat ek independent valuer likhta hai."
-    hi: "नॉमिनी नहीं, वसीयत नहीं और विवाद नहीं, तो आसान रास्ता लागू होता है। बैंक क्षतिपूर्ति बॉन्ड भी माँग सकता है, जिसमें सामान की कीमत एक स्वतंत्र मूल्यांकनकर्ता लिखता है।"
-
-- id: s.locker_other_route
-  kind: rule
-  outcome: [locker_other]
-  order: 10
-  tags: [RBI]
-  applies_when: always
-  provenance: [{src: src.rbi_rbc, loc: "para 310-312 locker claims with a Will or a dispute"}]
-  text:
-    en: "If there is a Will nobody disputes, the bank settles on probate or a letter of administration, and may at its own discretion act on a genuine undisputed Will without probate. If there is a dispute, it needs probate, a succession certificate, a letter of administration or a court order or decree."
-    hinglish: "Agar koi Will hai jise koi chunauti nahi deta, to bank probate ya letter of administration par nipatata hai, aur apne vivek se sachchi Will par probate ke bina bhi kaam kar sakta hai. Agar vivaad hai, to probate, succession certificate, letter of administration ya court order ya decree chahiye."
-    hi: "अगर कोई वसीयत है जिसे कोई चुनौती नहीं देता, तो बैंक प्रोबेट या लेटर ऑफ़ एडमिनिस्ट्रेशन पर निपटाता है, और अपने विवेक से सच्ची वसीयत पर प्रोबेट के बिना भी काम कर सकता है। अगर विवाद है, तो प्रोबेट, उत्तराधिकार प्रमाण पत्र, लेटर ऑफ़ एडमिनिस्ट्रेशन या कोर्ट का आदेश या डिक्री चाहिए।"
-
-- id: s.delay_docs
-  kind: rule
-  outcome: [delay_docs]
-  order: 10
-  tags: [RBI]
-  applies_when: always
-  provenance: [{src: src.rbi_rbc, loc: "para 317 and 319"}]
-  text:
-    en: "The 15 days start only when the bank has all the documents. Ask the branch for a written acknowledgement that lists anything still missing, and to confirm the date when everything is received."
-    hinglish: "15 din tabhi shuru hote hain jab bank ke paas saare documents aa jaayein. Branch se likhit pavti maangiye jisme jo kuch kam hai woh likha ho, aur jab sab mil jaaye tab tareekh confirm karne ko kahiye."
-    hi: "15 दिन तभी शुरू होते हैं जब बैंक के पास सारे दस्तावेज़ आ जाएँ। शाखा से लिखित पावती माँगिए जिसमें जो कुछ कम है वह लिखा हो, और जब सब मिल जाए तब तारीख़ पक्की करने को कहिए।"
-
-- id: s.delay_wait
-  kind: rule
-  outcome: [delay_wait]
-  order: 10
-  tags: [RBI]
-  applies_when: always
-  provenance: [{src: src.rbi_rbc, loc: "para 319"}]
-  text:
-    en: "The bank still has time: it must settle within 15 calendar days of receiving all the documents. Note the date on your acknowledgement, and go back after day 15 if you have not been paid."
-    hinglish: "Bank ke paas abhi samay hai: use saare documents milne ke 15 kalender din ke andar nipatana hai. Apni pavti par ki tareekh note kijiye, aur 15 din ke baad paisa na mile to wapas jaaiye."
-    hi: "बैंक के पास अभी समय है: उसे सारे दस्तावेज़ मिलने के 15 कैलेंडर दिन के अंदर निपटाना है। अपनी पावती की तारीख़ नोट कीजिए, और 15 दिन बाद पैसा न मिले तो वापस जाइए।"
-
-- id: s.delay_late
-  kind: rule
-  outcome: [delay_late]
-  order: 10
-  tags: [RBI]
-  applies_when: always
-  provenance: [{src: src.rbi_rbc, loc: "para 319 and 321"}]
-  text:
-    en: "More than 15 days have passed since all the documents were received. The bank must settle the claim now and give you the reasons for the delay in writing. If the delay is its fault, it must also pay interest of at least the Bank Rate plus 4% a year for the days of delay."
-    hinglish: "Saare documents milne ke baad 15 din se zyada ho gaye hain. Bank ko ab claim nipatana hoga aur der ke kaaran likhit mein batane honge. Agar der uski galti se hai, to der ke dinon ka kam se kam Bank Rate plus 4% saalana byaj bhi dena hoga."
-    hi: "सारे दस्तावेज़ मिलने के बाद 15 दिन से ज़्यादा हो गए हैं। बैंक को अब दावा निपटाना होगा और देरी के कारण लिखित में बताने होंगे। अगर देरी उसकी गलती से है, तो देरी के दिनों का कम से कम बैंक दर (Bank Rate) जमा 4% सालाना ब्याज भी देना होगा।"
-
-- id: s.delay_escalate_sbi
-  kind: rule
-  outcome: [delay_late, delay_wait, delay_docs]
-  order: 20
-  tags: [SBI, CHECK]
-  applies_when: {slot: bank, eq: SBI}
-  provenance: [{src: src.sbi_contact, loc: "toll-free 18001234, 18002100; complaints at crh.sbi.bank.in"}]
-  text:
-    en: "At SBI, speak to the Branch Manager first. To complain, use crh.sbi.bank.in or the Contact Centre toll-free numbers 1800 1234 and 1800 2100, as printed on SBI's website."
-    hinglish: "SBI mein pehle Branch Manager se baat kijiye. Shikayat ke liye crh.sbi.bank.in ya Contact Centre ke toll-free number 1800 1234 aur 1800 2100 use kijiye, jaisa SBI ki website par likha hai."
-    hi: "SBI में पहले शाखा प्रबंधक से बात कीजिए। शिकायत के लिए crh.sbi.bank.in या कॉन्टैक्ट सेंटर के टोल-फ़्री नंबर 1800 1234 और 1800 2100 इस्तेमाल कीजिए, जैसा SBI की वेबसाइट पर लिखा है।"
-
-- id: s.delay_escalate_rbi
-  kind: rule
-  outcome: [delay_late]
-  order: 21
-  tags: [RBI, CHECK]
-  applies_when: always
-  provenance: [{src: src.rbi_rbc, loc: "RBI complaints page lists cms.rbi.org.in; escalation timeline not verified"}]
-  text:
-    en: "If the bank does not resolve it, you can complain to the Reserve Bank of India on its complaint portal, cms.rbi.org.in. Complain to the bank first, and keep your acknowledgement and any letters."
-    hinglish: "Agar bank hal na kare, to aap Reserve Bank of India ke complaint portal cms.rbi.org.in par shikayat kar sakte hain. Pehle bank se shikayat kijiye, aur apni pavti aur koi bhi patra sambhal kar rakhiye."
-    hi: "अगर बैंक हल न करे, तो आप भारतीय रिज़र्व बैंक के शिकायत पोर्टल cms.rbi.org.in पर शिकायत कर सकते हैं। पहले बैंक से शिकायत कीजिए, और अपनी पावती और कोई भी पत्र संभालकर रखिए।"
-
-- id: handoff.nominee_alive
-  kind: rule
-  tags: [RBI, CHECK]
-  applies_when: always
-  provenance: [{src: src.rbi_rbc, loc: "para 284: payment to the nominee is a valid discharge; the nominee holds as trustee for the legal heirs"}]
-  text:
-    en: "A nominee who is alive is the person the bank pays, and they hold the money as a trustee for the heirs. A person at the branch must explain how the family should proceed, so please ask there."
-    hinglish: "Jo nominee jeevit hai, bank usi ko bhugtan karta hai, aur woh paisa vaarison ke trustee ke roop mein rakhta hai. Parivaar ko aage kaise badhna hai, yeh branch mein kisi insaan ko samjhana hoga, isliye wahan poochhiye."
-    hi: "जो नॉमिनी जीवित है, बैंक उसी को भुगतान करता है, और वह पैसा वारिसों के ट्रस्टी के रूप में रखता है। परिवार को आगे कैसे बढ़ना है, यह शाखा में किसी व्यक्ति को समझाना होगा, इसलिए वहाँ पूछिए।"
-
-- id: handoff.court_order
-  kind: rule
-  tags: [RBI, SBI]
-  applies_when: always
-  provenance: [{src: src.rbi_rbc, loc: "para 284(2) and 293: no payment while a restraining court order is in force"}]
-  text:
-    en: "While a court order stopping payment is in force, the bank cannot pay. Ask the branch to show you the order, and ask a person there to help you."
-    hinglish: "Jab tak bhugtan rokne ka court order lagu hai, bank paisa nahi de sakta. Branch se woh order dikhane ko kahiye, aur wahan kisi insaan se madad maangiye."
-    hi: "जब तक भुगतान रोकने का कोर्ट का आदेश लागू है, बैंक पैसा नहीं दे सकता। शाखा से वह आदेश दिखाने को कहिए, और वहाँ किसी व्यक्ति से मदद माँगिए।"
-
+    en: This case needs a person. Please ask the branch.
+    hinglish: Is maamle mein insaan ki madad zaroori hai. Kripya branch se poochhiye.
+    hi: इस मामले में किसी व्यक्ति की मदद ज़रूरी है। कृपया शाखा से पूछिए।
 - id: handoff.user_request
   kind: rule
-  tags: [CHECK]
+  tags:
+  - CHECK
   applies_when: always
-  provenance: [{src: src.prd, loc: "talk to a person"}]
+  provenance:
+  - src: src.rbi_rbc
+    loc: talk to a person
   text:
-    en: "You asked to talk to a person. Please go to the branch and show them the summary."
-    hinglish: "Aapne kisi insaan se baat karne ko kaha. Kripya branch jaaiye aur unhein summary dikhaiye."
-    hi: "आपने किसी व्यक्ति से बात करने को कहा। कृपया शाखा जाइए और उन्हें सारांश दिखाइए।"
-
+    en: You asked to talk to a person. Please go to the branch and show them the summary.
+    hinglish: Aapne kisi insaan se baat karne ko kaha. Kripya branch jaaiye aur unhein summary dikhaiye.
+    hi: आपने किसी व्यक्ति से बात करने को कहा। कृपया शाखा जाइए और उन्हें सारांश दिखाइए।
 - id: handoff.stuck
   kind: rule
-  tags: [CHECK]
+  tags:
+  - CHECK
   applies_when: always
-  provenance: [{src: src.prd, loc: "two failures in a row give a hand-off"}]
+  provenance:
+  - src: src.rbi_rbc
+    loc: two failures in a row
   text:
-    en: "I could not understand after two tries. Please go to the branch, or ask someone you trust to help."
-    hinglish: "Do koshish ke baad bhi main samajh nahi paaya. Kripya branch jaaiye, ya kisi bharosemand vyakti se madad lijiye."
-    hi: "दो कोशिश के बाद भी मैं समझ नहीं पाया। कृपया शाखा जाइए, या किसी भरोसेमंद व्यक्ति से मदद लीजिए।"
-
+    en: I could not understand after two tries. Please go to the branch, or ask someone you trust to help.
+    hinglish: Do koshish ke baad bhi main samajh nahi paaya. Kripya branch jaaiye, ya kisi bharosemand vyakti se madad lijiye.
+    hi: दो कोशिश के बाद भी मैं समझ नहीं पाया। कृपया शाखा जाइए, या किसी भरोसेमंद व्यक्ति से मदद लीजिए।
 - id: amber.unsure
   kind: rule
-  tags: [CHECK]
+  tags:
+  - CHECK
   applies_when: always
-  provenance: [{src: src.prd, loc: "not sure twice gives I don't know"}]
+  provenance:
+  - src: src.rbi_rbc
+    loc: not sure twice
   text:
-    en: "I could not settle this from your answers. Please ask at the branch, and show them the summary."
-    hinglish: "Aapke jawaabon se main yeh tay nahi kar paaya. Kripya branch mein poochhiye aur unhein summary dikhaiye."
-    hi: "आपके जवाबों से मैं यह तय नहीं कर पाया। कृपया शाखा में पूछिए और उन्हें सारांश दिखाइए।"
+    en: I could not settle this from your answers. Please ask at the branch, and show them the summary.
+    hinglish: Aapke jawaabon se main yeh tay nahi kar paaya. Kripya branch mein poochhiye aur unhein summary dikhaiye.
+    hi: आपके जवाबों से मैं यह तय नहीं कर पाया। कृपया शाखा में पूछिए और उन्हें सारांश दिखाइए।
+- id: amber.joint_nominee
+  kind: rule
+  tags:
+  - RBI
+  - CHECK
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: para 285
+  text:
+    en: A nominee's right in a joint account arises only after all the holders have died. Confirm at your branch.
+    hinglish: Joint account mein nominee ka haq tabhi banta hai jab sabhi khaatadhaarakon ki mrityu ho jaye. Branch se confirm karein.
+    hi: संयुक्त खाते में नॉमिनी का हक़ तभी बनता है जब सभी खाताधारकों की मृत्यु हो जाए। शाखा से पक्का करें।

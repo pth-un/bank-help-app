@@ -16,6 +16,7 @@ services:
       LLM_EXTRA_BODY: ${LLM_EXTRA_BODY:-}
       NEURAL_TTS: ${NEURAL_TTS:-}
       LOCAL_STT: ${LOCAL_STT:-}
+      SBI_GREEN: ${SBI_GREEN:-}
       WHISPER_MODEL: ${WHISPER_MODEL:-}
       TTS_VOICE_HI: ${TTS_VOICE_HI:-}
       TTS_VOICE_EN: ${TTS_VOICE_EN:-}

@@ -1,192 +1,77 @@
-# Documents to bring. `route` is worked out by the engine. Provenance is internal and never shown to users.
+# Documents to bring (PRD section 10). R1 = route nominee (3 items). R2 = route heir_small (6 items).
+# Provenance is internal and never shown to users. The "some banks also ask" line is a rule atom (s.common_also), not a document.
+
+- id: doc.claim_form_v
+  kind: document
+  order: 10
+  tags: [RBI, FORM]
+  form: F1
+  applies_when: {slot: route, eq: nominee}
+  provenance: [{src: src.rbi_rbc, loc: "para 286 and 315: claim form, Annex V"}]
+  name: {en: "Claim form (Annex V), signed by the nominee or survivor", hinglish: "Claim form (Annex V), nominee ya survivor ke sign ke saath", hi: "क्लेम फ़ॉर्म (Annex V), नॉमिनी या उत्तरजीवी के हस्ताक्षर के साथ"}
+  detail: {en: "Also printed as Annex I-A at some banks. It is filled by hand at the branch.", hinglish: "Kuch banks ismein Annex I-A likhte hain. Yeh branch mein haath se bharna hai.", hi: "कुछ बैंकों में इसे Annex I-A लिखा होता है। यह शाखा में हाथ से भरना है।"}
+  reason: {en: "It is your request to the bank", hinglish: "Yeh bank ko aapka anurodh hai", hi: "यह बैंक को आपका अनुरोध है"}
+
+- id: doc.claim_form_vi
+  kind: document
+  order: 10
+  tags: [RBI, FORM]
+  form: F2
+  applies_when: {slot: route, eq: heir_small}
+  provenance: [{src: src.rbi_rbc, loc: "para 288 and 315: claim form, Annex VI"}]
+  name: {en: "Claim form (Annex VI), signed by the claimants (not by those who sign a no-objection letter)", hinglish: "Claim form (Annex VI), claim karne walon ke sign ke saath (jo no-objection letter par sign karte hain unke nahi)", hi: "क्लेम फ़ॉर्म (Annex VI), दावा करने वालों के हस्ताक्षर के साथ (अनापत्ति पत्र पर हस्ताक्षर करने वालों के नहीं)"}
+  detail: {en: "Also printed as Annex I-B at some banks. It is filled by hand at the branch.", hinglish: "Kuch banks ismein Annex I-B likhte hain. Yeh branch mein haath se bharna hai.", hi: "कुछ बैंकों में इसे Annex I-B लिखा होता है। यह शाखा में हाथ से भरना है।"}
+  reason: {en: "It is your request to the bank", hinglish: "Yeh bank ko aapka anurodh hai", hi: "यह बैंक को आपका अनुरोध है"}
 
 - id: doc.death_certificate
   kind: document
-  order: 10
-  tags: [RBI, SBI, FORM]
-  applies_when: {slot: route, in: [nominee, locker_nominee, heir_small, heir_large, will, dispute, locker_heir, locker_other]}
-  provenance: [{src: src.rbi_rbc, loc: "documents for nominee and legal-heir claims"}, {src: src.sbi_forms, loc: "Annex I-A and I-B, section 2(b) and 6"}]
-  name: {en: "Death certificate", hinglish: "Death certificate (mrityu praman patra)", hi: "मृत्यु प्रमाण पत्र"}
-  detail: {en: "The original, for the bank to check, and a copy. If the person is missing, the police FIR and the non-traceable report are accepted instead.", hinglish: "Original, bank ko dikhane ke liye, aur ek copy. Agar vyakti laapata hai, to police FIR aur non-traceable report chalti hai.", hi: "मूल प्रति, बैंक को दिखाने के लिए, और एक प्रति। अगर व्यक्ति लापता है, तो पुलिस की FIR और अप्राप्य (non-traceable) रिपोर्ट चलती है।"}
+  order: 20
+  tags: [RBI, FORM]
+  applies_when: {slot: route, in: [nominee, heir_small]}
+  provenance: [{src: src.rbi_rbc, loc: "para 286 and 288"}, {src: src.sbi_forms, loc: "Annex I-A and I-B, section 2 and 6"}]
+  name: {en: "Death certificate", hinglish: "Death certificate", hi: "मृत्यु प्रमाण पत्र"}
+  detail: {en: "Show the original. A copy is enclosed with the form.", hinglish: "Original dikhaiye. Ek copy form ke saath lagti hai.", hi: "मूल प्रति दिखाइए। एक प्रति फ़ॉर्म के साथ लगती है।"}
   reason: {en: "Proof of the death", hinglish: "Mrityu ka praman", hi: "मृत्यु का प्रमाण"}
 
 - id: doc.ovd
   kind: document
-  order: 20
-  tags: [RBI, SBI, FORM]
-  applies_when: {slot: route, in: [nominee, locker_nominee, heir_small, heir_large, will, dispute, locker_heir, locker_other]}
-  provenance: [{src: src.rbi_rbc, loc: "officially valid document of the claimant"}, {src: src.sbi_forms, loc: "Annex I-A footnote 1"}]
-  name: {en: "Your ID and address proof (KYC)", hinglish: "Aapka ID aur address proof (KYC)", hi: "आपका पहचान और पते का प्रमाण (KYC)"}
-  detail: {en: "Passport, driving licence, proof of Aadhaar, voter ID, NREGA job card signed by a State officer, or a National Population Register letter. Each person claiming brings one.", hinglish: "Passport, driving licence, Aadhaar ka proof, voter ID, NREGA job card (rajya adhikari ke sign ke saath), ya National Population Register ka letter. Claim karne wala har vyakti ek laaye.", hi: "पासपोर्ट, ड्राइविंग लाइसेंस, आधार का प्रमाण, वोटर आईडी, NREGA जॉब कार्ड (राज्य अधिकारी के हस्ताक्षर सहित), या राष्ट्रीय जनसंख्या रजिस्टर का पत्र। दावा करने वाला हर व्यक्ति एक लाए।"}
-  reason: {en: "So the bank can check that it is you", hinglish: "Taaki bank dekh sake ki aap hi hain", hi: "ताकि बैंक देख सके कि आप ही हैं"}
-
-- id: doc.claim_form_nominee
-  kind: document
   order: 30
-  tags: [RBI, SBI, FORM]
-  applies_when: {slot: route, in: [nominee, locker_nominee]}
-  form: F1
-  provenance: [{src: src.rbi_rbc, loc: "claim form for nominee or survivor"}, {src: src.sbi_forms, loc: "Annex I-A"}, {src: src.sbi_deceased, loc: "nominee checklist"}]
-  name: {en: "Claim form for a nominee or survivor (SBI: Annex I-A)", hinglish: "Nominee ya survivor ka claim form (SBI: Annex I-A)", hi: "नॉमिनी या उत्तरजीवी का क्लेम फ़ॉर्म (SBI: Annex I-A)"}
-  detail: {en: "You fill it by hand and sign at the branch. Every bank must keep it at its branches and on its website.", hinglish: "Aap branch mein haath se bharte hain aur sign karte hain. Har bank ko yeh apni branches aur website par rakhna zaroori hai.", hi: "आप शाखा में हाथ से भरते हैं और हस्ताक्षर करते हैं। हर बैंक को यह अपनी शाखाओं और वेबसाइट पर रखना ज़रूरी है।"}
-  reason: {en: "It is your request to the bank", hinglish: "Yeh bank se aapki request hai", hi: "यह बैंक से आपका अनुरोध है"}
-
-- id: doc.claim_form_other
-  kind: document
-  order: 30
-  tags: [RBI, SBI, FORM]
-  applies_when: {slot: route, in: [heir_small, heir_large, will, dispute, locker_heir, locker_other]}
-  form: F2
-  provenance: [{src: src.rbi_rbc, loc: "claim form for accounts without nominee or survivorship"}, {src: src.sbi_forms, loc: "Annex I-B"}, {src: src.sbi_deceased, loc: "no-nominee checklist"}]
-  name: {en: "Claim form for legal heirs and others (SBI: Annex I-B)", hinglish: "Legal heir aur doosron ka claim form (SBI: Annex I-B)", hi: "कानूनी वारिस और अन्य का क्लेम फ़ॉर्म (SBI: Annex I-B)"}
-  detail: {en: "One form for every claim without a nominee. Each person claiming signs it. On it you tick which paper supports your claim.", hinglish: "Nominee ke bina har claim ke liye ek hi form. Claim karne wala har vyakti sign karta hai. Usmein aap tick karte hain ki kaun sa kaagaz aapke claim ko sahi thahrata hai.", hi: "नॉमिनी के बिना हर दावे के लिए एक ही फ़ॉर्म। दावा करने वाला हर व्यक्ति हस्ताक्षर करता है। उसमें आप टिक करते हैं कि कौन सा कागज़ आपके दावे का आधार है।"}
-  reason: {en: "It is your request to the bank", hinglish: "Yeh bank se aapki request hai", hi: "यह बैंक से आपका अनुरोध है"}
+  tags: [RBI, FORM]
+  applies_when: {slot: route, in: [nominee, heir_small]}
+  provenance: [{src: src.rbi_rbc, loc: "para 286 and 288: OVD of the claimant"}, {src: src.sbi_forms, loc: "Annex I-A footnote 1: OVD list"}]
+  name: {en: "OVD of the claimant, for identity and address", hinglish: "Claim karne wale ka OVD, pehchaan aur address ke liye", hi: "दावा करने वाले का OVD, पहचान और पते के लिए"}
+  detail: {en: "OVD means officially valid document: passport, driving licence, proof of possession of Aadhaar number, Voter ID, NREGA job card signed by a State Government officer, or a National Population Register letter with name and address.", hinglish: "OVD yaani officially valid document: passport, driving licence, Aadhaar number ka praman, Voter ID, State Government adhikari ke sign wala NREGA job card, ya naam aur pate wala National Population Register ka patra.", hi: "OVD यानी आधिकारिक रूप से मान्य दस्तावेज़: पासपोर्ट, ड्राइविंग लाइसेंस, आधार नंबर का प्रमाण, वोटर ID, राज्य सरकार के अधिकारी के हस्ताक्षर वाला NREGA जॉब कार्ड, या नाम और पते वाला राष्ट्रीय जनसंख्या रजिस्टर का पत्र।"}
+  reason: {en: "So the bank can verify you", hinglish: "Taaki bank aapko verify kar sake", hi: "ताकि बैंक आपको सत्यापित कर सके"}
 
 - id: doc.indemnity_bond
   kind: document
   order: 40
-  tags: [RBI, SBI, FORM]
-  applies_when: {slot: route, in: [heir_small, heir_large]}
+  tags: [RBI, FORM]
   form: F3
-  provenance: [{src: src.rbi_rbc, loc: "bond of indemnity, simplified route"}, {src: src.sbi_forms, loc: "Annex I-C"}]
-  name: {en: "Bond of indemnity (SBI: Annex I-C)", hinglish: "Indemnity bond (SBI: Annex I-C)", hi: "क्षतिपूर्ति बॉन्ड (SBI: Annex I-C)"}
-  detail: {en: "On stamp paper as the State's Stamp Act requires, signed by the people claiming.", hinglish: "State ke Stamp Act ke hisaab se stamp paper par, claim karne walon ke sign ke saath.", hi: "राज्य के स्टाम्प अधिनियम के अनुसार स्टाम्प पेपर पर, दावा करने वालों के हस्ताक्षर के साथ।"}
-  reason: {en: "It protects the bank if another heir claims later", hinglish: "Agar baad mein koi aur vaaris claim kare, to yeh bank ko bachata hai", hi: "अगर बाद में कोई और वारिस दावा करे, तो यह बैंक को बचाता है"}
-
-- id: doc.surety_bond
-  kind: document
-  order: 45
-  optional: true
-  tags: [RBI, SBI, CHECK]
-  applies_when: {slot: route, eq: heir_large}
-  provenance: [{src: src.rbi_rbc, loc: "above the threshold the bank may call for a surety bond"}, {src: src.sbi_forms, loc: "Annex I-C, surety applies only above the threshold"}]
-  name: {en: "Surety bond, if the bank asks (SBI: Annex I-C, with the surety's details)", hinglish: "Surety bond, agar bank maange (SBI: Annex I-C, surety ki details ke saath)", hi: "ज़मानत बॉन्ड, अगर बैंक माँगे (SBI: Annex I-C, ज़मानतदार के ब्योरे के साथ)"}
-  detail: {en: "Above the limit the bank may ask for people it accepts to stand surety. Confirm at the branch whether it is needed.", hinglish: "Limit se upar bank aise logon se surety maang sakta hai jinhe woh maanta hai. Branch se confirm karein ki zaroori hai ya nahi.", hi: "सीमा से ऊपर बैंक ऐसे लोगों से ज़मानत माँग सकता है जिन्हें वह मानता है। शाखा से पक्का करें कि ज़रूरी है या नहीं।"}
-  reason: {en: "It covers the bank for a large amount", hinglish: "Badi raashi mein yeh bank ko surakshit rakhta hai", hi: "बड़ी राशि में यह बैंक को सुरक्षित रखता है"}
+  applies_when: {slot: route, eq: heir_small}
+  provenance: [{src: src.rbi_rbc, loc: "para 288: bond of indemnity, Annex VII"}]
+  name: {en: "Bond of indemnity (Annex VII), signed by the claimants", hinglish: "Indemnity bond (Annex VII), claim karne walon ke sign ke saath", hi: "क्षतिपूर्ति बॉन्ड (Annex VII), दावा करने वालों के हस्ताक्षर के साथ"}
+  detail: {en: "Also printed as Annex I-C at some banks. It is to be duly stamped as per the Stamp Act of the State.", hinglish: "Kuch banks ismein Annex I-C likhte hain. Ispar State ke Stamp Act ke hisaab se stamp lagta hai.", hi: "कुछ बैंकों में इसे Annex I-C लिखा होता है। इस पर राज्य के स्टाम्प अधिनियम के अनुसार स्टाम्प लगता है।"}
+  reason: {en: "It protects the bank if another heir claims later", hinglish: "Agar baad mein koi aur vaaris claim kare to yeh bank ko bachata hai", hi: "अगर बाद में कोई और वारिस दावा करे तो यह बैंक को बचाता है"}
 
 - id: doc.no_objection
   kind: document
   order: 50
-  optional: true
-  tags: [RBI, SBI, FORM]
-  applies_when: {slot: route, in: [heir_small, heir_large, will, locker_heir]}
+  tags: [RBI, FORM]
   form: F4
-  provenance: [{src: src.rbi_rbc, loc: "no-objection letter from non-claimant heirs, if applicable"}, {src: src.sbi_forms, loc: "Annex I-D"}]
-  name: {en: "No-objection letter from heirs who are not claiming (SBI: Annex I-D)", hinglish: "Jo vaaris claim nahi kar rahe, unka no-objection letter (SBI: Annex I-D)", hi: "जो वारिस दावा नहीं कर रहे, उनका अनापत्ति पत्र (SBI: Annex I-D)"}
-  detail: {en: "Only if there are other legal heirs who are not claiming. On stamp paper, signed by each of them.", hinglish: "Sirf tab jab doosre legal heir hain jo claim nahi kar rahe. Stamp paper par, un sabke sign ke saath.", hi: "सिर्फ़ तब जब दूसरे कानूनी वारिस हैं जो दावा नहीं कर रहे। स्टाम्प पेपर पर, उन सबके हस्ताक्षर के साथ।"}
-  reason: {en: "Other heirs say they do not object", hinglish: "Doosre vaaris likhte hain ki unhein koi aapatti nahi", hi: "दूसरे वारिस लिखते हैं कि उन्हें कोई आपत्ति नहीं"}
-
-- id: doc.heir_proof_small
-  kind: document
-  order: 60
-  tags: [RBI, SBI, FORM]
   applies_when: {slot: route, eq: heir_small}
+  provenance: [{src: src.rbi_rbc, loc: "para 288: letter of no objection, Annex VIII"}]
+  name: {en: "Letter of no objection (Annex VIII), from each legal heir who is not claiming, if any", hinglish: "No-objection letter (Annex VIII), har us legal heir se jo claim nahi kar raha, agar koi hai", hi: "अनापत्ति पत्र (Annex VIII), हर उस कानूनी वारिस से जो दावा नहीं कर रहा, अगर कोई है"}
+  detail: {en: "Also printed as Annex I-D at some banks. It is to be duly stamped as per the Stamp Act of the State.", hinglish: "Kuch banks ismein Annex I-D likhte hain. Ispar State ke Stamp Act ke hisaab se stamp lagta hai.", hi: "कुछ बैंकों में इसे Annex I-D लिखा होता है। इस पर राज्य के स्टाम्प अधिनियम के अनुसार स्टाम्प लगता है।"}
+  reason: {en: "Other heirs say they do not object", hinglish: "Doosre vaaris kehte hain ki unhein aapatti nahi", hi: "दूसरे वारिस कहते हैं कि उन्हें आपत्ति नहीं"}
+
+- id: doc.heir_proof
+  kind: document
+  order: 60
+  tags: [RBI, FORM]
   form: F5
-  provenance: [{src: src.rbi_rbc, loc: "legal heir certificate or declaration by an independent person"}, {src: src.sbi_forms, loc: "Annex I-E footnote: sworn before a notary only above the threshold"}]
-  name: {en: "Legal heir certificate, or a declaration by an independent person (SBI: Annex I-E)", hinglish: "Legal heir certificate, ya kisi independent vyakti ka declaration (SBI: Annex I-E)", hi: "कानूनी वारिस प्रमाण पत्र, या किसी स्वतंत्र व्यक्ति की घोषणा (SBI: Annex I-E)"}
-  detail: {en: "Either one is enough. The declaration is made by a well-known person the bank accepts, who is not related to the family. Below the limit it does not need a notary.", hinglish: "Dono mein se ek kaafi hai. Declaration ek jaane-maane vyakti ka hota hai jise bank maanta hai aur jo parivaar ka rishtedaar nahi hai. Limit se neeche ismein notary zaroori nahi.", hi: "दोनों में से एक काफ़ी है। घोषणा किसी जाने-माने व्यक्ति की होती है जिसे बैंक मानता है और जो परिवार का रिश्तेदार नहीं है। सीमा से नीचे इसमें नोटरी ज़रूरी नहीं।"}
-  reason: {en: "It names who the legal heirs are", hinglish: "Yeh batata hai ki legal heir kaun hain", hi: "यह बताता है कि कानूनी वारिस कौन हैं"}
-
-- id: doc.heir_proof_large
-  kind: document
-  order: 60
-  tags: [RBI, SBI, FORM]
-  applies_when: {slot: route, eq: heir_large}
-  form: F5
-  provenance: [{src: src.rbi_rbc, loc: "above the threshold: succession certificate, or legal heir certificate or sworn affidavit"}, {src: src.sbi_forms, loc: "Annex I-E footnote"}]
-  name: {en: "A succession certificate, or a legal heir certificate, or a sworn affidavit (SBI: Annex I-E)", hinglish: "Succession certificate, ya legal heir certificate, ya shapath patra (SBI: Annex I-E)", hi: "उत्तराधिकार प्रमाण पत्र, या कानूनी वारिस प्रमाण पत्र, या शपथ पत्र (SBI: Annex I-E)"}
-  detail: {en: "Above the limit the bank needs one of these. The declaration must be sworn as an affidavit before a notary, a judge or a magistrate.", hinglish: "Limit se upar bank ko inmein se ek chahiye. Declaration notary, judge ya magistrate ke saamne shapath patra ke roop mein honi chahiye.", hi: "सीमा से ऊपर बैंक को इनमें से एक चाहिए। घोषणा नोटरी, जज या मजिस्ट्रेट के सामने शपथ पत्र के रूप में होनी चाहिए।"}
-  reason: {en: "It names who the legal heirs are", hinglish: "Yeh batata hai ki legal heir kaun hain", hi: "यह बताता है कि कानूनी वारिस कौन हैं"}
-
-- id: doc.will_copy
-  kind: document
-  order: 60
-  tags: [RBI, SBI, FORM]
-  applies_when: {slot: route, eq: will}
-  provenance: [{src: src.rbi_rbc, loc: "claims where there is a Will"}, {src: src.sbi_forms, loc: "Annex I-B, section 4.3 and 6"}]
-  name: {en: "The Will", hinglish: "Vasiyat (Will)", hi: "वसीयत (Will)"}
-  detail: {en: "A copy of the Will. On the claim form you say whether it has a probate or not.", hinglish: "Will ki ek copy. Claim form mein aap batate hain ki uska probate hai ya nahi.", hi: "वसीयत की एक प्रति। क्लेम फ़ॉर्म में आप बताते हैं कि उसका प्रोबेट है या नहीं।"}
-  reason: {en: "It shows who the person wanted to receive the money", hinglish: "Isse pata chalta hai ki unhone paisa kise dena chaha", hi: "इससे पता चलता है कि उन्होंने पैसा किसे देना चाहा"}
-
-- id: doc.probate_or_loa
-  kind: document
-  order: 61
-  tags: [RBI, SBI, CHECK]
-  applies_when: {slot: route, eq: will}
-  provenance: [{src: src.rbi_rbc, loc: "probate or letter of administration; Will without probate at the bank's discretion"}]
-  name: {en: "Probate of the Will, or a letter of administration", hinglish: "Will ka probate, ya letter of administration", hi: "वसीयत का प्रोबेट, या लेटर ऑफ़ एडमिनिस्ट्रेशन"}
-  detail: {en: "Court papers. If there is no probate, the bank may still act on a genuine Will that nobody disputes, but then it also asks for the indemnity bond and no-objection letters. Confirm at the branch.", hinglish: "Court ke kaagaz. Agar probate nahi hai, to bank sachchi aur bina vivaad wali Will par phir bhi kaam kar sakta hai, par tab indemnity bond aur no-objection letter bhi maangta hai. Branch se confirm karein.", hi: "कोर्ट के कागज़। अगर प्रोबेट नहीं है, तो बैंक सच्ची और बिना विवाद वाली वसीयत पर फिर भी काम कर सकता है, पर तब क्षतिपूर्ति बॉन्ड और अनापत्ति पत्र भी माँगता है। शाखा से पक्का करें।"}
-  reason: {en: "A court has confirmed the Will", hinglish: "Court ne Will ko manzoor kiya hota hai", hi: "कोर्ट ने वसीयत को मंज़ूर किया होता है"}
-
-- id: doc.court_or_probate
-  kind: document
-  order: 60
-  tags: [RBI, SBI]
-  applies_when: {slot: route, eq: dispute}
-  provenance: [{src: src.rbi_rbc, loc: "disputed claims"}, {src: src.sbi_forms, loc: "Annex I-B note 2"}, {src: src.sbi_deceased, loc: "disputes among heirs"}]
-  name: {en: "A court order or decree, or probate, a letter of administration or a succession certificate", hinglish: "Court order ya decree, ya probate, letter of administration ya succession certificate", hi: "कोर्ट का आदेश या डिक्री, या प्रोबेट, लेटर ऑफ़ एडमिनिस्ट्रेशन या उत्तराधिकार प्रमाण पत्र"}
-  detail: {en: "Whichever applies to your case. Until one of these is produced, the bank keeps the claim on hold.", hinglish: "Jo bhi aapke case par lagu ho. Inmein se koi ek dikhane tak bank claim ko rok kar rakhta hai.", hi: "जो भी आपके मामले पर लागू हो। इनमें से कोई एक दिखाने तक बैंक दावे को रोककर रखता है।"}
-  reason: {en: "It settles who is entitled to the money", hinglish: "Isse tay hota hai ki paise ka haqdaar kaun hai", hi: "इससे तय होता है कि पैसे का हक़दार कौन है"}
-
-- id: doc.heir_proof_locker
-  kind: document
-  order: 60
-  tags: [RBI, SBI, FORM]
-  applies_when: {slot: route, eq: locker_heir}
-  form: F5
-  provenance: [{src: src.rbi_rbc, loc: "locker claims without nominee: legal heir certificate or affidavit"}, {src: src.sbi_deceased, loc: "locker, no nominee"}]
-  name: {en: "Legal heir certificate, or an affidavit sworn before a notary, judge or magistrate (SBI: Annex I-E)", hinglish: "Legal heir certificate, ya notary, judge ya magistrate ke saamne shapath patra (SBI: Annex I-E)", hi: "कानूनी वारिस प्रमाण पत्र, या नोटरी, जज या मजिस्ट्रेट के सामने शपथ पत्र (SBI: Annex I-E)"}
-  detail: {en: "Either one. It names who the legal heirs are.", hinglish: "Dono mein se ek. Yeh batata hai ki legal heir kaun hain.", hi: "दोनों में से एक। यह बताता है कि कानूनी वारिस कौन हैं।"}
-  reason: {en: "It names who the legal heirs are", hinglish: "Yeh batata hai ki legal heir kaun hain", hi: "यह बताता है कि कानूनी वारिस कौन हैं"}
-
-- id: doc.locker_other_proof
-  kind: document
-  order: 60
-  tags: [RBI, CHECK]
-  applies_when: {slot: route, eq: locker_other}
-  provenance: [{src: src.rbi_rbc, loc: "locker claims with a Will or a dispute"}]
-  name: {en: "For a Will: probate or a letter of administration. For a dispute: probate, a succession certificate, a letter of administration or a court order", hinglish: "Will ke liye: probate ya letter of administration. Vivaad ke liye: probate, succession certificate, letter of administration ya court order", hi: "वसीयत के लिए: प्रोबेट या लेटर ऑफ़ एडमिनिस्ट्रेशन। विवाद के लिए: प्रोबेट, उत्तराधिकार प्रमाण पत्र, लेटर ऑफ़ एडमिनिस्ट्रेशन या कोर्ट का आदेश"}
-  detail: {en: "For an undisputed Will the bank may, at its own discretion, act on a genuine Will without probate. Confirm at the branch.", hinglish: "Bina vivaad wali Will mein bank apne vivek se sachchi Will par probate ke bina bhi kaam kar sakta hai. Branch se confirm karein.", hi: "बिना विवाद वाली वसीयत में बैंक अपने विवेक से सच्ची वसीयत पर प्रोबेट के बिना भी काम कर सकता है। शाखा से पक्का करें।"}
-  reason: {en: "It settles who is entitled to the contents", hinglish: "Isse tay hota hai ki saaman ka haqdaar kaun hai", hi: "इससे तय होता है कि सामान का हक़दार कौन है"}
-
-- id: doc.acknowledgement
-  kind: document
-  order: 70
-  tags: [RBI]
-  applies_when: {slot: route, in: [delay_wait, delay_late]}
-  provenance: [{src: src.rbi_rbc, loc: "acknowledgement of claim and confirmation of receipt of all documents"}]
-  name: {en: "The bank's written acknowledgement, with its date", hinglish: "Bank ki likhit pavti, uski tareekh ke saath", hi: "बैंक की लिखित पावती, उसकी तारीख़ के साथ"}
-  detail: {en: "The slip that shows the day the bank received all your documents. The 15 days run from that day.", hinglish: "Woh parchi jisme woh din likha ho jab bank ko aapke saare documents mile. 15 din usi din se gine jaate hain.", hi: "वह पर्ची जिसमें वह दिन लिखा हो जब बैंक को आपके सारे दस्तावेज़ मिले। 15 दिन उसी दिन से गिने जाते हैं।"}
-  reason: {en: "It proves when the 15 days started", hinglish: "Isse pata chalta hai ki 15 din kab se shuru hue", hi: "इससे पता चलता है कि 15 दिन कब से शुरू हुए"}
-
-- id: doc.passbook_helpful
-  kind: document
-  order: 120
-  optional: true
-  tags: [COMMON]
-  applies_when: {slot: route, in: [nominee, heir_small, heir_large, will, dispute]}
-  provenance: [{src: src.commentary, loc: "not listed in the RBI Directions or on SBI's page"}]
-  name: {en: "Passbook, FD receipt or account number, if you have it", hinglish: "Passbook, FD receipt ya account number, agar ho", hi: "पासबुक, FD रसीद या खाता नंबर, अगर हो"}
-  detail: {en: "Not required by the rules. It only helps the branch find the account quickly.", hinglish: "Niyam ke hisaab se zaroori nahi. Bas branch ko account jaldi dhoondhne mein madad milti hai.", hi: "नियम के हिसाब से ज़रूरी नहीं। बस शाखा को खाता जल्दी ढूँढने में मदद मिलती है।"}
-  reason: {en: "Helps the branch find the account", hinglish: "Branch ko account dhoondhne mein madad", hi: "शाखा को खाता ढूँढने में मदद"}
-
-- id: doc.locker_details
-  kind: document
-  order: 120
-  optional: true
-  tags: [COMMON]
-  applies_when: {slot: route, in: [locker_nominee, locker_heir, locker_other]}
-  provenance: [{src: src.sbi_deceased, loc: "locker claims go to the branch where the locker was hired"}]
-  name: {en: "Locker number and branch, if you know them", hinglish: "Locker number aur branch, agar pata ho", hi: "लॉकर नंबर और शाखा, अगर पता हो"}
-  detail: {en: "The claim goes to the branch where the locker is. This is not a required document.", hinglish: "Claim usi branch mein jaata hai jahan locker hai. Yeh zaroori document nahi hai.", hi: "दावा उसी शाखा में जाता है जहाँ लॉकर है। यह ज़रूरी दस्तावेज़ नहीं है।"}
-
-- id: doc.witness
-  kind: document
-  order: 130
-  optional: true
-  tags: [FORM]
-  applies_when: {slot: route, in: [nominee, locker_nominee, heir_small, heir_large, will, dispute, locker_heir, locker_other]}
-  provenance: [{src: src.sbi_forms, loc: "Annex I-A and I-B footnote: witness known to the bank for a thumb impression"}]
-  name: {en: "A witness known to the bank", hinglish: "Bank ke jaane-pehchaane gawaah", hi: "बैंक के जाने-पहचाने गवाह"}
-  detail: {en: "Needed only if a person claiming signs with a thumb impression.", hinglish: "Sirf tab jab claim karne wala sign ki jagah angootha lagaye.", hi: "सिर्फ़ तब जब दावा करने वाला हस्ताक्षर की जगह अँगूठा लगाए।"}
-  reason: {en: "It confirms the thumb impression is genuine", hinglish: "Isse angootha asli hone ki pushti hoti hai", hi: "इससे अँगूठे के असली होने की पुष्टि होती है"}
+  applies_when: {slot: route, eq: heir_small}
+  provenance: [{src: src.rbi_rbc, loc: "para 288: legal heir certificate or declaration, Annex IX"}]
+  name: {en: "Either a legal heir certificate from a competent authority, or a declaration (Annex IX) by an independent person who knows the family, is not part of the claim, and is acceptable to the bank", hinglish: "Ya to sakshaam adhikari ka legal heir certificate, ya ek independent vyakti ka declaration (Annex IX) jo parivaar ko jaanta hai, claim ka hissa nahi hai, aur bank ko manzoor hai", hi: "या तो सक्षम अधिकारी का कानूनी वारिस प्रमाण पत्र, या एक स्वतंत्र व्यक्ति की घोषणा (Annex IX) जो परिवार को जानता है, दावे का हिस्सा नहीं है, और बैंक को मंज़ूर है"}
+  detail: {en: "Annex IX is also printed as Annex I-E at some banks. It is to be duly stamped as per the Stamp Act of the State.", hinglish: "Annex IX ko kuch banks Annex I-E likhte hain. Ispar State ke Stamp Act ke hisaab se stamp lagta hai.", hi: "Annex IX को कुछ बैंक Annex I-E लिखते हैं। इस पर राज्य के स्टाम्प अधिनियम के अनुसार स्टाम्प लगता है।"}
+  reason: {en: "Confirms who the legal heirs are", hinglish: "Yeh tay karta hai ki legal heir kaun hain", hi: "यह तय करता है कि कानूनी वारिस कौन हैं"}
