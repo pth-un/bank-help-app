@@ -277,7 +277,7 @@ function chipsFor(env) {
   if (env.pick_forms) return formPickChips().concat([chip(ui("talk_person"), choose({ action: "handoff" }), "quiet")]);
   if (env.phase === "WALKTHROUGH" && env.walk) {
     return [chip(label("yes"), choose({ action: "walk_next" }), "primary"), chip(ui("repeat"), choose({ action: "walk_repeat" })),
-      chip(ui("back"), choose({ action: "walk_back" })), chip(ui("ask_branch"), choose({ action: "ask_branch" })),
+      chip(ui("back"), choose({ action: "walk_back" })),
       chip(ui("stop"), choose({ action: "walk_stop" }), "quiet")];
   }
   if (env.ask) {
@@ -720,26 +720,40 @@ function startChat() {
 
 /* ------------------------------------------------------------------ print summary */
 
+/* The title already names the annex and its main alias: add only the other labels, so nothing is printed twice. */
+function formLine(f) {
+  const more = (f.also || []).filter((x) => !f.title.includes(x));
+  return more.length ? `${f.title} (${more.join(", ")})` : f.title;
+}
+
 async function showSummary() {
   const s = await api(`/api/summary?session=${encodeURIComponent(S.session)}&lang=${S.lang}`);
   const L = s.labels, pa = $("print-area");
-  const li = (d) => h("li", {}, h("span", { class: "box" }), h("b", {}, d.name), d.detail ? ` — ${d.detail}` : "", d.reason ? ` (${d.reason})` : "", " [", (d.tags || []).map((t) => t.label).join(", "), "]");
+  const seen = new Set();                      // a line is printed once, however many sections would carry it
+  const once = (text) => { const k = String(text || "").trim().toLowerCase(); if (!k || seen.has(k)) return false; seen.add(k); return true; };
+  const p1 = (text, cls) => (once(text) ? h("p", cls ? { class: cls } : {}, text) : null);
+  const doc = (d) => h("li", {}, h("span", { class: "box" }), h("b", {}, d.name), d.detail ? ` — ${d.detail}` : "", d.reason ? ` (${d.reason})` : "");
+  const told = s.told.filter((x) => once(x.question + x.answer));
   pa.replaceChildren(...[
     h("h1", {}, s.title), h("p", {}, new Date().toLocaleDateString(S.lang === "en" ? "en-IN" : "hi-IN")),
-    s.situation ? h("p", {}, `${L.summary_situation}: ${s.situation}`) : null,
-    s.bank ? h("p", {}, `${L.summary_bank}: ${s.bank}`) : null,
-    s.handoff ? h("p", {}, h("b", {}, s.handoff)) : null,
-    s.documents.length ? h("h2", {}, L.summary_docs) : null, h("ul", { style: "list-style:none;padding:0" }, s.documents.map(li)),
-    s.also_ask ? h("p", {}, h("i", {}, `${L.summary_also_ask}: ${s.also_ask.text}`)) : null,
+    s.situation ? p1(`${L.summary_situation}: ${s.situation}`) : null,
+    s.bank ? p1(`${L.summary_bank}: ${s.bank}`) : null,
+    told.length ? h("h2", {}, L.summary_told) : null,
+    told.length ? h("ul", {}, told.map((x) => h("li", {}, `${x.question} `, h("b", {}, x.answer)))) : null,
+    s.meaning && once(s.meaning) ? h("h2", {}, L.summary_meaning) : null,
+    s.meaning ? h("p", {}, s.meaning) : null,
+    s.documents.length ? h("h2", {}, L.summary_docs) : null,
+    s.documents.length ? h("ul", { style: "list-style:none;padding:0" }, s.documents.map(doc)) : null,
     s.forms.length ? h("h2", {}, L.summary_forms) : null,
-    h("ul", {}, s.forms.map((f) => h("li", {}, `${f.annex}${(f.also || []).length ? " (" + f.also.join(", ") + ")" : ""}: ${f.title}`))),
-    s.forms.length ? h("p", { class: "small" }, s.hand_filled_note) : null,
-    s.must_give.length ? h("h2", {}, L.summary_must_give) : null, h("ul", {}, s.must_give.map((c) => h("li", {}, c))),
-    s.confirm.length ? h("h2", {}, L.summary_confirm) : null, h("ul", {}, s.confirm.map((c) => h("li", {}, c))),
+    s.forms.length ? h("ul", {}, s.forms.map((f) => h("li", {}, formLine(f)))) : null,
+    s.forms.length ? p1(s.forms_note, "small") : null,
+    s.steps.length ? h("h2", {}, L.summary_steps) : null,
+    s.steps.length ? h("ol", {}, s.steps.map((x) => h("li", {}, x))) : null,
     s.unanswered.length ? h("h2", {}, L.summary_unanswered) : null,
     s.unanswered.length ? h("ul", {}, s.unanswered.map((c) => h("li", {}, c))) : null,
-    s.sources && s.sources.length ? h("h2", {}, L.summary_sources) : null, h("ul", {}, (s.sources || []).map((x) => h("li", {}, `${x.title} · ${x.url}`))),
-    h("p", { class: "small" }, s.footer), h("p", {}, s.staff_line), h("p", { lang: "en" }, s.staff_line_en)].filter(Boolean));
+    s.sources && s.sources.length ? h("h2", {}, L.summary_sources) : null,
+    h("ul", {}, (s.sources || []).map((x) => h("li", {}, `${x.title} · ${x.url}`))),
+    p1(s.footer, "small"), p1(s.staff_line), s.staff_line_en ? h("p", { lang: "en" }, s.staff_line_en) : null].filter(Boolean));
   window.print();
 }
 

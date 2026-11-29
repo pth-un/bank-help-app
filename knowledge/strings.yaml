@@ -44,7 +44,7 @@ ui:
   hindi_note: {en: "Hindi wording is being improved. English is the reference.", hinglish: "Hindi wording is being improved. English is the reference.", hi: "Hindi wording is being improved. English is the reference."}
   english_line: {en: "In English", hinglish: "In English", hi: "In English"}
   listen: {en: "Listen", hinglish: "Suniye", hi: "सुनिए"}
-  hear_question: {en: "Hear question", hinglish: "Sawaal suniye", hi: "सवाल सुनिए"}
+  hear_question: {en: "Hear question again", hinglish: "Sawaal phir se suniye", hi: "सवाल फिर से सुनिए"}
   get_ready_title: {en: "Get ready: documents to bring", hinglish: "Taiyaari: laane wale documents", hi: "तैयारी: लाने वाले दस्तावेज़"}
   get_ready_note: {en: "The form is filled by hand at the branch. Nothing is typed here.", hinglish: "Form branch mein haath se bharna hai. Yahan kuch type nahi hota.", hi: "फ़ॉर्म शाखा में हाथ से भरना है। यहाँ कुछ टाइप नहीं होता।"}
   have_these: {en: "Yes, I have these", hinglish: "Haan, mere paas hain", hi: "हाँ, मेरे पास हैं"}
@@ -69,6 +69,10 @@ ui:
   status_red: {en: "A person must help", hinglish: "Insaan ki madad zaroori hai", hi: "किसी व्यक्ति की मदद ज़रूरी है"}
   print_now: {en: "Print now", hinglish: "Abhi print kijiye", hi: "अभी प्रिंट कीजिए"}
   summary_title: {en: "Bank Saathi: Branch summary", hinglish: "Bank Saathi: Branch ke liye summary", hi: "बैंक साथी: शाखा के लिए सारांश"}
+  summary_told: {en: "What you told me", hinglish: "Aapne mujhe kya bataya", hi: "आपने मुझे क्या बताया"}
+  summary_meaning: {en: "What this means for you", hinglish: "Aapke liye iska matlab", hi: "आपके लिए इसका मतलब"}
+  summary_steps: {en: "What to do at the bank, step by step", hinglish: "Bank mein kya karna hai, ek-ek step", hi: "बैंक में क्या करना है, एक-एक कदम"}
+  summary_unfinished: {en: "Finish the questions in Bank Saathi, or tell the branch what you want to do and ask them to guide you.", hinglish: "Bank Saathi ke sawaal poore kijiye, ya branch ko batayiye ki aap kya karna chahte hain aur unse maargdarshan maangiye.", hi: "बैंक साथी के सवाल पूरे कीजिए, या शाखा को बताइए कि आप क्या करना चाहते हैं और उनसे मार्गदर्शन माँगिए।"}
   summary_docs: {en: "Documents to bring", hinglish: "Laane wale documents", hi: "लाने वाले दस्तावेज़"}
   summary_forms: {en: "Forms", hinglish: "Forms", hi: "फ़ॉर्म"}
   summary_confirm: {en: "Points to confirm at the branch", hinglish: "Branch mein confirm karne wali baatein", hi: "शाखा में पक्का करने वाली बातें"}
@@ -163,6 +167,11 @@ msg:
   form_old_sbi: {en: "This looks like SBI's older form. SBI now gives the standard forms (Annex I-A to I-E). Ask the branch which form is accepted.", hinglish: "Yeh SBI ka purana form lagta hai. SBI ab standard form (Annex I-A se I-E) deta hai. Branch se poochhiye kaun sa form chalega.", hi: "यह SBI का पुराना फ़ॉर्म लगता है। SBI अब standard फ़ॉर्म (Annex I-A से I-E) देता है। शाखा से पूछिए कौन सा फ़ॉर्म चलेगा।"}
   form_found: {en: "This is {title}. Say or tap Haan to go through it.", hinglish: "Yeh {title} hai. Shuru karne ke liye Haan boliye ya dabaiye.", hi: "यह {title} है। शुरू करने के लिए हाँ बोलिए या दबाइए।"}
   bank_part_say: {en: "This is for the bank. You do not fill it.", hinglish: "Yeh bank ke liye hai. Aapko ise nahi bharna.", hi: "यह बैंक के लिए है। आपको इसे नहीं भरना।"}
+  retry: {en: "Sorry, I didn't catch that.", hinglish: "Maaf kijiye, main samajh nahi paaya.", hi: "माफ़ कीजिए, मैं समझ नहीं पाया।"}
+  retry_hint: {en: "You can tap a button below, or say or type yes or no.", hinglish: "Aap neeche ka button dabaa sakte hain, ya haan ya nahin boliye ya likhiye.", hi: "आप नीचे का बटन दबा सकते हैं, या हाँ या नहीं बोलिए या लिखिए।"}
+  result_hint: {en: "Please use the buttons below: hear the list, see a form, or print the summary.", hinglish: "Kripya neeche ke buttons use kijiye: list suniye, form dekhiye, ya summary print kijiye.", hi: "कृपया नीचे के बटन इस्तेमाल कीजिए: सूची सुनिए, फ़ॉर्म देखिए, या सारांश प्रिंट कीजिए।"}
+  hello: {en: "Namaste.", hinglish: "Namaste.", hi: "नमस्ते।"}
+  thanks: {en: "You're welcome.", hinglish: "Koi baat nahin.", hi: "कोई बात नहीं।"}
 tags:
   FORM: {en: "On the form", hinglish: "Form mein likha hai", hi: "फ़ॉर्म में लिखा है"}
   SBI: {en: "SBI guidance", hinglish: "SBI ki guidance", hi: "SBI के दिशानिर्देश"}

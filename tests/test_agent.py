@@ -245,11 +245,11 @@ def test_history_roles_alternate_and_never_repeat(settings):
     sid = start(c, "hinglish")
     turn(c, sid, "hinglish", text="mere pati ka claim karna hai")
     turn(c, sid, "hinglish", text="pata nahi kaise karte hain")
-    turn(c, sid, "hinglish", text="samajh nahi aaya")
+    turn(c, sid, "hinglish", text="bahut ajeeb hai sab")
     roles = [m["role"] for m in llm.calls[-1][1:]]
     assert roles[-1] == "user" and all(a != b for a, b in zip(roles, roles[1:])), roles
     user_texts = [m["content"] for m in llm.calls[-1] if m["role"] == "user"]
-    assert sum("samajh nahi aaya" in t for t in user_texts) == 1
+    assert sum("bahut ajeeb hai sab" in t for t in user_texts) == 1
 
 
 def test_the_plain_rules_reader_records_only_the_entry_before_the_model_runs(settings):

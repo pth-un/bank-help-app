@@ -6,7 +6,7 @@ from typing import Any
 from pydantic import BaseModel
 
 from .agent import Agent
-from .commands import parse_nav, parse_yes_no, wants_handoff, wants_restart, wants_walk
+from .commands import parse_nav, parse_yes_no, smalltalk, wants_back, wants_handoff, wants_repeat, wants_restart, wants_walk
 from .understand import LIMIT_RUPEES
 from .forms import match_form
 from .understand import match_answer_phrase, match_option, out_of_scope, parse_amount, understand
@@ -101,6 +101,13 @@ class TurnController:
             return self._out_of_scope(state)
         if "annex" in norm(text):
             return self._form_code(state, text)
+        if wants_repeat(kb, text):  # "repeat", "dobara", "kya kaha", "फिर से": in any phase, never a failure
+            return self._repeat(state)
+        if wants_back(kb, text) and state.phase in ("COLLECT", "RESULT") and state.reading is None:
+            return self._action(state, "back")
+        talk = smalltalk(kb, text)
+        if talk and state.phase != "WALKTHROUGH" and state.reading is None:
+            return self._small_talk(state, talk)
         if state.pending_form:
             yn = parse_yes_no(kb, text)
             if yn == "yes":
@@ -131,10 +138,16 @@ class TurnController:
         if state.phase == "COLLECT" and state.pending_slot:
             slot = state.pending_slot
             answer = None
+            if slot == "entry_ok":
+                other = understand(kb, text, have_entry=False).get("entry")
+                if other and other != state.slots.get("entry") and not parse_yes_no(kb, text):
+                    state.slots["entry"] = other  # "nahi, joint account hai": take the correction, ask to confirm again
+                    state.slots.pop("entry_ok", None)
+                    state.pending_slot = None
+                    prune(kb, state.slots)
+                    return self._envelope(state, None, mode="system")
             if slot == "amount_under_limit":
-                amount = parse_amount(text)
-                if amount is not None:
-                    answer = "yes" if amount < LIMIT_RUPEES else "no"
+                answer = self._amount_answer(text)
             if answer is None:
                 if "yes" in kb.slots[slot]["values"]:
                     answer = (match_answer_phrase(kb, slot, text) or parse_yes_no(kb, text)
@@ -144,7 +157,7 @@ class TurnController:
                 else:
                     answer = match_option(kb, slot, text)
             if answer:
-                found = understand(kb, text, have_entry="entry" in state.slots)  # the sentence may also name the bank
+                found = understand(kb, text, have_entry="entry" in state.slots, pending=slot)  # the sentence may also name the bank
                 found.pop("entry", None)
                 found.setdefault(slot, answer)
                 ctx = ToolCtx(kb, state, state.lang)
@@ -222,7 +235,7 @@ class TurnController:
 
     # ------------------------------------------------------------------ actions (always deterministic)
 
-    def _action(self, state: SessionState, action: str) -> dict:
+    def _action(self, state: SessionState, action: str, lead: str | None = None) -> dict:
         state.awaiting_form = False
         kb, lang = self.kb, state.lang
         ctx = ToolCtx(kb, state, lang)
@@ -272,6 +285,8 @@ class TurnController:
             if res.get("stopped"):
                 return self._envelope(state, self._result_say(state) if state.phase == "RESULT" else None, mode="system")
             say = self._field_say(res["field"], verb == "start", lang, res.get("title") or res.get("annex") or "")
+            if lead:
+                say = lead + " " + say
             return self._envelope(state, say, mode="system", claims=[res["field"]["id"]])
         if action == "refresh":  # the user switched language: show the same screen again
             if state.phase == "WALKTHROUGH":
@@ -281,7 +296,7 @@ class TurnController:
             return self._envelope(state, kb.s("ask_branch_line", lang, "msg"), mode="system")
         return self._envelope(state, kb.s("trouble", lang, "msg"), mode="system")
 
-    def _reading(self, state: SessionState, action: str) -> dict:
+    def _reading(self, state: SessionState, action: str, lead: str | None = None) -> dict:
         """PRD 5.1: after the plain answer, the checklist is read one item per turn."""
         kb, lang = self.kb, state.lang
         a = current_assessment(ToolCtx(kb, state, lang))
@@ -304,7 +319,12 @@ class TurnController:
         if state.reading is not None and state.reading >= n:
             state.reading = None
             return self._envelope(state, kb.s("list_end", lang, "msg"), mode="system")
-        return self._envelope(state, None, mode="system")
+        env = self._envelope(state, None, mode="system")
+        if lead:
+            env["say"] = lead + " " + env["say"]
+            env["speak"] = env["say"]
+            env["turns"] = split_turns(env["say"])
+        return env
 
     def _field_say(self, f: dict, intro: bool, lang: str, annex: str = "") -> str:
         kb = self.kb
@@ -323,7 +343,7 @@ class TurnController:
                  phase_before: str | None = None, echo: str | None = None) -> dict:
         kb, lang = self.kb, state.lang
         user_line = echo or text or note
-        if state.failures >= 2 and state.forced_handoff is None:
+        if state.failures >= self._limit() and state.forced_handoff is None:
             state.forced_handoff = kb.flow["stuck_atom"]
             sync_phase(ToolCtx(kb, state, lang))
 
@@ -333,7 +353,7 @@ class TurnController:
         if self.agent is not None and state.phase in ("COLLECT", "RESULT", "WALKTHROUGH"):
             if text and state.phase == "COLLECT":
                 # The plain-rules reader goes first: the first sentence only picks the entry point (and the bank).
-                found = {k: v for k, v in understand(kb, text, have_entry="entry" in state.slots).items() if k not in state.slots}
+                found = {k: v for k, v in understand(kb, text, have_entry="entry" in state.slots, pending=state.pending_slot).items() if k not in state.slots}
                 if found:
                     pre_recorded = True
                     self._apply_found(ToolCtx(kb, state, lang), found)
@@ -368,7 +388,7 @@ class TurnController:
         kb, lang = self.kb, state.lang
         ctx = ToolCtx(kb, state, lang)
         if text and state.phase == "COLLECT":
-            found = understand(kb, text, have_entry="entry" in state.slots)  # guided mode: plain rules read the sentence
+            found = understand(kb, text, have_entry="entry" in state.slots, pending=state.pending_slot)  # guided mode: plain rules read the sentence
             self._apply_found(ctx, found)
             if not found and not pre_recorded:
                 return self._no_match(state, text, mode="fallback")
@@ -380,7 +400,11 @@ class TurnController:
             return self._no_match(state, text, mode="fallback")
         return self._envelope(state, None, mode="fallback")
 
+    def _limit(self) -> int:
+        return int(self.kb.flow.get("failure_limit", 4))
+
     def _no_match(self, state: SessionState, text: str | None, mode: str) -> dict:
+        """The words were not understood. Try again (several times) with the same question; never rush to a person."""
         kb, lang = self.kb, state.lang
         if text:
             hit = kb.search(text)
@@ -389,13 +413,74 @@ class TurnController:
                 state.failures = 0
                 return self._envelope(state, self._with_question(state, self._atom_say(atom, lang)), mode=mode, claims=[atom.id])
             self.log.write("gap", sid=state.id, lang=lang, topic_terms=topic_terms(kb, text), mode=mode)
+        if state.phase != "COLLECT":
+            return self._reask(state, mode)  # a result, a form or the list: say the same thing again, no failure counted
         state.failures += 1
-        if state.failures >= 2:
+        if state.failures >= self._limit():
             state.forced_handoff = kb.flow["stuck_atom"]
             sync_phase(ToolCtx(kb, state, lang))
             atom = kb.atoms[kb.flow["stuck_atom"]]
             return self._envelope(state, atom.t("text", lang), mode=mode, claims=[atom.id])
-        return self._envelope(state, kb.s("dont_know", lang, "msg"), mode=mode, status="amber")
+        a = current_assessment(ToolCtx(kb, state, lang))
+        if not a.missing:
+            return self._envelope(state, kb.s("dont_know", lang, "msg"), mode=mode, status="amber")
+        slot = a.missing[0]
+        if slot == "entry":  # nothing chosen yet: say what I can help with, then ask again
+            return self._envelope(state, kb.s("dont_know", lang, "msg") + " " + kb.slot_ask("entry", lang), mode=mode, status="amber",
+                                  say_en=kb.s("dont_know", "en", "msg") + " " + kb.slot_ask("entry", "en"))
+        lead = kb.s("retry", lang, "msg")
+        if state.failures >= 2 and "yes" in kb.slots[slot]["values"]:
+            lead += " " + kb.s("retry_hint", lang, "msg")
+        say = lead + " " + self._fallback_question(state, slot)
+        return self._envelope(state, say, mode=mode, say_en=kb.s("retry", "en", "msg") + " " + self._question(state, slot, "en"))
+
+    def _reask(self, state: SessionState, mode: str) -> dict:
+        """Unrelated words after the question phase: say sorry, then the current screen's prompt again."""
+        kb, lang = self.kb, state.lang
+        lead = kb.s("retry", lang, "msg")
+        if state.phase == "WALKTHROUGH" and state.cursor:
+            return self._action(state, "walk_repeat", lead=lead)
+        if state.reading is not None:
+            return self._reading(state, "read_repeat", lead=lead)
+        if state.phase == "RESULT":
+            return self._envelope(state, lead + " " + kb.s("result_hint", lang, "msg"), mode=mode,
+                                  say_en=kb.s("retry", "en", "msg") + " " + kb.s("result_hint", "en", "msg"))
+        return self._envelope(state, lead, mode=mode)
+
+    def _repeat(self, state: SessionState) -> dict:
+        """'repeat', 'dobara', 'kya kaha': say it again. In a question, add the hint when there is one."""
+        if state.phase == "WALKTHROUGH" and state.cursor:
+            return self._action(state, "walk_repeat")
+        if state.reading is not None:
+            return self._reading(state, "read_repeat")
+        env = self._envelope(state, None, mode="system")
+        if env.get("ask") and not env["ask"].get("hint"):
+            hint_id = self.kb.slots[env["ask"]["slot"]].get("hint_atom")
+            if hint_id:
+                env["ask"]["hint"] = self.kb.atoms[hint_id].t("text", state.lang)
+        return env
+
+    def _small_talk(self, state: SessionState, kind: str) -> dict:
+        kb, lang = self.kb, state.lang
+        lead = kb.s(kind, lang, "msg")
+        env = self._envelope(state, None, mode="system")
+        env["say"] = lead + " " + env["say"] if env["say"] else lead
+        env["speak"] = env["say"]
+        env["turns"] = split_turns(env["say"])
+        return env
+
+    @staticmethod
+    def _amount_answer(text: str) -> str | None:
+        """'15 lakh se kam' is under; 'zyada', 'above', 'over' is not; a plain amount is compared with 15 lakh."""
+        t = norm(text)
+        if any(f" {w} " in f" {t} " for w in ("kam", "less", "under", "below", "neeche", "कम", "नीचे")):
+            return "yes"
+        if any(f" {w} " in f" {t} " for w in ("zyada", "jyada", "more", "above", "over", "upar", "ज़्यादा", "ज्यादा", "ऊपर")):
+            return "no"
+        amount = parse_amount(text)
+        if amount is not None:
+            return "yes" if amount < LIMIT_RUPEES else "no"
+        return None
 
     def _with_question(self, state: SessionState, say: str) -> str:
         a = current_assessment(ToolCtx(self.kb, state, state.lang))
@@ -443,14 +528,14 @@ class TurnController:
 
     def _envelope(self, state: SessionState, say: str | None, mode: str, status: str | None = None,
                   claims: list[str] | None = None, ask_slot: str | None = None,
-                  speak: str | None = None, pick_forms: bool = False, form_confirm: str | None = None) -> dict:
+                  speak: str | None = None, pick_forms: bool = False, form_confirm: str | None = None,
+                  say_en: str | None = None) -> dict:
         kb, lang = self.kb, state.lang
         ctx = ToolCtx(kb, state, lang)
         a = current_assessment(ctx)
         phase = state.phase
         env: dict[str, Any] = {"session": state.id, "lang": lang, "mode": mode, "phase": phase,
                                "status": status or a.status, "claims": claims or [], "ask": None}
-        say_en: str | None = None
 
         if phase == "COLLECT" and a.missing:
             slot = ask_slot if ask_slot in a.missing else a.missing[0]
@@ -623,38 +708,70 @@ class TurnController:
     # ------------------------------------------------------------------ print summary (PRD section 14)
 
     def summary(self, state: SessionState) -> dict:
+        """PRD 14, reworked: what the person told me, what it means, what to bring, and the exact next steps and
+        questions at the bank. Every line appears once."""
         kb, lang = self.kb, state.lang
         ctx = ToolCtx(kb, state, lang)
         a = current_assessment(ctx)
         bank = state.slots.get("bank")
         block = self._result_block(a, lang, bank) if a.outcome else {}
-        docs, forms = block.get("documents", []), block.get("forms", [])
-        confirm = [kb.atoms[i].t("text", lang) for i in a.statements if "CHECK" in kb.atoms[i].tags and i != "s.common_also"]
-        if bank != "SBI" and bank:
-            pass  # the other-bank line is already one of the CHECK statements
-        unanswered = [kb.slot_ask(s, lang) for s in a.missing]
-        unanswered += [kb.slot_ask(s, lang) for s, n in state.unsure.items() if n and s not in state.slots]
-        handoff = kb.atoms[a.handoff_atom].t("text", lang) if a.handoff_atom else None
+        seen: set[str] = set()
+
+        def once(items: list[str]) -> list[str]:
+            out = []
+            for x in items:
+                key = norm(x)
+                if key and key not in seen:
+                    seen.add(key)
+                    out.append(x)
+            return out
+
+        told = []  # what the person told me, in the order they answered
+        for slot in state.slot_order:
+            if slot in ("entry_ok", "entry") or slot not in state.slots:
+                continue
+            told.append({"question": kb.slot_ask(slot, lang), "answer": kb.value_label(state.slots[slot], lang)})
+        for slot, n in state.unsure.items():
+            if n and slot not in state.slots:
+                told.append({"question": kb.slot_ask(slot, lang), "answer": kb.value_label("unsure", lang)})
+        unanswered = once([kb.slot_ask(s, lang) for s in a.missing if s not in state.unsure])
+
+        key = a.outcome or a.handoff_atom
+        steps = []
+        if key:
+            sctx = {**state.slots, "route": a.route} if a.route else dict(state.slots)
+            steps = once([x.t("text", lang) for x in kb.steps_for(key, sctx)])
+        elif state.slots.get("entry"):
+            steps = once([kb.s("summary_unfinished", lang)])
+
+        docs = []
+        for d in block.get("documents", []):
+            d = dict(d)
+            if d.get("form"):
+                d["detail"] = ""  # the forms block lists the form labels; do not print them twice
+            docs.append(d)
+        forms = block.get("forms", [])
         entry = state.slots.get("entry")
+        meaning = block.get("plain") or (kb.atoms[a.handoff_atom].t("text", lang) if a.handoff_atom else "")
+        english = lang != "en"
         return {
             "title": kb.s("summary_title", lang),
             "situation": kb.value_label(entry, lang) if entry else None,
-            "sources": block.get("sources", []),
             "bank": kb.s("bank_sbi" if bank == "SBI" else "bank_other", lang) if bank else None,
+            "told": told,
+            "meaning": meaning,
             "documents": docs,
-            "also_ask": block.get("also_ask"),
-            "must_give": [t["text"] for t in block.get("timeline", [])],
-            "forms": forms,
-            "hand_filled_note": kb.s("hand_banner", lang),
-            "confirm": confirm,
+            "forms": [{"id": f["id"], "annex": f["annex"], "title": f["title"], "also": f["also"]} for f in forms],
+            "forms_note": kb.s("hand_banner", lang) if forms else "",
+            "steps": steps,
             "unanswered": unanswered,
-            "handoff": handoff,
+            "sources": block.get("sources", []),
             "footer": kb.s("verified_footer", lang),
             "staff_line": kb.s("summary_staff", lang),
-            "staff_line_en": kb.s("summary_staff", "en"),
-            "labels": {k: kb.s(k, lang) for k in ("summary_docs", "summary_forms", "summary_confirm", "summary_situation",
-                                                  "summary_bank", "summary_sources", "print_now", "summary_must_give",
-                                                  "summary_also_ask", "summary_unanswered", "summary_other_labels")},
+            "staff_line_en": kb.s("summary_staff", "en") if english else None,  # English only once
+            "labels": {k: kb.s(k, lang) for k in ("summary_docs", "summary_forms", "summary_situation", "summary_bank",
+                                                  "summary_sources", "print_now", "summary_told", "summary_meaning",
+                                                  "summary_steps", "summary_unanswered")},
         }
 
 

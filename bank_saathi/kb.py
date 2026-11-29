@@ -386,8 +386,13 @@ class KB:
     def statements_for(self, outcome: str, ctx: dict) -> list[Atom]:
         out = [
             a for a in self.by_kind("rule")
-            if outcome in a.outcome and evaluate(a.applies_when, ctx)
+            if outcome in a.outcome and evaluate(a.applies_when, ctx) and not a.id.startswith("step.")
         ]
+        return sorted(out, key=lambda a: (a.order, a.id))
+
+    def steps_for(self, key: str, ctx: dict) -> list[Atom]:
+        """Next steps at the bank for a route (nominee, heir_small) or a hand-off atom id, in order."""
+        out = [a for a in self.by_kind("rule") if a.id.startswith("step.") and key in a.outcome and evaluate(a.applies_when, ctx)]
         return sorted(out, key=lambda a: (a.order, a.id))
 
     def scripts_for(self, route: str) -> list[Atom]:
@@ -422,7 +427,7 @@ class KB:
         scores: dict[str, float] = {}
 
         def eligible(a: Atom) -> bool:
-            return a.kind in kinds_set and not a.id.startswith(("handoff.", "amber."))
+            return a.kind in kinds_set and not a.id.startswith(("handoff.", "amber.", "step."))
 
         padded = f" {qn} "
         for a in self.atoms.values():

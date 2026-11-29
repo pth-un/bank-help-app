@@ -66,12 +66,24 @@ def parse_days(text: str) -> int | None:
     return None
 
 
+def _fuzzy_has(t: str, phrases: list[str]) -> bool:
+    """A one-word keyword of 6 or more letters also matches a close misspelling ('nominy', 'survivar')."""
+    import difflib
+
+    singles = [norm(p) for p in phrases if " " not in norm(p) and len(norm(p)) >= 6 and norm(p).isascii()]
+    return any(difflib.get_close_matches(w, singles, n=1, cutoff=0.84) for w in t.split() if w.isascii() and len(w) >= 5)
+
+
 def route_entry(kb: KB, text: str) -> str | None:
-    """PRD 8.1: the first sentence picks the entry point only. Legal heir, then joint, then nominee."""
+    """PRD 8.1: the first sentence picks the entry point only. Legal heir, then joint, then nominee.
+    Common misspellings are forgiven."""
     t = norm(text)
-    router = kb.lexicon["router"]
+    router, typos = kb.lexicon["router"], kb.lexicon.get("typos", {})
     for key in router["order"]:
-        if _has(t, router[key]):
+        if _has(t, router[key]) or _has(t, typos.get(key, [])):
+            return key
+    for key in router["order"]:
+        if _fuzzy_has(t, router[key]):
             return key
     return None
 
@@ -81,7 +93,7 @@ def out_of_scope(kb: KB, text: str) -> bool:
     return _has(norm(text), kb.lexicon["out_of_scope"])
 
 
-def understand(kb: KB, text: str, have_entry: bool = False) -> dict:
+def understand(kb: KB, text: str, have_entry: bool = False, pending: str | None = None) -> dict:
     """Return {slot: value} for what the sentence clearly says: the entry point (until one is set) and the bank.
     No other answer is ever read from a free sentence: the questions decide the path."""
     t = norm(text)
@@ -92,10 +104,12 @@ def understand(kb: KB, text: str, have_entry: bool = False) -> dict:
         entry = route_entry(kb, text)
         if entry:
             found["entry"] = entry
-    if re.search(r"\bsbi\b|state bank|एसबीआई", t):
+    if re.search(r"\bsbi\b|\bs b i\b|\bsbii\b|state bank|एसबीआई", t):
         found["bank"] = "SBI"
     elif re.search(BANK_OTHER, t) or _has(t, ["doosra bank", "dusra bank", "another bank", "other bank", "दूसरा बैंक"]):
         found["bank"] = "other"
+    elif pending == "bank" and re.search(r"\bbank\b|बैंक", t):
+        found["bank"] = "other"  # "Punjab and Sind bank": a bank was named and it is not SBI
     return found
 
 

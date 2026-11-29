@@ -270,9 +270,9 @@
   - src: src.rbi_rbc
     loc: two failures in a row
   text:
-    en: I could not understand after two tries. Please go to the branch, or ask someone you trust to help.
-    hinglish: Do koshish ke baad bhi main samajh nahi paaya. Kripya branch jaaiye, ya kisi bharosemand vyakti se madad lijiye.
-    hi: दो कोशिश के बाद भी मैं समझ नहीं पाया। कृपया शाखा जाइए, या किसी भरोसेमंद व्यक्ति से मदद लीजिए।
+    en: I am still not able to understand. You can start again, or take the printed summary to the branch and ask there. Someone you trust can also help you here.
+    hinglish: Main ab bhi samajh nahi pa raha. Aap shuru se kar sakte hain, ya chhapa hua summary lekar branch mein poochh sakte hain. Koi bharosemand vyakti bhi yahan madad kar sakta hai.
+    hi: मैं अब भी समझ नहीं पा रहा। आप शुरू से कर सकते हैं, या छपा हुआ सारांश लेकर शाखा में पूछ सकते हैं। कोई भरोसेमंद व्यक्ति भी यहाँ मदद कर सकता है।
 - id: amber.unsure
   kind: rule
   tags:

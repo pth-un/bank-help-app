@@ -361,17 +361,46 @@ def test_unrecognised_form_offers_the_five_forms_and_is_counted_for_admin(client
 # ---------------------------------------------------------------- 37 to 40 print, logs, privacy
 
 
-def test_print_summary_content_and_no_personal_data(client):
+def test_print_summary_is_a_conversation_summary_with_next_steps_and_no_repeated_line(client):
     sid = start(client)
     reach_result(client, sid, bank="other", pairs=HEIR_SMALL)
     s = client.get(f"/api/summary?session={sid}&lang=en").json()
-    assert len(s["documents"]) == 6 and s["also_ask"]["text"]
+    assert s["situation"] == "Claim as a legal heir (no nominee)" and s["bank"].startswith("Another bank")
+    assert {"question": "Is there a will?", "answer": "No"} in s["told"]
+    assert s["meaning"].startswith("Because the amount is small")
+    assert len(s["documents"]) == 6 and all(not d["detail"] for d in s["documents"] if d["form"])
     assert [f["annex"] for f in s["forms"]] == ["Annex VI", "Annex VII", "Annex VIII", "Annex IX"]
     assert "Annex I-B" in s["forms"][0]["also"]
-    assert any("15 days" in t for t in s["must_give"]) and any("acknowledgment" in t for t in s["must_give"])
-    assert s["confirm"] and s["bank"].startswith("Another bank") and s["footer"] and s["staff_line"]
-    personal = {k: v for k, v in s.items() if k not in ("sources", "footer")}  # source links carry their own file numbers
+    steps = " ".join(s["steps"])
+    for needle in ("any branch", "acknowledgment", "15 days", "stamped", "notarised", "succession certificate",
+                   "Annex V or Annex I-A", "photographs, a PAN card or the passbook", "thumb impression"):
+        assert needle in steps, needle
+    assert s["footer"] and s["staff_line"] and s["staff_line_en"] is None       # English is printed once
+    lines = [x.strip().lower() for x in s["steps"] + [d["name"] for d in s["documents"]] + [s["meaning"]]]
+    assert len(lines) == len(set(lines))
+    personal = {k: v for k, v in s.items() if k not in ("sources", "footer")}
     assert not DIGITS.search(json.dumps(personal))
+
+
+def test_summary_steps_for_each_hand_off_say_what_to_ask(client):
+    cases = [
+        ([("entry", "heir"), ("bank", "SBI"), ("nominee_registered", "no"), ("joint_account", "no"), ("dispute", "yes")], "court document"),
+        ([("entry", "heir"), ("bank", "SBI"), ("nominee_registered", "no"), ("joint_account", "no"), ("dispute", "no"), ("will_exists", "yes")], "probate"),
+        ([("entry", "heir"), ("bank", "SBI"), ("nominee_registered", "no"), ("joint_account", "no"), ("dispute", "no"), ("will_exists", "no"), ("amount_under_limit", "no")], "sureties"),
+        ([("entry", "joint"), ("bank", "SBI"), ("survivorship", "no"), ("nominee_registered", "yes")], "survivor clause"),
+    ]
+    for pairs, needle in cases:
+        sid = start(client)
+        taps(client, sid, pairs)
+        s = client.get(f"/api/summary?session={sid}&lang=en").json()
+        assert s["steps"] and needle in " ".join(s["steps"]) and s["meaning"]
+
+
+def test_summary_midway_says_what_is_left(client):
+    sid = start(client)
+    taps(client, sid, [("entry", "nominee"), ("bank", "SBI")])
+    s = client.get(f"/api/summary?session={sid}&lang=en").json()
+    assert s["unanswered"] and s["steps"] and "Finish the questions" in s["steps"][0]
 
 
 def test_outcome_is_logged_as_categories_only(client, settings):
@@ -418,11 +447,24 @@ def test_talk_to_a_person_restart_and_back(client):
     assert turn(client, sid, action="back")["ask"]["slot"] == "bank"
 
 
-def test_two_failures_in_a_row_hand_off(client):
+def test_not_understood_asks_the_same_question_again_and_only_the_fourth_try_suggests_the_branch(client):
     sid = start(client)
-    assert turn(client, sid, text="mera ghar kahan hai")["status"] == "amber"
-    env = turn(client, sid, text="aur ek loan ki baat")
-    assert env["phase"] == "HANDOFF" and env["status"] == "red"
+    taps(client, sid, [("entry", "nominee"), ("bank", "SBI")])
+    for n in range(1, 4):
+        env = turn(client, sid, text="blah blah kuch bhi")
+        assert env["phase"] == "COLLECT" and env["ask"]["slot"] == "nominee_registered", n
+        assert env["say"].startswith("Sorry, I didn't catch that.") and "Was a nominee registered?" in env["say"]
+    assert "tap a button" in env["say"]                      # a hint from the second try on
+    env = turn(client, sid, text="phir kuch aur")
+    assert env["phase"] == "HANDOFF" and "start again" in env["say"]
+
+
+def test_a_correct_answer_resets_the_failure_count(client):
+    sid = start(client)
+    taps(client, sid, [("entry", "nominee"), ("bank", "SBI")])
+    turn(client, sid, text="xyz"); turn(client, sid, text="xyz")
+    assert turn(client, sid, text="haan")["ask"]["slot"] == "dispute"
+    assert client.app.state.store.get(sid).failures == 0
 
 
 def test_no_at_the_confirm_line_is_a_failure_and_forgets_the_entry(client):
@@ -468,3 +510,121 @@ def test_the_spoken_turns_are_what_the_client_speaks(client):
     env = reach_result(client, sid, pairs=HEIR_SMALL)
     assert len(env["turns"]) >= 2 and max(spoken_words(env)) <= 60
     assert " ".join(env["turns"]) == env["speak"]
+
+
+# ---------------------------------------------------------------- edge cases: wording, spelling, repeat, retries
+
+
+@pytest.mark.parametrize("word", ["yes", "Yes!", "yess", "yeah", "yep", "ok", "okay", "sure", "haan", "haa", "haaan", "hnji", "ji haan",
+                                  "theek hai", "bilkul", "correct", "हाँ", "हां", "जी", "ठीक है", "yes it is", "i think yes"])
+def test_many_ways_of_saying_yes(client, word):
+    sid = start(client)
+    taps(client, sid, [("entry", "nominee"), ("bank", "SBI")])
+    assert turn(client, sid, text=word)["ask"]["slot"] == "dispute"          # Q-N answered yes
+
+
+@pytest.mark.parametrize("word", ["no", "nope", "nahi", "nahin", "nahii", "nahee", "nhi", "nai", "na", "नहीं", "नही", "no there is not", "koi nahi"])
+def test_many_ways_of_saying_no(client, word):
+    sid = start(client)
+    taps(client, sid, [("entry", "nominee"), ("bank", "SBI")])
+    assert turn(client, sid, text=word)["ask"]["slot"] == "joint_account"    # Q-N answered no
+
+
+def test_yes_and_no_together_is_asked_again(client):
+    sid = start(client)
+    taps(client, sid, [("entry", "nominee"), ("bank", "SBI")])
+    env = turn(client, sid, text="haan nahi")
+    assert env["ask"]["slot"] == "nominee_registered" and env["say"].startswith("Sorry")
+
+
+@pytest.mark.parametrize("text,entry", [
+    ("main nominy hoon", "nominee"), ("nomini claim", "nominee"), ("legel heir", "heir"), ("legal hair hoon", "heir"),
+    ("survivar hoon", "joint"), ("jointt account", "joint"), ("mere pati guzar gaye", "nominee"), ("my mother died", "nominee"),
+])
+def test_spelling_slips_in_the_first_sentence(client, text, entry):
+    sid = start(client)
+    assert turn(client, sid, text=text)["known"]["entry"] == entry
+
+
+@pytest.mark.parametrize("text", ["repeat", "Repeat please", "dobara bolo", "phir se", "kya kaha", "say that again", "once more",
+                                  "sunai nahi diya", "samajh nahi aaya", "दोबारा", "फिर से बोलो", "दोहराओ"])
+def test_repeat_in_any_language_repeats_the_question_without_a_failure(client, text):
+    sid = start(client)
+    taps(client, sid, [("entry", "nominee"), ("bank", "SBI")])
+    env = turn(client, sid, text=text)
+    assert env["ask"]["slot"] == "nominee_registered" and env["say"] == "Was a nominee registered?"
+    assert client.app.state.store.get(sid).failures == 0
+
+
+def test_repeat_on_a_result_in_the_list_and_in_a_form(client):
+    sid = start(client)
+    reach_result(client, sid)
+    assert turn(client, sid, text="dobara")["say"].startswith("You can claim without a court paper")
+    turn(client, sid, text="yes")                                           # "yes" to the offer reads item 1
+    assert turn(client, sid, text="repeat karo")["reading"]["index"] == 1
+    sid = start(client)
+    turn(client, sid, action="form_code", text="V"); turn(client, sid, text="yes")
+    first = turn(client, sid, text="yes")                                   # "yes" moves to the next field
+    assert first["walk"]["index"] == 2
+    assert turn(client, sid, text="फिर से")["walk"]["index"] == 2
+
+
+def test_back_by_word_in_a_question(client):
+    sid = start(client)
+    taps(client, sid, [("entry", "nominee"), ("bank", "SBI")])
+    assert turn(client, sid, text="wapas")["ask"]["slot"] == "bank"
+
+
+def test_a_correction_at_the_confirm_line_is_taken(client):
+    sid = start(client)
+    turn(client, sid, text="main nominee hoon")
+    env = turn(client, sid, text="nahi, joint account hai")
+    assert env["known"]["entry"] == "joint" and env["ask"]["slot"] == "entry_ok" and "joint account" in env["ask"]["question"].lower()
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("15 lakh se kam", "yes"), ("10 lakh", "yes"), ("20 lakh", "no"), ("zyada hai", "no"), ("more than 15 lakh", "no"), ("under 15 lakh", "yes"),
+])
+def test_amount_answers_in_words(client, text, expected):
+    sid = start(client)
+    taps(client, sid, [("entry", "heir"), ("bank", "SBI"), ("nominee_registered", "no"), ("joint_account", "no"), ("dispute", "no"), ("will_exists", "no")])
+    env = turn(client, sid, text=text)
+    assert (env["phase"] == "RESULT") == (expected == "yes")
+
+
+def test_bank_name_typed_in_a_sentence(client):
+    sid = start(client)
+    turn(client, sid, text="main nominee hoon"); tap(client, sid, "entry_ok", "yes")
+    env = turn(client, sid, text="Punjab and Sind bank")
+    assert env["known"]["bank"] == "other" and env["ask"]["slot"] == "nominee_registered"
+    sid = start(client)
+    turn(client, sid, text="main nominee hoon"); tap(client, sid, "entry_ok", "yes")
+    assert turn(client, sid, text="s b i")["known"]["bank"] == "SBI"
+
+
+def test_small_talk_is_answered_and_the_question_is_asked_again(client):
+    sid = start(client)
+    taps(client, sid, [("entry", "nominee"), ("bank", "SBI")])
+    env = turn(client, sid, text="thank you")
+    assert env["say"].startswith("You're welcome.") and "Was a nominee registered?" in env["say"]
+    assert turn(client, sid, text="namaste")["say"].startswith("Namaste.")
+    assert client.app.state.store.get(sid).failures == 0
+
+
+def test_unrelated_words_on_a_result_or_a_form_never_count_as_failures(client):
+    sid = start(client)
+    reach_result(client, sid)
+    for _ in range(6):
+        env = turn(client, sid, text="kuch bhi random xyz")
+    assert env["phase"] == "RESULT" and "buttons below" in env["say"]
+    turn(client, sid, action="walk_start:F1")
+    for _ in range(6):
+        env = turn(client, sid, text="blah xyz")
+    assert env["phase"] == "WALKTHROUGH" and env["walk"]["index"] == 1 and env["say"].startswith("Sorry")
+
+
+def test_the_not_understood_line_has_an_english_twin_in_hindi(client):
+    sid = start(client, "hi")
+    taps(client, sid, [("entry", "nominee"), ("bank", "SBI")], "hi")
+    env = turn(client, sid, "hi", text="xyz abc")
+    assert env["say_en"].startswith("Sorry, I didn't catch that.") and env["ask"]["question_en"]

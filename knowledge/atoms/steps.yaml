@@ -1,0 +1,392 @@
+# Next steps at the bank, for the print summary. Keyed by route or by hand-off atom id. Provenance is internal.
+
+- id: step.take
+  kind: rule
+  outcome: &id001
+  - nominee
+  - heir_small
+  order: 5
+  tags:
+  - RBI
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: summary
+  text:
+    en: Take this summary and the documents above to the bank. Show the line at the bottom to the staff.
+    hinglish: Yeh summary aur upar likhe documents bank le jaaiye. Neeche wali line staff ko dikhaiye.
+    hi: यह सारांश और ऊपर लिखे दस्तावेज़ बैंक ले जाइए। नीचे की पंक्ति स्टाफ़ को दिखाइए।
+- id: step.go
+  kind: rule
+  outcome: *id001
+  order: 10
+  tags:
+  - RBI
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: para 317
+  text:
+    en: Go to any branch of the bank. The claim can be lodged at any branch.
+    hinglish: Bank ki kisi bhi branch mein jaaiye. Claim kisi bhi branch mein jama ho sakta hai.
+    hi: बैंक की किसी भी शाखा में जाइए। क्लेम किसी भी शाखा में जमा हो सकता है।
+- id: step.forms_n
+  kind: rule
+  outcome:
+  - nominee
+  order: 20
+  tags:
+  - RBI
+  - FORM
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: para 316
+  text:
+    en: Ask for the claim form listed above. The bank must keep it at every branch. Fill it by hand at the branch.
+    hinglish: Upar likha claim form maangiye. Bank ko yeh har branch mein rakhna hota hai. Ise branch mein haath se bhariye.
+    hi: ऊपर लिखा क्लेम फ़ॉर्म माँगिए। बैंक को यह हर शाखा में रखना होता है। इसे शाखा में हाथ से भरिए।
+- id: step.forms_h
+  kind: rule
+  outcome:
+  - heir_small
+  order: 20
+  tags:
+  - RBI
+  - FORM
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: para 316
+  text:
+    en: 'Ask for the forms listed above: the claim form, the bond of indemnity, the no-objection letter and, if you use the declaration route, the declaration. The bank must keep them at every branch. Fill them by hand at the branch.'
+    hinglish: 'Upar likhe forms maangiye: claim form, indemnity bond, no-objection letter aur, agar declaration wala raasta lein, to declaration. Bank ko yeh har branch mein rakhne hote hain. Inhein branch mein haath se bhariye.'
+    hi: 'ऊपर लिखे फ़ॉर्म माँगिए: क्लेम फ़ॉर्म, क्षतिपूर्ति बॉन्ड, अनापत्ति पत्र और, अगर घोषणा वाला रास्ता लें, तो घोषणा। बैंक को ये हर शाखा में रखने होते हैं। इन्हें शाखा में हाथ से भरिए।'
+- id: step.show_n
+  kind: rule
+  outcome:
+  - nominee
+  order: 30
+  tags:
+  - RBI
+  - FORM
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: Annex V
+  text:
+    en: Show the original death certificate and your ID with address proof. A copy of the death certificate goes with the form.
+    hinglish: Original death certificate aur apna ID aur address proof dikhaiye. Death certificate ki ek copy form ke saath lagti hai.
+    hi: मूल मृत्यु प्रमाण पत्र और अपना ID व पते का प्रमाण दिखाइए। मृत्यु प्रमाण पत्र की एक प्रति फ़ॉर्म के साथ लगती है।
+- id: step.show_h
+  kind: rule
+  outcome:
+  - heir_small
+  order: 30
+  tags:
+  - RBI
+  - FORM
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: para 287
+  text:
+    en: 'Show the original death certificate and your ID with address proof. Tell the staff the total with interest is under ₹15 lakh and there is no will, no dispute and no court order: that is why the simpler route applies.'
+    hinglish: 'Original death certificate aur apna ID aur address proof dikhaiye. Staff ko batayiye ki byaj milakar kul raashi ₹15 lakh se kam hai aur koi will, vivaad ya court order nahi hai: isi wajah se aasaan raasta lagu hota hai.'
+    hi: 'मूल मृत्यु प्रमाण पत्र और अपना ID व पते का प्रमाण दिखाइए। स्टाफ़ को बताइए कि ब्याज मिलाकर कुल राशि ₹15 लाख से कम है और कोई वसीयत, विवाद या कोर्ट का आदेश नहीं है: इसी वजह से आसान रास्ता लागू होता है।'
+- id: step.sign_h
+  kind: rule
+  outcome:
+  - heir_small
+  order: 35
+  tags:
+  - RBI
+  - FORM
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: Annex VI to VIII
+  text:
+    en: The claimants sign the claim form and the bond. Each legal heir who is not claiming signs the no-objection letter.
+    hinglish: Claim form aur bond par claim karne wale sign karte hain. Jo legal heir claim nahi kar raha, woh no-objection letter par sign karta hai.
+    hi: क्लेम फ़ॉर्म और बॉन्ड पर दावा करने वाले हस्ताक्षर करते हैं। जो कानूनी वारिस दावा नहीं कर रहा, वह अनापत्ति पत्र पर हस्ताक्षर करता है।
+- id: step.proof_h
+  kind: rule
+  outcome:
+  - heir_small
+  order: 36
+  tags:
+  - RBI
+  - CHECK
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: para 288, Annex IX
+  text:
+    en: Bring either a legal heir certificate from a competent authority, or ask whether a declaration by an independent person is acceptable. That person must know the family, must not be part of the claim, and must be acceptable to the bank.
+    hinglish: Ya to sakshaam adhikari ka legal heir certificate laayiye, ya poochhiye ki kisi independent vyakti ka declaration chalega ya nahi. Woh vyakti parivaar ko jaanta ho, claim ka hissa na ho, aur bank ko manzoor ho.
+    hi: या तो सक्षम अधिकारी का कानूनी वारिस प्रमाण पत्र लाइए, या पूछिए कि किसी स्वतंत्र व्यक्ति की घोषणा चलेगी या नहीं। वह व्यक्ति परिवार को जानता हो, दावे का हिस्सा न हो, और बैंक को मंज़ूर हो।
+- id: step.stamp_h
+  kind: rule
+  outcome:
+  - heir_small
+  order: 37
+  tags:
+  - FORM
+  - CHECK
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: Annex VII to IX
+  text:
+    en: Ask how the bond, the no-objection letter and the declaration must be stamped under your State's Stamp Act, and whether the no-objection letter must also be notarised.
+    hinglish: Poochhiye ki bond, no-objection letter aur declaration par aapke State ke Stamp Act ke hisaab se kaisa stamp lagega, aur no-objection letter notarise bhi karwana hai ya nahi.
+    hi: पूछिए कि बॉन्ड, अनापत्ति पत्र और घोषणा पर आपके राज्य के स्टाम्प अधिनियम के अनुसार कैसा स्टाम्प लगेगा, और अनापत्ति पत्र नोटरी से भी करवाना है या नहीं।
+- id: step.surety_h
+  kind: rule
+  outcome:
+  - heir_small
+  order: 38
+  tags:
+  - RBI
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: para 289
+  text:
+    en: If the branch asks for a surety from a third party, say that none is needed up to the limit and ask them to explain.
+    hinglish: Agar branch teesre vyakti ki surety maange, to kahiye ki limit tak iski zaroorat nahi hai, aur unse samjhane ko kahiye.
+    hi: अगर शाखा किसी तीसरे व्यक्ति की ज़मानत माँगे, तो कहिए कि सीमा तक इसकी ज़रूरत नहीं है, और उनसे समझाने को कहिए।
+- id: step.extra_n
+  kind: rule
+  outcome:
+  - nominee
+  order: 40
+  tags:
+  - RBI
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: para 284-286
+  text:
+    en: If the branch asks for a succession certificate, probate or an indemnity bond, say RBI's rule says the bank should not ask the nominee or survivor for it. Ask the branch to give the request in writing.
+    hinglish: Agar branch succession certificate, probate ya indemnity bond maange, to kahiye ki RBI ka niyam kehta hai ki nominee ya survivor se bank ko yeh nahi maangna chahiye. Branch se request likhit mein dene ko kahiye.
+    hi: अगर शाखा सक्सेशन सर्टिफिकेट, प्रोबेट या इंडेम्निटी बॉन्ड माँगे, तो कहिए कि RBI का नियम कहता है कि नॉमिनी या उत्तरजीवी से बैंक को यह नहीं माँगना चाहिए। शाखा से अनुरोध लिखित में देने को कहिए।
+- id: step.extra_h
+  kind: rule
+  outcome:
+  - heir_small
+  order: 40
+  tags:
+  - RBI
+  - CHECK
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: para 288-289
+  text:
+    en: If the branch asks for a succession certificate, say RBI's list for this route does not include one, and ask them to give the request in writing.
+    hinglish: Agar branch succession certificate maange, to kahiye ki is raaste ki RBI list mein yeh nahi hai, aur request likhit mein dene ko kahiye.
+    hi: अगर शाखा सक्सेशन सर्टिफिकेट माँगे, तो कहिए कि इस रास्ते की RBI सूची में यह नहीं है, और अनुरोध लिखित में देने को कहिए।
+- id: step.thumb
+  kind: rule
+  outcome: *id001
+  order: 45
+  tags:
+  - FORM
+  - CHECK
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: Annex V note
+  text:
+    en: If you cannot sign, ask for a thumb impression with a witness known to the bank. Ask whether the witness must be unrelated to you.
+    hinglish: Agar aap sign nahi kar sakte, to bank ke jaane-pehchaane gawaah ke saath angoothe ka nishaan maangiye. Poochhiye ki gawaah aapka rishtedaar na ho, yeh zaroori hai ya nahi.
+    hi: अगर आप हस्ताक्षर नहीं कर सकते, तो बैंक के जाने-पहचाने गवाह के साथ अँगूठे का निशान माँगिए। पूछिए कि गवाह आपका रिश्तेदार न हो, यह ज़रूरी है या नहीं।
+- id: step.other_bank
+  kind: rule
+  outcome: *id001
+  order: 50
+  tags:
+  - CHECK
+  applies_when:
+    slot: bank
+    eq: other
+  provenance:
+  - src: src.rbi_rbc
+    loc: PRD 12 item 9
+  text:
+    en: Ask which name the bank uses for the claim form (for example Annex V or Annex I-A) and whether the bank asks for anything beyond the RBI form.
+    hinglish: Poochhiye ki bank claim form ko kya naam deta hai (jaise Annex V ya Annex I-A) aur kya woh RBI ke form ke alawa kuch aur maangta hai.
+    hi: पूछिए कि बैंक क्लेम फ़ॉर्म को क्या नाम देता है (जैसे Annex V या Annex I-A) और क्या वह RBI के फ़ॉर्म के अलावा कुछ और माँगता है।
+- id: step.common
+  kind: rule
+  outcome: *id001
+  order: 55
+  tags:
+  - COMMON
+  - CHECK
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: K-21
+  text:
+    en: Ask whether they also need photographs, a PAN card or the passbook.
+    hinglish: Poochhiye ki kya unhein photographs, PAN card ya passbook bhi chahiye.
+    hi: पूछिए कि क्या उन्हें फ़ोटो, PAN कार्ड या पासबुक भी चाहिए।
+- id: step.ack
+  kind: rule
+  outcome: *id001
+  order: 60
+  tags:
+  - RBI
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: para 317
+  text:
+    en: Before you leave, ask for the acknowledgment. If all your documents are in, ask for the confirmation too. If something is missing, ask the bank to tell you what is missing.
+    hinglish: Jaane se pehle acknowledgment maangiye. Agar saare documents hain to confirmation bhi maangiye. Agar kuch kam hai to bank se poochhiye ki kya kam hai.
+    hi: जाने से पहले पावती (acknowledgment) माँगिए। अगर सारे दस्तावेज़ हैं तो पुष्टि (confirmation) भी माँगिए। अगर कुछ कम है तो बैंक से पूछिए कि क्या कम है।
+- id: step.time
+  kind: rule
+  outcome: *id001
+  order: 65
+  tags:
+  - RBI
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: para 319, 321
+  text:
+    en: Ask the date the bank received all your documents. The 15 days to settle the claim count from that date. If the bank is late for its own reasons, it must pay interest for the delay.
+    hinglish: Poochhiye ki bank ko aapke saare documents kis tareekh ko mile. Claim settle karne ke 15 din usi tareekh se ginte hain. Agar bank apni wajah se der kare to use der ka byaj dena hoga.
+    hi: पूछिए कि बैंक को आपके सारे दस्तावेज़ किस तारीख़ को मिले। क्लेम निपटाने के 15 दिन उसी तारीख़ से गिने जाते हैं। अगर बैंक अपनी वजह से देर करे तो उसे देरी का ब्याज देना होगा।
+- id: step.dispute
+  kind: rule
+  outcome:
+  - handoff.dispute
+  order: 10
+  tags:
+  - RBI
+  - CHECK
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: para 293
+  text:
+    en: 'Tell the branch there is a dispute or a court order. Ask which court document the bank needs: probate, a letter of administration, a succession certificate or a court order. Remember that a restraining order stops the claim while it is in force.'
+    hinglish: 'Branch ko batayiye ki vivaad ya court order hai. Poochhiye ki bank ko court ka kaun sa kaagaz chahiye: probate, letter of administration, succession certificate ya court order. Yaad rakhiye ki rok ka order lagu rehne tak claim ruk jaata hai.'
+    hi: 'शाखा को बताइए कि विवाद या कोर्ट का आदेश है। पूछिए कि बैंक को कोर्ट का कौन सा कागज़ चाहिए: प्रोबेट, लेटर ऑफ़ एडमिनिस्ट्रेशन, सक्सेशन सर्टिफिकेट या कोर्ट का आदेश। याद रखिए कि रोक का आदेश लागू रहने तक क्लेम रुक जाता है।'
+- id: step.will
+  kind: rule
+  outcome:
+  - handoff.will
+  order: 10
+  tags:
+  - RBI
+  - CHECK
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: para 291-292
+  text:
+    en: Tell the branch there is a will and no nominee. Ask whether the bank needs probate or a letter of administration, or can act on a will nobody disputes.
+    hinglish: Branch ko batayiye ki will hai aur nominee nahi hai. Poochhiye ki bank ko probate ya letter of administration chahiye, ya woh bina vivaad wali will par karyavahi kar sakta hai.
+    hi: शाखा को बताइए कि वसीयत है और नॉमिनी नहीं है। पूछिए कि बैंक को प्रोबेट या लेटर ऑफ़ एडमिनिस्ट्रेशन चाहिए, या वह बिना विवाद वाली वसीयत पर कार्रवाई कर सकता है।
+- id: step.large
+  kind: rule
+  outcome:
+  - handoff.large
+  order: 10
+  tags:
+  - RBI
+  - CHECK
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: para 290
+  text:
+    en: 'Tell the branch the total with interest is ₹15 lakh or more. Ask which they need: a succession certificate, or a legal heir certificate or a sworn affidavit, and whether sureties are needed.'
+    hinglish: 'Branch ko batayiye ki byaj milakar kul raashi ₹15 lakh ya usse zyada hai. Poochhiye ki unhein kya chahiye: succession certificate, ya legal heir certificate ya sworn affidavit, aur surety chahiye ya nahi.'
+    hi: 'शाखा को बताइए कि ब्याज मिलाकर कुल राशि ₹15 लाख या उससे ज़्यादा है। पूछिए कि उन्हें क्या चाहिए: सक्सेशन सर्टिफिकेट, या कानूनी वारिस प्रमाण पत्र या शपथ पत्र, और ज़मानती चाहिए या नहीं।'
+- id: step.joint
+  kind: rule
+  outcome:
+  - amber.joint_nominee
+  order: 10
+  tags:
+  - RBI
+  - CHECK
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: para 285
+  text:
+    en: Tell the branch it is a joint account with a nominee but without a survivor clause. Ask whether the claim can be settled and what the bank needs, because a nominee's right in a joint account arises only after all holders have died.
+    hinglish: Branch ko batayiye ki yeh joint account hai, nominee hai par survivor clause nahi hai. Poochhiye ki claim settle ho sakta hai ya nahi aur bank ko kya chahiye, kyunki joint account mein nominee ka haq tabhi banta hai jab sabhi holders ki mrityu ho jaye.
+    hi: शाखा को बताइए कि यह संयुक्त खाता है, नॉमिनी है पर उत्तरजीविता खंड नहीं है। पूछिए कि क्लेम निपट सकता है या नहीं और बैंक को क्या चाहिए, क्योंकि संयुक्त खाते में नॉमिनी का हक़ तभी बनता है जब सभी खाताधारकों की मृत्यु हो जाए।
+- id: step.unsure
+  kind: rule
+  outcome:
+  - amber.unsure
+  order: 10
+  tags:
+  - RBI
+  - CHECK
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: para 277
+  text:
+    en: 'Ask the branch to check the account for you: is a nominee registered, and is it a joint account with a survivor clause? ''Nomination Registered'' is printed on the passbook, statement or FD receipt, but an older passbook may not show it.'
+    hinglish: 'Branch se account dekhne ko kahiye: kya nominee darj hai, aur kya yeh survivor clause wala joint account hai? ''Nomination Registered'' passbook, statement ya FD receipt par likha hota hai, par purani passbook mein na dikhe.'
+    hi: 'शाखा से खाता देखने को कहिए: क्या नॉमिनी दर्ज है, और क्या यह उत्तरजीविता खंड वाला संयुक्त खाता है? ''Nomination Registered'' पासबुक, स्टेटमेंट या FD रसीद पर लिखा होता है, पर पुरानी पासबुक में न दिखे।'
+- id: step.scope
+  kind: rule
+  outcome:
+  - handoff.out_of_scope
+  order: 10
+  tags:
+  - RBI
+  - CHECK
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: PRD 8.1 rule 1a
+  text:
+    en: Tell the branch your case in one sentence, for example a locker, a missing person, or a claimant abroad. Ask which documents and forms they need for it.
+    hinglish: Branch ko apna maamla ek line mein batayiye, jaise locker, laapata vyakti, ya videsh mein rehne wala claim karne wala. Poochhiye ki iske liye unhein kaun se documents aur forms chahiye.
+    hi: शाखा को अपना मामला एक पंक्ति में बताइए, जैसे लॉकर, लापता व्यक्ति, या विदेश में रहने वाला दावेदार। पूछिए कि इसके लिए उन्हें कौन से दस्तावेज़ और फ़ॉर्म चाहिए।
+- id: step.user
+  kind: rule
+  outcome:
+  - handoff.user_request
+  order: 10
+  tags:
+  - RBI
+  - CHECK
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: talk to a person
+  text:
+    en: Tell the branch you want to claim a deceased person's deposit and show this summary. Ask them to guide you on the documents and forms.
+    hinglish: Branch ko batayiye ki aap mrit vyakti ke deposit ka claim karna chahte hain aur yeh summary dikhaiye. Documents aur forms ke liye unse maargdarshan maangiye.
+    hi: शाखा को बताइए कि आप मृत व्यक्ति की जमा राशि का क्लेम करना चाहते हैं और यह सारांश दिखाइए। दस्तावेज़ों और फ़ॉर्म के लिए उनसे मार्गदर्शन माँगिए।
+- id: step.stuck
+  kind: rule
+  outcome:
+  - handoff.stuck
+  order: 10
+  tags:
+  - RBI
+  - CHECK
+  applies_when: always
+  provenance:
+  - src: src.rbi_rbc
+    loc: two failures
+  text:
+    en: Tell the branch you want to claim a deceased person's deposit and show this summary. Ask them to guide you on the documents and forms.
+    hinglish: Branch ko batayiye ki aap mrit vyakti ke deposit ka claim karna chahte hain aur yeh summary dikhaiye. Documents aur forms ke liye unse maargdarshan maangiye.
+    hi: शाखा को बताइए कि आप मृत व्यक्ति की जमा राशि का क्लेम करना चाहते हैं और यह सारांश दिखाइए। दस्तावेज़ों और फ़ॉर्म के लिए उनसे मार्गदर्शन माँगिए।

@@ -47,6 +47,7 @@ decisions:
   - {id: H_LARGE, if: {slot: amount_under_limit, eq: "no"}, atom: handoff.large}
 
 unsure_limit: 2
+failure_limit: 4  # not-understood replies in a row before the app suggests the branch: it asks the same question again first
 unsure_atom: amber.unsure
 user_handoff_atom: handoff.user_request
 stuck_atom: handoff.stuck

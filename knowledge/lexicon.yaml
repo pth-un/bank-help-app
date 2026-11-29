@@ -1,10 +1,10 @@
-yes_words: ["haan", "han", "ha", "yes", "ji", "ji haan", "theek hai", "sahi", "ho gaya", "next", "ok", "okay", "हाँ", "हां", "जी", "ठीक है", "सही", "हो गया", "yeah"]
-no_words: ["nahi", "nahin", "nhi", "no", "galat", "नहीं", "नही", "गलत"]
+yes_words: ["haan", "han", "ha", "haa", "haanji", "hanji", "yes", "yep", "yup", "yeah", "yea", "ya", "ji", "ji haan", "ji ha", "theek hai", "theek", "thik hai", "sahi", "sahi hai", "correct", "right", "bilkul", "sure", "of course", "ho gaya", "done", "next", "ok", "okay", "okk", "hmm", "हाँ", "हां", "हा", "जी", "जी हाँ", "जी हां", "ठीक है", "ठीक", "सही", "बिलकुल", "बिल्कुल", "हो गया", "ओके", "यस"]
+no_words: ["nahi", "nahee", "nahe", "nehi", "nahin", "nahin", "nhi", "nahii", "nai", "na", "naa", "no", "nope", "nah", "galat", "wrong", "mat", "नहीं", "नही", "ना", "गलत", "नो"]
 unsure_words: ["pata nahi", "pata nhi", "not sure", "dont know", "don't know", "maloom nahi", "पता नहीं", "पता नही", "मालूम नहीं"]
 
 nav_words:
-  next: ["next", "aage", "agla", "haan", "ha", "ji", "ho gaya", "आगे", "अगला", "हाँ", "हां", "हो गया", "ठीक है", "theek hai"]
-  repeat: ["repeat", "dobara", "phir se", "firse", "again", "दोबारा", "फिर से", "फिरसे"]
+  next: ["next", "aage", "agla", "haan", "ha", "han", "yes", "yeah", "yep", "ok", "okay", "sure", "done", "ji", "ho gaya", "आगे", "अगला", "हाँ", "हां", "हो गया", "ठीक है", "theek hai"]
+  repeat: ["repeat", "dobara", "phir se", "firse", "again", "once more", "ek baar aur", "dohrao", "दोबारा", "फिर से", "फिरसे", "दोहराओ"]
   back: ["back", "go back", "pichhla", "pichla", "peeche", "wapas", "पिछला", "पीछे", "वापस"]
   stop: ["stop", "band", "ruko", "bas", "बंद", "रुको", "बस"]
   help: ["madad", "help", "branch", "मदद", "शाखा"]
@@ -50,3 +50,15 @@ answers:
   survivorship:
     "no": ["survivorship nahi", "no survivorship", "survivor nahi", "no survivor clause", "survivor clause nahi"]
     "yes": ["either or survivor", "former or survivor", "survivorship hai", "survivor clause hai", "e or s"]
+
+# Asking to hear the question or answer again, in any language (checked before everything else, up to 7 words).
+repeat_words: ["repeat", "repeat karo", "repeat please", "please repeat", "say that again", "say again", "say it again", "once more", "one more time", "again please", "again", "dobara", "dobara bolo", "dobara boliye", "dobara batao", "dobara sunao", "dubara", "phir se", "phir se bolo", "phir se boliye", "fir se", "firse", "ek baar aur", "ek bar aur", "kya kaha", "kya bola", "kya boliye", "kya poocha", "kya pucha", "sawaal dobara", "question again", "repeat question", "hear again", "sunai nahi diya", "sunayi nahi diya", "samajh nahi aaya", "samajh nahi aya", "samjha nahi", "dohrao", "dohraiye", "दोबारा", "दोबारा बोलो", "दोबारा बोलिए", "फिर से", "फिर से बोलो", "फिर से बोलिए", "फिरसे", "एक बार और", "क्या कहा", "क्या बोला", "सुनाई नहीं दिया", "समझ नहीं आया", "दोहराओ", "दोहराइए", "रिपीट"]
+back_words: ["back", "go back", "wapas", "wapas jao", "wapas jaiye", "pichhla", "pichla", "peeche", "vapas", "वापस", "पिछला", "पीछे"]
+smalltalk:
+  hello: ["hi", "hello", "hey", "namaste", "namaskar", "good morning", "good evening", "नमस्ते", "नमस्कार", "हेलो"]
+  thanks: ["thanks", "thank you", "thankyou", "shukriya", "dhanyavaad", "dhanyawad", "dhanyvaad", "शुक्रिया", "धन्यवाद"]
+# Extra spellings people use for the entry words (the router also forgives one-letter slips in longer words).
+typos:
+  heir: ["legel heir", "lagal heir", "legal hair", "legal air", "kanuni vaaris", "kanooni vaaris", "waaris", "varis"]
+  joint: ["jointt", "joint acount", "jaint"]
+  nominee: ["nomini", "nominy", "nominie", "nomnee", "nomine", "nomnie", "nominne"]
