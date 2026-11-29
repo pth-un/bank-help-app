@@ -121,7 +121,7 @@ function docRow(d) {
     h("input", { type: "checkbox", "aria-label": d.name }),
     h("div", {}, h("div", { class: "name" }, d.name), enLine(d.name_en),
       d.detail ? h("div", { class: "detail" }, d.detail) : null,
-      d.reason ? h("div", { class: "why" }, d.reason) : null, enLine(d.reason_en), tagChips(d.tags)));
+      d.reason ? h("div", { class: "why" }, d.reason) : null, enLine(d.reason_en)));
 }
 
 function sourcesBlock(list, footer) {
@@ -136,18 +136,22 @@ function ruleLine(s) {
   return h("div", { class: "rules" }, h("div", {}, s.text), enLine(s.text_en), tagChips(s.tags));
 }
 
+/* A button that opens extra detail. Closed by default, so the first view is only what to bring. */
+function viewMore(title, ...body) {
+  return h("details", { class: "view" }, h("summary", {}, title), body);
+}
+
 function resultCard(env) {
   const r = env.result;
+  const hasRules = r.timeline.length || r.statements.length;
   return h("div", {},
     h("div", { class: "card-h" }, `${ui("what_to_bring")}: ${ui("n_items", { n: r.required_count })}`),
     h("div", { class: "docs" }, r.documents.map(docRow)),
-    r.also_ask ? h("div", { class: "also" }, h("div", {}, r.also_ask.text), enLine(r.also_ask.text_en), tagChips(r.also_ask.tags)) : null,
-    r.timeline.length ? h("div", { class: "card-h" }, ui("summary_must_give")) : null,
-    r.timeline.map(ruleLine),
-    r.statements.length ? h("div", { class: "card-h" }, ui("rules_heading")) : null,
-    r.statements.map(ruleLine),
+    r.also_ask ? h("div", { class: "also" }, h("div", {}, r.also_ask.text), enLine(r.also_ask.text_en)) : null,
     r.forms.length ? h("p", { class: "banner" }, `${ui("forms_title")}: ` + r.forms.map((f) => [f.annex].concat(f.also || []).join(" = ")).join("; ")) : null,
-    sourcesBlock(r.sources, env.footer),
+    hasRules ? viewMore(ui("view_rules"),
+      r.timeline.map(ruleLine), r.statements.length ? h("div", { class: "card-h" }, ui("rules_heading")) : null, r.statements.map(ruleLine)) : null,
+    viewMore(ui("view_sources"), sourcesBlock(r.sources, env.footer)),
     visitBlock());
 }
 
@@ -228,8 +232,15 @@ function renderEnv(env) {
 function chip(text, fn, kind) {
   return h("button", { class: "qr " + (kind || ""), type: "button", onclick: () => fn(text) }, text);
 }
-function setChips(list) {
-  $("chips").replaceChildren(...list);
+/* A few main buttons, and the rest behind one "More" button, so the screen stays calm. */
+function setChips(list, more) {
+  const row = $("chips");
+  row.replaceChildren(...list);
+  if (more && more.length) {
+    const toggle = h("button", { class: "qr quiet more", type: "button", "aria-expanded": "false",
+      onclick: () => { toggle.remove(); row.append(...more); } }, ui("more"));
+    row.append(toggle);
+  }
   const chat = $("chat");
   requestAnimationFrame(() => { if (!S.tallLast) chat.scrollTop = chat.scrollHeight; });
 }
@@ -241,10 +252,67 @@ const choose = (payload) => (text) => {
 };
 
 function situationChips() {
-  const c = S.cfg.situations.map((s) => chip(label(s.value), choose({ tap: { slot: "entry", value: s.value } })));
-  c.push(chip(ui("form_code_btn"), askFormCode, "quiet"));
+  return [S.cfg.situations.map((x) => chip(label(x.value), choose({ tap: { slot: "entry", value: x.value } })))
+    .concat([chip(ui("photo_btn"), askPhoto, "quiet"), chip(ui("form_code_btn"), askFormCode, "quiet")]), []];
+}
+
+/* ---- photo of a blank form: warning first, then read on the phone with Tesseract.js. Nothing is uploaded or stored. */
+function askPhoto() {
+  addUser(ui("photo_btn"));
+  const w = ui("photo_warning");
+  addAssistant([h("p", { class: "say" }, w), enLine(msg_en("photo_warning")), hindiNote()], w);
+  setChips([chip(label("yes"), () => { addUser(label("yes")); $("photo").value = ""; $("photo").click(); }, "primary"),
+    chip(ui("back"), () => setChips(...situationChips()), "quiet")]);
+  if (S.voiceMode) speak(w).then(afterSpeak);
+}
+
+let tessLoading = null;
+function loadTesseract() {
+  if (window.Tesseract) return Promise.resolve();
+  tessLoading = tessLoading || new Promise((ok, bad) => {
+    const s = document.createElement("script");
+    s.src = "/static/vendor/tesseract/tesseract.min.js"; s.onload = ok; s.onerror = bad;
+    document.head.append(s);
+  });
+  return tessLoading;
+}
+
+async function shrink(file) {
+  const bmp = await createImageBitmap(file);
+  const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  bmp.close && bmp.close();
   return c;
 }
+
+async function readPhoto(file) {
+  if (!file) return;
+  if (!/^image\/(jpeg|png)$/.test(file.type) || file.size > 8 * 1024 * 1024) {
+    addAssistant([h("p", { class: "say" }, msg("photo_big"))]); setChips(...situationChips()); return;
+  }
+  const note = addAssistant([h("p", { class: "say" }, ui("photo_reading"))]);
+  setChips([]);
+  let worker = null, text = "", conf = 0;
+  try {
+    const canvas = await shrink(file);
+    await loadTesseract();
+    const run = (async () => {
+      worker = await Tesseract.createWorker(["eng", "hin"], 1, {
+        workerPath: "/static/vendor/tesseract/worker.min.js", corePath: "/static/vendor/tesseract/",
+        langPath: "/tessdata", gzip: false, workerBlobURL: false });
+      const r = await worker.recognize(canvas);
+      return r.data;
+    })();
+    const data = await Promise.race([run, new Promise((_, no) => setTimeout(() => no(new Error("slow")), 20000))]);
+    text = data.text || ""; conf = data.confidence || 0;
+  } catch (e) { text = ""; conf = 0; }   // too slow or failed: the server answers "please send a clearer photo"
+  if (worker) { try { await worker.terminate(); } catch (e) { /* already gone */ } }
+  note.remove();
+  send({ action: "photo", text, confidence: conf });   // only the text is sent; the photo never leaves the phone
+}
+$("photo").addEventListener("change", (e) => readPhoto(e.target.files[0]));
 
 function askFormCode() {
   S.awaitForm = true;
@@ -267,41 +335,47 @@ function getReady(env, formId) {
     h("ul", { class: "sources" }, r.documents.map((d) => h("li", {}, `${d.name}: ${d.reason}`))),
     h("p", { class: "banner" }, r.ready_note)], `${ui("get_ready_title")}. ${r.documents.map((d) => d.name).join(". ")}. ${r.ready_note}`);
   setChips([chip(ui("have_these"), choose({ action: "walk_start:" + formId }), "primary"),
-    chip(ui("repeat"), () => getReady(env, formId)), chip(ui("back"), () => setChips(chipsFor(env)), "quiet")]);
+    chip(ui("repeat"), () => getReady(env, formId)), chip(ui("back"), () => setChips(...chipsFor(env)), "quiet")]);
 }
 
+/* Returns [main buttons, buttons behind "More"]. */
 function chipsFor(env) {
+  const restart = chip(ui("restart"), startChat, "quiet");
   if (env.form_confirm) {
-    return [chip(label("yes"), choose({ action: "form_confirm" }), "primary"), chip(ui("walk_another"), () => { setChips(formPickChips()); }, "quiet")];
+    return [[chip(label("yes"), choose({ action: "form_confirm" }), "primary")], [chip(ui("walk_another"), () => setChips(formPickChips()), "quiet"), restart]];
   }
-  if (env.pick_forms) return formPickChips().concat([chip(ui("talk_person"), choose({ action: "handoff" }), "quiet")]);
+  if (env.pick_forms) return [formPickChips(), [chip(ui("photo_btn"), askPhoto, "quiet"), chip(ui("talk_person"), choose({ action: "handoff" }), "quiet")]];
   if (env.phase === "WALKTHROUGH" && env.walk) {
-    return [chip(label("yes"), choose({ action: "walk_next" }), "primary"), chip(ui("repeat"), choose({ action: "walk_repeat" })),
-      chip(ui("back"), choose({ action: "walk_back" })),
-      chip(ui("stop"), choose({ action: "walk_stop" }), "quiet")];
+    return [[chip(label("yes"), choose({ action: "walk_next" }), "primary"), chip(ui("repeat"), choose({ action: "walk_repeat" }))],
+      [chip(ui("back"), choose({ action: "walk_back" })), chip(ui("stop"), choose({ action: "walk_stop" }), "quiet")]];
   }
   if (env.ask) {
-    const c = env.ask.options.map((o) => chip(o.label, choose({ tap: { slot: env.ask.slot, value: o.value } }), ["yes", "SBI"].includes(o.value) ? "primary" : ""));
-    c.push(chip(ui("hear_question"), () => speak(env.ask.question, true).then(afterSpeak), "quiet"));
-    c.push(chip(ui("back"), choose({ action: "back" }), "quiet"), chip(ui("restart"), startChat, "quiet"));
-    return c;
+    const main = env.ask.options.map((o) => chip(o.label, choose({ tap: { slot: env.ask.slot, value: o.value } }), ["yes", "SBI"].includes(o.value) ? "primary" : ""));
+    main.push(chip(ui("hear_question"), () => speak(env.ask.question, true).then(afterSpeak), "quiet"));
+    return [main, [chip(ui("back"), choose({ action: "back" }), "quiet"), restart]];
   }
   if (env.phase === "RESULT" && env.reading) {
-    return [chip(ui("list_next"), choose({ action: "read_next" }), "primary"), chip(ui("repeat"), choose({ action: "read_repeat" })),
-      chip(ui("back"), choose({ action: "read_back" })), chip(ui("stop"), choose({ action: "read_stop" }), "quiet")];
+    return [[chip(ui("list_next"), choose({ action: "read_next" }), "primary"), chip(ui("repeat"), choose({ action: "read_repeat" }))],
+      [chip(ui("back"), choose({ action: "read_back" })), chip(ui("stop"), choose({ action: "read_stop" }), "quiet")]];
   }
   if (env.phase === "RESULT") {
-    const c = [];
-    if (env.offer) c.push(chip(ui("hear_list_yes"), choose({ action: "read_start" }), "primary"), chip(ui("no_thanks"), choose({ action: "offer_no" })));
-    if (env.can_walk) {
-      env.result.forms.forEach((f, i) => c.push(chip(env.result.forms.length > 1 ? `${ui("walk_form")}: ${f.annex}` : ui("walk_form"),
-        () => { addUser(ui("walk_form")); getReady(env, f.id); }, i === 0 && !env.offer ? "primary" : "")));
-    }
-    c.push(chip(ui("print"), showSummary), chip(ui("talk_person"), choose({ action: "handoff" })), chip(ui("restart"), startChat, "quiet"));
-    return c;
+    const main = [chip(ui("hear_all"), choose({ action: "read_start" }), "primary")];
+    if (env.can_walk) main.push(chip(ui("walk_form"), () => explainForm(env)));
+    main.push(chip(ui("print"), showSummary));
+    return [main, [chip(ui("talk_person"), choose({ action: "handoff" }), "quiet"), restart]];
   }
-  if (env.phase === "HANDOFF") return [chip(ui("print"), showSummary, "primary"), chip(ui("restart"), startChat, "quiet")];
-  return [chip(ui("restart"), startChat, "quiet")];
+  if (env.phase === "HANDOFF") return [[chip(ui("print"), showSummary, "primary")], [restart]];
+  return [[restart], []];
+}
+
+/* One form: go straight to "get ready". Several (a legal-heir claim): pick which one first. */
+function explainForm(env) {
+  addUser(ui("walk_form"));
+  const forms = env.result.forms;
+  if (forms.length === 1) return getReady(env, forms[0].id);
+  addAssistant([h("p", { class: "say" }, ui("pick_form"))]);
+  setChips(forms.map((f) => chip(`${f.annex}: ${f.title.split(": ").slice(1).join(": ")}`, () => { addUser(f.annex); getReady(env, f.id); }))
+    .concat([chip(ui("back"), () => setChips(...chipsFor(env)), "quiet")]));
 }
 
 /* ------------------------------------------------------------------ sending */
@@ -319,7 +393,7 @@ async function send(payload) {
     paintProgress(env);
     stopTyping(typing);
     renderEnv(env);
-    setChips(chipsFor(env));
+    setChips(...chipsFor(env));
   } catch (e) {
     stopTyping(typing);
     addAssistant([h("p", { class: "say" }, msg("trouble"))]);
@@ -683,39 +757,66 @@ function big(title, sub, cls, onclick, lang) {
   return h("button", { class: "big " + (cls || ""), type: "button", onclick, lang: lang || null }, title, sub ? h("small", {}, sub) : null);
 }
 
-function showGate(kind) {
+function showGate() {
   const g = $("gate");
   g.hidden = false;
-  if (kind === "language") {
-    const pick = (code) => () => { S.lang = code; localStorage.setItem("lang", code); applyStrings(); S.modeChosen ? (g.hidden = true, startChat()) : showGate("mode"); };
-    g.replaceChildren(h("h1", {}, "Choose your language", h("br"), "भाषा चुनिए"),
-      big("हिन्दी", "", "", pick("hi"), "hi"), big("English", "", "", pick("en"), "en"), big("Hinglish", "Hindi in English letters", "", pick("hinglish"), "en"));
-  } else {
-    const pick = (on) => () => {
-      S.voiceMode = on; S.modeChosen = true;
-      localStorage.setItem("voiceMode", on ? "on" : "off"); localStorage.setItem("modeChosen", "1");
-      g.hidden = true; paintHeader(); startChat();
-    };
-    g.replaceChildren(h("h1", {}, ui("mode_title")), big(ui("mode_voice"), ui("mode_voice_sub"), "primary", pick(true)),
-      big(ui("mode_type"), ui("mode_type_sub"), "", pick(false)), h("p", {}, ui("mode_hint")));
-  }
+  const pick = (code) => () => { S.lang = code; localStorage.setItem("lang", code); S.modeChosen = true; localStorage.setItem("modeChosen", "1"); applyStrings(); g.hidden = true; startChat(); };
+  g.replaceChildren(h("h1", {}, "Choose your language", h("br"), "भाषा चुनिए"),
+    big("हिन्दी", "", "", pick("hi"), "hi"), big("English", "", "", pick("en"), "en"), big("Hinglish", "Hindi in English letters", "", pick("hinglish"), "en"));
 }
 
 /* ------------------------------------------------------------------ start */
 
-function startChat() {
+function resetState() {
   stopSpeaking(); stopListening(true);
   S.session = null; S.env = null; S.busy = false; S.warned = {}; S.micBroken = false; S.noSpeech = 0; S.idleHint = ""; S.entry = null; S.bank = null; S.awaitForm = false; S.ready = null;
   paintProgress(null);
-  $("chat").replaceChildren();
+  $("chat").replaceChildren(); setChips([]);
+}
+
+/* The home screen: one idea per screen. Basic steps and one big Speak button; everything else is behind a button. */
+function startChat() {
+  resetState();
+  $("app").classList.add("home");
+  const home = $("home");
+  const choices = h("div", { class: "home-choices", hidden: true },
+    S.cfg.situations.map((x) => h("button", { class: "home-btn", type: "button", onclick: () => { enterChat(false); choose({ tap: { slot: "entry", value: x.value } })(label(x.value)); } }, label(x.value)))
+      .concat([h("button", { class: "home-btn alt", type: "button", onclick: () => { enterChat(false); askFormCode(); } }, ui("form_code_btn")),
+        h("button", { class: "home-btn alt", type: "button", onclick: () => { enterChat(false); askPhoto(); } }, ui("photo_btn"))]));
+  const about = h("div", { class: "home-about", hidden: true },
+    h("p", {}, ui("home_what")), h("p", {}, ui("home_not")), h("p", {}, ui("home_forms")), h("p", {}, ui("voice_privacy")),
+    S.lang !== "en" ? h("p", {}, ui("hindi_note")) : null, h("p", {}, ui("verified_footer")),
+    h("button", { class: "home-btn", type: "button", onclick: () => { enterChat(true); $("typed").focus(); } }, ui("home_type")));
+  const moreBtn = h("button", { class: "home-link", type: "button", "aria-expanded": "false", onclick: () => {
+    about.hidden = !about.hidden; moreBtn.textContent = about.hidden ? ui("home_show_more") : ui("home_show_less"); moreBtn.setAttribute("aria-expanded", String(!about.hidden));
+  } }, ui("home_show_more"));
+  home.replaceChildren(
+    h("h1", {}, ui("tagline")),
+    h("ol", { class: "home-steps" }, h("li", {}, ui("home_step1")), h("li", {}, ui("home_step2")), h("li", {}, ui("home_step3"))),
+    h("button", { class: "home-btn primary", type: "button", onclick: speakStart, html: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>${ui("home_speak")}</span>` }),
+    h("button", { class: "home-btn", type: "button", onclick: () => { choices.hidden = !choices.hidden; } }, ui("home_choose")),
+    choices, moreBtn, about);
+  paintDock();
+}
+
+/* Leave the home screen for the conversation. With a greeting, the three situations appear as buttons. */
+function enterChat(greeting) {
+  resetState();
+  $("app").classList.remove("home");
+  if (!greeting) return null;
   const greet = msg("greeting");
   addAssistant([h("p", { class: "say" }, greet)], greet);
-  const chips = situationChips();
-  const activated = !navigator.userActivation || navigator.userActivation.hasBeenActive;
-  if (S.voiceMode && activated) speak(greet).then(afterSpeak);
-  else if (S.voiceMode) chips.unshift(chip(ui("mic_label"), () => { speak(greet).then(afterSpeak); }, "primary")); // browsers need a tap before they may speak
-  setChips(chips);
-  paintDock();
+  setChips(...situationChips());
+  return greet;
+}
+
+/* "Speak": turn voice on, say hello, then listen. Starts from a tap, so the browser allows sound and the microphone. */
+function speakStart() {
+  S.voiceMode = true; S.modeChosen = true;
+  localStorage.setItem("voiceMode", "on"); localStorage.setItem("modeChosen", "1");
+  paintHeader();
+  const greet = enterChat(true);
+  speak(greet).then((ok) => { if (ok) afterSpeak(true); else startListening(); });
 }
 
 /* ------------------------------------------------------------------ print summary */
@@ -771,8 +872,7 @@ async function showSummary() {
       p.onchange = () => { S.micDenied = p.state === "denied"; if (!S.micDenied) { S.micBroken = false; S.warned = {}; } };
     }).catch(() => {});
   }
-  if (!["hi", "en", "hinglish"].includes(S.lang)) { S.lang = "hi"; showGate("language"); applyStrings(); return; }
+  if (!["hi", "en", "hinglish"].includes(S.lang)) { S.lang = "hi"; showGate(); applyStrings(); return; }
   applyStrings();
-  if (!S.modeChosen) { showGate("mode"); return; }
   startChat();
 })();

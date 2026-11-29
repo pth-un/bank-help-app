@@ -8,7 +8,7 @@ from pydantic import BaseModel
 from .agent import Agent
 from .commands import parse_nav, parse_yes_no, smalltalk, wants_back, wants_handoff, wants_repeat, wants_restart, wants_walk
 from .understand import LIMIT_RUPEES
-from .forms import match_form
+from .forms import match_form, recognise
 from .understand import match_answer_phrase, match_option, out_of_scope, parse_amount, understand
 import re
 from datetime import datetime, timezone
@@ -55,6 +55,7 @@ class TurnIn(BaseModel):
     text: str | None = None
     tap: dict | None = None
     action: str | None = None
+    confidence: float | None = None  # OCR confidence of a photo, 0 to 100
 
 
 class TurnController:
@@ -70,6 +71,8 @@ class TurnController:
         lang = req.lang if req.lang in LANGS else "hinglish"
         state = self.store.get(req.session) or self.store.create(lang)
         state.lang = lang
+        if req.action == "photo":
+            return self._photo(state, (req.text or "")[:6000], req.confidence)
         if req.action == "form_code":
             return self._form_code(state, (req.text or "").strip()[:80])
         if req.action:
@@ -215,6 +218,20 @@ class TurnController:
             return self._envelope(state, kb.s("form_not_covered", lang, "msg"), mode="system", status="amber")
         self.log.write("form", sid=state.id, lang=lang, form_code="unrecognised")
         return self._envelope(state, kb.s("form_unknown", lang, "msg"), mode="system", status="amber", pick_forms=True)
+
+    def _photo(self, state: SessionState, text: str, confidence: float | None) -> dict:
+        """The photo was read on the phone. Only its text arrives here, is matched, and is never stored or logged."""
+        kb, lang = self.kb, state.lang
+        r = recognise(kb, text, confidence)
+        self.log.write("form", sid=state.id, lang=lang, photo_outcome=r["outcome"], form_code=r.get("form"))
+        state.awaiting_form = False
+        if r["outcome"] == "matched":
+            state.pending_form = r["form"]
+            title = kb.form(r["form"]).t("title", lang)
+            return self._envelope(state, kb.s("form_found", lang, "msg", title=title), mode="system", form_confirm=r["form"])
+        state.pending_form = None
+        key = {"filled": "photo_filled", "unclear": "photo_unclear", "old_sbi": "form_old_sbi", "not_covered": "form_not_covered"}.get(r["outcome"], "form_unknown")
+        return self._envelope(state, kb.s(key, lang, "msg"), mode="system", status="amber", pick_forms=key != "form_not_covered")
 
     def _start_walk(self, state: SessionState, form_id: str | None, standalone: bool) -> dict:
         from .tools import TOOLS

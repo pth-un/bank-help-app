@@ -6,6 +6,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY bank_saathi ./bank_saathi
 COPY knowledge ./knowledge
 COPY static ./static
+COPY tessdata ./tessdata
 COPY scripts ./scripts
 # Validate and compile the knowledge base at build time. A lint failure stops the build.
 RUN python scripts/compile_kb.py

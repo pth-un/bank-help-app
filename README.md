@@ -159,7 +159,7 @@ On the first visit you pick a language once, then "Talk to me" or "Type or tap" 
 
 ## Known limits
 
-- **Photo recognition of a blank form is not built.** It needs Tesseract.js and its `eng` and `hin` data bundled in the repo (a download). Forms are opened by code or by picking one.
+- **Photo recognition of a blank form** runs on the phone with Tesseract.js (`static/vendor/tesseract/`, about 13 MB) and the `eng` and `hin` "fast" models (`tessdata/`, about 5 MB), all served locally. Only the extracted text reaches the server, which matches the annex code or title; the photo and the text are never stored. It identifies the form only: it does not make highlight boxes.
 - **No page images or highlight boxes.** The `forms/` page images and `Bank_Saathi_Context.md` were not available, so every walkthrough shows the field label and explanation only. Boxes for F1 and F2 need the images and a hand-placed `x, y, w, h` per field.
 - F1 and F2 field text was written from SBI's published Annex I-A and I-B, and F3 to F5 from PRD section 13.5. Check them against the RBI annex images.
 - Hindi and Hinglish wording has had no native review. The app says so under every Hindi or Hinglish answer.

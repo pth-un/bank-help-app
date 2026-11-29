@@ -51,7 +51,7 @@ class EventLog:
                 for term in rec.get("topic_terms", ["other"]):
                     item = seen.setdefault(term, {"term": term, "kind": "topic", "count": 0, "first_seen": rec["ts"]})
                     item["count"] += 1
-            elif ev == "form" and rec.get("form_code") == "unrecognised":
+            elif ev == "form" and (rec.get("form_code") == "unrecognised" or rec.get("photo_outcome") in ("unrecognised", "unclear", "filled")):
                 item = seen.setdefault("photo:unrecognised", {"term": "photo:unrecognised", "kind": "photo", "count": 0, "first_seen": rec["ts"]})
                 item["count"] += 1
         for term, item in seen.items():

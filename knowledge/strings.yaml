@@ -35,6 +35,20 @@ ui:
   voice_privacy: {en: "Your voice may be turned into text by your browser's speech service. This app does not save your voice.", hinglish: "Aapki awaaz browser ki speech service se shabd mein badli ja sakti hai. Yeh app awaaz save nahi karta.", hi: "आपकी आवाज़ ब्राउज़र की स्पीच सर्विस से शब्द में बदली जा सकती है। यह ऐप आवाज़ सेव नहीं करता।"}
   verified_footer: {en: "Rules checked against the RBI Directions on 29 Nov 2026. Confirm at your branch.", hinglish: "Niyam RBI Directions se 29 Nov 2026 ko jaanche gaye. Branch se confirm karein.", hi: "नियम RBI निर्देशों से 29 नवंबर 2026 को जाँचे गए। शाखा से पक्का करें।"}
   draft_notice: {en: "Hindi and Hinglish wording has not had a native-speaker review yet. English is the reference.", hinglish: "Hindi aur Hinglish wording ka abhi native review nahi hua hai. English reference hai.", hi: "हिंदी और हिंग्लिश शब्दों की अभी किसी मूल वक्ता ने समीक्षा नहीं की है। अंग्रेज़ी ही आधार है।"}
+  view_rules: {en: "See what the bank must give you, and the rules", hinglish: "Dekhiye bank ko kya dena hai, aur niyam", hi: "देखिए बैंक को क्या देना है, और नियम"}
+  view_sources: {en: "See where this comes from", hinglish: "Dekhiye yeh jaankari kahan se hai", hi: "देखिए यह जानकारी कहाँ से है"}
+  more: {en: "More", hinglish: "Aur", hi: "और"}
+  home_step1: {en: "Tell us what you need help with.", hinglish: "Batayiye aapko kis cheez mein madad chahiye.", hi: "बताइए आपको किस चीज़ में मदद चाहिए।"}
+  home_step2: {en: "Answer a few Yes or No questions.", hinglish: "Kuch haan ya nahin wale sawaalon ka jawab dijiye.", hi: "कुछ हाँ या नहीं वाले सवालों का जवाब दीजिए।"}
+  home_step3: {en: "Get your list of papers to take to the bank.", hinglish: "Bank le jaane wale kaagaz ki list paaiye.", hi: "बैंक ले जाने वाले कागज़ों की सूची पाइए।"}
+  home_speak: {en: "Speak", hinglish: "Boliye", hi: "बोलिए"}
+  home_choose: {en: "Choose from a list", hinglish: "List se chuniye", hi: "सूची से चुनिए"}
+  home_show_more: {en: "Show more", hinglish: "Aur dekhiye", hi: "और देखिए"}
+  home_show_less: {en: "Show less", hinglish: "Kam dekhiye", hi: "कम देखिए"}
+  home_type: {en: "Type instead", hinglish: "Likhkar batayiye", hi: "लिखकर बताइए"}
+  home_what: {en: "What this app does: it tells you which papers to take to the bank, and which form to fill, after a family member has died. It covers a claim as a nominee, as the survivor of a joint account, and as a legal heir when there is no nominee.", hinglish: "Yeh app kya karta hai: parivaar ke kisi sadasya ki mrityu ke baad bank mein kaun se kaagaz le jaane hain aur kaun sa form bharna hai, yeh batata hai. Yeh nominee, joint account ke survivor, aur nominee na hone par legal heir ke claim ko cover karta hai.", hi: "यह ऐप क्या करता है: परिवार के किसी सदस्य की मृत्यु के बाद बैंक में कौन से कागज़ ले जाने हैं और कौन सा फ़ॉर्म भरना है, यह बताता है। यह नॉमिनी, संयुक्त खाते के उत्तरजीवी, और नॉमिनी न होने पर कानूनी वारिस के क्लेम को कवर करता है।"}
+  home_not: {en: "What it does not do: it cannot see your account or your money. Never share your PIN, OTP or password here.", hinglish: "Yeh kya nahi karta: yeh aapka account ya paisa nahi dekh sakta. Yahan apna PIN, OTP ya password kabhi na batayein.", hi: "यह क्या नहीं करता: यह आपका खाता या पैसा नहीं देख सकता। यहाँ अपना पिन, ओटीपी या पासवर्ड कभी न बताएँ।"}
+  home_forms: {en: "Forms: you can open a form by its code (like V or I-A), or take a photo of a blank form. The photo is read on your phone and is not uploaded.", hinglish: "Forms: aap form code (jaise V ya I-A) se form khol sakte hain, ya khali form ki photo le sakte hain. Photo aapke phone par padhi jaati hai, upload nahi hoti.", hi: "फ़ॉर्म: आप फ़ॉर्म कोड (जैसे V या I-A) से फ़ॉर्म खोल सकते हैं, या खाली फ़ॉर्म की फ़ोटो ले सकते हैं। फ़ोटो आपके फ़ोन पर पढ़ी जाती है, अपलोड नहीं होती।"}
   step1: {en: "Tell us", hinglish: "Batayiye", hi: "बताइए"}
   step2: {en: "Questions", hinglish: "Sawaal", hi: "सवाल"}
   step3: {en: "Documents and form", hinglish: "Documents aur form", hi: "दस्तावेज़ और फ़ॉर्म"}
@@ -48,6 +62,10 @@ ui:
   get_ready_title: {en: "Get ready: documents to bring", hinglish: "Taiyaari: laane wale documents", hi: "तैयारी: लाने वाले दस्तावेज़"}
   get_ready_note: {en: "The form is filled by hand at the branch. Nothing is typed here.", hinglish: "Form branch mein haath se bharna hai. Yahan kuch type nahi hota.", hi: "फ़ॉर्म शाखा में हाथ से भरना है। यहाँ कुछ टाइप नहीं होता।"}
   have_these: {en: "Yes, I have these", hinglish: "Haan, mere paas hain", hi: "हाँ, मेरे पास हैं"}
+  photo_btn: {en: "Select a photo of a blank form", hinglish: "Khali form ki photo chuniye", hi: "खाली फ़ॉर्म की फ़ोटो चुनिए"}
+  photo_warning: {en: "Select only a photo of a blank form. Do not select a form with your details filled in. Do not select a photo of your Aadhaar, PAN, passbook or any ID.", hinglish: "Sirf khali form ki photo chuniye. Jis form mein aapki details bhari hain, woh mat chuniye. Apne Aadhaar, PAN, passbook ya kisi ID ki photo mat chuniye.", hi: "सिर्फ़ खाली फ़ॉर्म की फ़ोटो चुनिए। जिस फ़ॉर्म में आपकी जानकारी भरी है, वह मत चुनिए। अपने आधार, PAN, पासबुक या किसी ID की फ़ोटो मत चुनिए।"}
+  photo_reading: {en: "Reading the photo on your phone. Nothing is uploaded.", hinglish: "Aapke phone par photo padh raha hoon. Kuch upload nahi hota.", hi: "आपके फ़ोन पर फ़ोटो पढ़ रहा हूँ। कुछ अपलोड नहीं होता।"}
+  photo_big: {en: "The photo is too big or not a JPG or PNG. Please choose a smaller JPG or PNG photo.", hinglish: "Photo bahut badi hai ya JPG/PNG nahi hai. Chhoti JPG ya PNG photo chuniye.", hi: "फ़ोटो बहुत बड़ी है या JPG/PNG नहीं है। छोटी JPG या PNG फ़ोटो चुनिए।"}
   form_code_btn: {en: "I have a form code", hinglish: "Mere paas form code hai", hi: "मेरे पास फ़ॉर्म कोड है"}
   form_code_prompt: {en: "Type or say the form code, for example V or I-A.", hinglish: "Form code likhiye ya boliye, jaise V ya I-A.", hi: "फ़ॉर्म कोड लिखिए या बोलिए, जैसे V या I-A।"}
   pick_form: {en: "Or pick a form", hinglish: "Ya form chuniye", hi: "या फ़ॉर्म चुनिए"}
@@ -172,6 +190,8 @@ msg:
   result_hint: {en: "Please use the buttons below: hear the list, see a form, or print the summary.", hinglish: "Kripya neeche ke buttons use kijiye: list suniye, form dekhiye, ya summary print kijiye.", hi: "कृपया नीचे के बटन इस्तेमाल कीजिए: सूची सुनिए, फ़ॉर्म देखिए, या सारांश प्रिंट कीजिए।"}
   hello: {en: "Namaste.", hinglish: "Namaste.", hi: "नमस्ते।"}
   thanks: {en: "You're welcome.", hinglish: "Koi baat nahin.", hi: "कोई बात नहीं।"}
+  photo_filled: {en: "This form looks filled in. Please send a photo of a blank form.", hinglish: "Yeh form bhara hua lag raha hai. Kripya khali form ki photo dijiye.", hi: "यह फ़ॉर्म भरा हुआ लग रहा है। कृपया खाली फ़ॉर्म की फ़ोटो दीजिए।"}
+  photo_unclear: {en: "I could not read the photo well. Please take a clearer photo of the blank form, or say the form code.", hinglish: "Photo padhne mein dikkat hai. Saaf photo lijiye, ya form code boliye.", hi: "फ़ोटो पढ़ने में दिक्कत है। साफ़ फ़ोटो लीजिए, या फ़ॉर्म कोड बोलिए।"}
 tags:
   FORM: {en: "On the form", hinglish: "Form mein likha hai", hi: "फ़ॉर्म में लिखा है"}
   SBI: {en: "SBI guidance", hinglish: "SBI ki guidance", hi: "SBI के दिशानिर्देश"}

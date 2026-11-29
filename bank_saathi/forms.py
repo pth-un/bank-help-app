@@ -54,3 +54,27 @@ def match_form(kb: KB, text: str) -> dict | None:
         if code in allowed:
             return {"form": form}
     return None
+
+
+CODE_IN_TEXT = re.compile(r"\b(?:annexure|annex)\s*(viii|vii|vi|v|ix|i\s*[a-e]|1|2)\b")
+LETTER_ONLY = re.compile(r"\b(?:annexure|annex)\s*[a-e]\b")
+FILLED = re.compile(r"\b\d{10}\b|\b\d{8,}\b|[\w.]+@[\w.]+\.\w{2,}")
+
+
+def recognise(kb: KB, text: str, confidence: float | None = None) -> dict:
+    """Read the OCR text of a photo (never stored). -> {"outcome": matched|unrecognised|filled|unclear|old_sbi|not_covered, "form"?}"""
+    t = norm(text or "")
+    if len(t) < 20 or (confidence is not None and confidence < 35):
+        return {"outcome": "unclear"}
+    if len(FILLED.findall(text or "")) >= 2:
+        return {"outcome": "filled"}
+    m = match_form(kb, t)  # titles and the not-covered / old SBI forms
+    if m:
+        if m.get("form"):
+            return {"outcome": "matched", "form": m["form"]}
+        return {"outcome": "old_sbi" if m.get("old_sbi") else "not_covered"}
+    for hit in CODE_IN_TEXT.finditer(t):
+        found = match_form(kb, "annex " + hit.group(1))
+        if found and found.get("form"):
+            return {"outcome": "matched", "form": found["form"]}
+    return {"outcome": "unrecognised"}

@@ -628,3 +628,45 @@ def test_the_not_understood_line_has_an_english_twin_in_hindi(client):
     taps(client, sid, [("entry", "nominee"), ("bank", "SBI")], "hi")
     env = turn(client, sid, "hi", text="xyz abc")
     assert env["say_en"].startswith("Sorry, I didn't catch that.") and env["ask"]["question_en"]
+
+
+# ---------------------------------------------------------------- photo of a blank form (text read on the phone)
+
+BLANK = "ANNEX {code}  FORMAT OF CLAIM  To the Branch Manager Bank Branch Name of the deceased depositor Date of death Place of death"
+
+
+@pytest.mark.parametrize("code,form", [("V", "F1"), ("I-A", "F1"), ("VI", "F2"), ("VII", "F3"), ("I-D", "F4"), ("IX", "F5"), ("1", "F1")])
+def test_a_blank_form_photo_text_matches_its_annex(client, code, form):
+    sid = start(client)
+    env = turn(client, sid, action="photo", text=BLANK.format(code=code), confidence=80)
+    assert env["form_confirm"]["id"] == form
+    assert turn(client, sid, text="haan")["walk"]["form"] == form
+
+
+def test_photo_titles_and_special_cases(client):
+    sid = start(client)
+    env = turn(client, sid, action="photo", text="ICICI BANK LETTER OF DISCLAIMER we the undersigned legal heirs of the deceased customer", confidence=70)
+    assert env["form_confirm"]["id"] == "F4"
+    env = turn(client, sid, action="photo", text="Application Form for Settlement of Claim of Deceased Constituents State Bank of India branch", confidence=70)
+    assert "older form" in env["say"]
+    env = turn(client, sid, action="photo", text="Annexure A  some bank heading and long other words here to pass", confidence=70)
+    assert env["pick_forms"] and env["status"] == "amber" and "form_confirm" not in env
+
+
+def test_photo_unclear_filled_and_unrecognised(client, settings):
+    sid = start(client)
+    assert "clearer photo" in turn(client, sid, action="photo", text="x", confidence=90)["say"]
+    assert "clearer photo" in turn(client, sid, action="photo", text=BLANK.format(code="V"), confidence=10)["say"]
+    filled = turn(client, sid, action="photo", text=BLANK.format(code="V") + " Ramesh 9876543210 ramesh@mail.com", confidence=90)
+    assert "filled in" in filled["say"] and "form_confirm" not in filled
+    other = turn(client, sid, action="photo", text="Some random page about gardening tips and plants, nothing else", confidence=90)
+    assert other["pick_forms"]
+    log = (settings.data_dir / "logs.json").read_text(encoding="utf-8")
+    assert "9876543210" not in log and "gardening" not in log and '"photo_outcome": "filled"' in log
+    assert any(g["term"] == "photo:unrecognised" for g in client.get("/api/admin/gaps").json()["gaps"])
+
+
+def test_the_language_files_are_served_from_the_repo(client):
+    r = client.get("/tessdata/eng.traineddata")
+    assert r.status_code == 200 and len(r.content) > 1_000_000
+    assert client.get("/static/vendor/tesseract/worker.min.js").status_code == 200

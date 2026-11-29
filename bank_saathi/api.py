@@ -159,6 +159,10 @@ def create_app(settings: Settings | None = None, llm: object | None = None) -> F
                 "<table border=1 cellpadding=8><tr><th>Term</th><th>Kind</th><th>Count</th><th>First seen</th><th>Verified</th></tr>"
                 f"{rows or '<tr><td colspan=5>None yet</td></tr>'}</table>{script}</body>")
 
+    tess = settings.static_dir.parent / "tessdata"
+    if tess.exists():
+        app.mount("/tessdata", StaticFiles(directory=str(tess)), name="tessdata")
+
     if settings.static_dir.exists():
         app.mount("/static", StaticFiles(directory=str(settings.static_dir)), name="static")
 

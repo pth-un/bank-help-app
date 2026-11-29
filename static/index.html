@@ -7,11 +7,10 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <div id="app">
+  <div id="app" class="home">
     <header class="bar">
       <div class="brand">Bank Saathi</div>
       <div class="bar-actions">
-        <button id="voice-pill" class="pill" type="button" aria-pressed="false"><span class="dot"></span><span id="voice-pill-text"></span></button>
         <button id="menu-btn" class="icon-btn" type="button" aria-label="Menu" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
         </button>
@@ -23,11 +22,14 @@
           <button class="menu-lang" data-lang="en" lang="en">English</button>
           <button class="menu-lang" data-lang="hinglish" lang="en">Hinglish</button>
         </div>
+        <button id="voice-pill" class="pill menu-pill" type="button" aria-pressed="false"><span class="dot"></span><span id="voice-pill-text"></span></button>
         <button id="menu-restart" class="menu-item" type="button"></button>
         <p class="tiny" id="voice-privacy"></p>
         <p class="tiny"><span id="mode-badge" class="badge"></span> <span id="draft-notice"></span></p>
       </div>
     </header>
+
+    <section id="home" aria-live="polite"></section>
 
     <ol id="progress" class="progress-steps" hidden aria-label="Progress">
       <li>1 · <span data-i18n="step1">Tell us</span></li><li>2 · <span data-i18n="step2">Questions</span></li><li>3 · <span data-i18n="step3">Documents and form</span></li>
@@ -54,6 +56,7 @@
     <div id="gate" class="gate" hidden></div>
   </div>
 
+  <input id="photo" type="file" accept="image/jpeg,image/png" hidden>
   <section id="print-area" aria-hidden="true"></section>
   <script src="/static/app.js"></script>
 </body>

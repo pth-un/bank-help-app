@@ -142,3 +142,29 @@ details.visit summary::-webkit-details-marker { display: none; }
 .hindi-note { margin-top: 6px; color: #3b4a43; }
 .also { margin: 10px 0; padding: 10px 12px; border: 1px dashed #8aa595; border-radius: 12px; background: #f6faf8; }
 .card { padding: 12px; border: 1px solid #cfdcd5; border-radius: 16px; margin-top: 10px; background: #fff; }
+
+/* ---- clean home: one idea per screen ---- */
+#app.home #chat, #app.home #dock, #app.home #progress { display: none; }
+#home { display: none; flex: 1; overflow-y: auto; padding: 8px 22px 28px; flex-direction: column; gap: 14px; }
+#app.home #home { display: flex; }
+#home h1 { font-size: 1.7rem; line-height: 1.25; margin: 18px 0 2px; font-weight: 600; color: var(--green-ink); }
+.home-steps { list-style: none; counter-reset: s; margin: 0 0 6px; padding: 0; display: grid; gap: 10px; }
+.home-steps li { counter-increment: s; display: flex; gap: 12px; align-items: center; font-size: 1.05rem; }
+.home-steps li::before { content: counter(s); flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--green-soft); color: var(--green-ink); display: grid; place-items: center; font-weight: 600; font-size: 0.95rem; }
+.home-btn { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 68px; border: 1.5px solid var(--green); border-radius: 20px; background: var(--surface); color: var(--green-ink); font-size: 1.2rem; font-weight: 600; }
+.home-btn.primary { background: var(--green); color: #fff; min-height: 76px; font-size: 1.35rem; }
+.home-btn:hover { background: var(--green-soft); } .home-btn.primary:hover { background: #275a45; }
+.home-choices { display: grid; gap: 8px; }
+.home-choices .home-btn { min-height: 58px; font-size: 1.02rem; font-weight: 500; justify-content: flex-start; padding: 0 18px; text-align: left; }
+.home-link { align-self: flex-start; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--green); font-size: 0.95rem; text-decoration: underline; }
+.home-about { display: grid; gap: 10px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; font-size: 0.85rem; color: var(--ink); }
+.home-about p { margin: 0; line-height: 1.5; }
+.home-about .home-btn { min-height: 48px; font-size: 0.95rem; font-weight: 500; }
+.menu-pill { width: 100%; justify-content: flex-start; margin: 4px 0; }
+.qr.more { border-style: dashed; }
+.home-choices .home-btn.alt { border-style: dashed; color: var(--muted); border-color: var(--line); }
+details.view { margin-top: 10px; border-top: 1px solid var(--line); }
+details.view > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--green); font-size: 0.9rem; font-weight: 500; list-style: none; }
+details.view > summary::-webkit-details-marker { display: none; }
+details.view > summary::after { content: "▾"; margin-left: 8px; font-size: 0.8rem; }
+details.view[open] > summary::after { content: "▴"; }
