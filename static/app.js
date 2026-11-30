@@ -74,9 +74,29 @@ function addAssistant(contents, hearText) {
   if (hearText && voiceAvailable()) bubble.append(h("button", { class: "hear", type: "button", "aria-label": ui("listen"), title: ui("listen"), html: ICON_SPEAKER,
     onclick: () => { speakTurns(hearText, true).then(afterSpeak); } }));
   const node = h("div", { class: "msg assistant" }, bubble);
+  node._reveal = revealify(bubble);
   $("chat").append(node);
   scrollToNew(node);
   return node;
+}
+
+/* Reply animation: the bubble unfolds, its parts rise in one after another, and the main sentence appears word by word. Returns how long that takes (ms). */
+const REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+function revealify(bubble) {
+  if (REDUCED) return 0;
+  let t = 220, i = 0;
+  for (const kid of Array.from(bubble.children)) {
+    if (kid.classList.contains("hear")) continue;
+    if (kid.classList.contains("say") && kid.childElementCount === 0 && kid.textContent.length < 420) {
+      const words = kid.textContent.split(/(\s+)/);
+      const n = words.filter((w) => w.trim()).length || 1;
+      const step = Math.min(45, 1100 / n);
+      kid.replaceChildren(...words.map((w) => { if (!w.trim()) return document.createTextNode(w); const sp = document.createElement("span"); sp.className = "w"; sp.textContent = w; sp.style.animationDelay = (t += step) + "ms"; return sp; }));
+      t += 120;
+    } else { kid.classList.add("rv"); kid.style.animationDelay = t + "ms"; t += 140; }
+    i++;
+  }
+  return Math.min(t, 2200);
 }
 
 function addUser(text) {
@@ -96,7 +116,8 @@ function addTyping() {
   const steps = thinkingSteps();
   line.textContent = steps[0];
   const node = h("div", { class: "msg assistant" },
-    h("div", { class: "bubble typing", "aria-label": ui("status_thinking") }, h("div", { class: "dots" }, h("span"), h("span"), h("span")), line));
+    h("div", { class: "bubble typing", "aria-label": ui("status_thinking") },
+      h("div", { class: "typing-top" }, h("img", { class: "typing-av", src: "/static/img/mark.png", alt: "" }), h("div", { class: "dots" }, h("span"), h("span"), h("span"))), line));
   let i = 0;
   node._timer = setInterval(() => { i = Math.min(i + 1, steps.length - 1); line.textContent = steps[i]; }, 2600);
   $("chat").append(node);
@@ -104,7 +125,12 @@ function addTyping() {
   return node;
 }
 
-function stopTyping(node) { clearInterval(node._timer); node.remove(); }
+function stopTyping(node) {
+  clearInterval(node._timer);
+  node.classList.add("leave");
+  return new Promise((r) => setTimeout(() => { node.remove(); r(); }, REDUCED ? 0 : 220));
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function statusPill(status) {
   return h("div", {}, h("span", { class: "status-pill " + status }, h("span", { class: "dot" }), ui("status_" + status)));
@@ -224,7 +250,7 @@ function renderEnv(env) {
   }
   if (env.handoff) parts.push(handoffCard(env.handoff));
   parts.push(hindiNote());
-  addAssistant(parts, env.turns && env.turns.length ? env.turns : (env.speak || env.say));
+  return addAssistant(parts, env.turns && env.turns.length ? env.turns : (env.speak || env.say));
 }
 
 /* ------------------------------------------------------------------ quick replies */
@@ -385,21 +411,28 @@ async function send(payload) {
   S.busy = true; S.idleHint = "";
   stopSpeaking(); stopListening(true); setChips([]); paintDock();
   const typing = addTyping();
+  $("app").classList.add("busy");
+  const t0 = Date.now(), token = (S.sendToken = (S.sendToken || 0) + 1);
   let env = null;
   try {
     env = await api("/api/turn", { session: S.session, lang: S.lang, ...payload });
     S.session = env.session; S.env = env;
     if (env.known) { S.entry = env.known.entry || S.entry; S.bank = env.known.bank || S.bank; }
+    /* a reply should feel considered, not instant: keep the typing indicator up for a natural beat */
+    const want = REDUCED ? 0 : Math.min(2300, 1100 + ((env.say || "").length * 7));
+    await sleep(Math.max(0, want - (Date.now() - t0)));
     paintProgress(env);
-    stopTyping(typing);
-    renderEnv(env);
-    setChips(...chipsFor(env));
+    await stopTyping(typing);
+    const node = renderEnv(env);
+    const wait = (node && node._reveal) || 0;
+    await sleep(Math.min(wait, 1400));   // buttons arrive once the reply has been read in
+    if (token === S.sendToken) setChips(...chipsFor(env));
   } catch (e) {
-    stopTyping(typing);
+    await stopTyping(typing);
     addAssistant([h("p", { class: "say" }, msg("trouble"))]);
     setChips([chip(ui("restart"), startChat, "quiet")]);
   } finally {
-    S.busy = false; paintDock();
+    S.busy = false; $("app").classList.remove("busy"); paintDock();
   }
   if (env && S.voiceMode) speakTurns(env.turns && env.turns.length ? env.turns : [env.speak || env.say]).then(afterSpeak);
 }
@@ -779,23 +812,45 @@ function startChat() {
   resetState();
   $("app").classList.add("home");
   const home = $("home");
-  const choices = h("div", { class: "home-choices", hidden: true },
-    S.cfg.situations.map((x) => h("button", { class: "home-btn", type: "button", onclick: () => { enterChat(false); choose({ tap: { slot: "entry", value: x.value } })(label(x.value)); } }, label(x.value)))
-      .concat([h("button", { class: "home-btn alt", type: "button", onclick: () => { enterChat(false); askFormCode(); } }, ui("form_code_btn")),
-        h("button", { class: "home-btn alt", type: "button", onclick: () => { enterChat(false); askPhoto(); } }, ui("photo_btn"))]));
+  const L = (o) => o[S.lang] || o.en;
+  const T = {
+    sub: L({ en: "Tell us your situation, and we'll help you with the right form and next steps.", hinglish: "Apni sthiti batayiye, hum sahi form aur agle kadam mein madad karenge.", hi: "अपनी स्थिति बताइए, हम सही फ़ॉर्म और अगले कदम में मदद करेंगे।" }),
+    ask: L({ en: "Ask Bank Saathi", hinglish: "Bank Saathi se poochhiye", hi: "बैंक साथी से पूछें" }),
+    scan: L({ en: "Scan bank form", hinglish: "Bank form scan karein", hi: "बैंक फ़ॉर्म स्कैन करें" }),
+    code: L({ en: "I have a form code", hinglish: "Mere paas form code hai", hi: "मेरे पास फ़ॉर्म कोड है" }),
+    todo: L({ en: "What do you want to do?", hinglish: "Aap kya karna chahte hain?", hi: "आप क्या करना चाहते हैं?" }),
+  };
+  const ico = (d) => `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const I = {
+    doc: ico('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'),
+    cam: ico('<path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>'),
+    kbd: ico('<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/>'),
+    one: ico('<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>'),
+    two: ico('<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21 19"/>'),
+    three: ico('<circle cx="6" cy="7" r="2"/><circle cx="12" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><path d="M3 18v-4a3 3 0 0 1 6 0v4M9 18v-4a3 3 0 0 1 6 0v4M15 18v-4a3 3 0 0 1 6 0v4"/>'),
+    chev: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+  };
+  const sitIcon = { nominee: I.one, joint: I.two, heir: I.three };
+  const tile = (icon, text, onclick) => h("button", { class: "tile", type: "button", onclick, html: `<span class="tile-i">${icon}</span><span>${text}</span>` });
+  const rows = h("div", { class: "home-list" },
+    S.cfg.situations.map((x) => h("button", { class: "row", type: "button", onclick: () => { enterChat(false); choose({ tap: { slot: "entry", value: x.value } })(label(x.value)); },
+      html: `<span class="row-i">${sitIcon[x.value] || I.one}</span><span class="row-t"></span><span class="row-c">${I.chev}</span>` })));
+  S.cfg.situations.forEach((x, i) => { rows.children[i].querySelector(".row-t").textContent = label(x.value); });
   const about = h("div", { class: "home-about", hidden: true },
+    h("ol", { class: "home-steps" }, h("li", {}, ui("home_step1")), h("li", {}, ui("home_step2")), h("li", {}, ui("home_step3"))),
     h("p", {}, ui("home_what")), h("p", {}, ui("home_not")), h("p", {}, ui("home_forms")), h("p", {}, ui("voice_privacy")),
-    S.lang !== "en" ? h("p", {}, ui("hindi_note")) : null, h("p", {}, ui("verified_footer")),
-    h("button", { class: "home-btn", type: "button", onclick: () => { enterChat(true); $("typed").focus(); } }, ui("home_type")));
+    S.lang !== "en" ? h("p", {}, ui("hindi_note")) : null, h("p", {}, ui("verified_footer")));
   const moreBtn = h("button", { class: "home-link", type: "button", "aria-expanded": "false", onclick: () => {
     about.hidden = !about.hidden; moreBtn.textContent = about.hidden ? ui("home_show_more") : ui("home_show_less"); moreBtn.setAttribute("aria-expanded", String(!about.hidden));
   } }, ui("home_show_more"));
   home.replaceChildren(
-    h("h1", {}, ui("tagline")),
-    h("ol", { class: "home-steps" }, h("li", {}, ui("home_step1")), h("li", {}, ui("home_step2")), h("li", {}, ui("home_step3"))),
-    h("button", { class: "home-btn primary", type: "button", onclick: speakStart, html: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>${ui("home_speak")}</span>` }),
-    h("button", { class: "home-btn", type: "button", onclick: () => { choices.hidden = !choices.hidden; } }, ui("home_choose")),
-    choices, moreBtn, about);
+    h("section", { class: "hero" }, h("h1", {}, ui("tagline")), h("p", { class: "hero-sub" }, T.sub)),
+    h("button", { class: "home-btn primary", type: "button", onclick: speakStart, html: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>${T.ask}</span>` }),
+    h("div", { class: "tiles" },
+      tile(I.doc, T.code, () => { enterChat(false); askFormCode(); }),
+      tile(I.cam, T.scan, () => { enterChat(false); askPhoto(); }),
+      tile(I.kbd, ui("home_type"), () => { enterChat(true); $("typed").focus(); })),
+    h("h2", { class: "home-h2" }, T.todo), rows, moreBtn, about);
   paintDock();
 }
 
@@ -875,4 +930,15 @@ async function showSummary() {
   if (!["hi", "en", "hinglish"].includes(S.lang)) { S.lang = "hi"; showGate(); applyStrings(); return; }
   applyStrings();
   startChat();
+})();
+
+/* ---- motion: header lift + hero parallax on scroll ---- */
+(() => {
+  const app = document.getElementById("app");
+  const onScroll = (el) => () => {
+    const y = el.scrollTop;
+    app.classList.toggle("scrolled", y > 6);
+    app.style.setProperty("--sy", Math.min(y, 400));
+  };
+  for (const id of ["home", "chat"]) { const el = document.getElementById(id); if (el) el.addEventListener("scroll", onScroll(el), { passive: true }); }
 })();

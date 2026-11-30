@@ -1,0 +1,9 @@
+{
+  "functions": {
+    "app.py": {
+      "includeFiles": "{knowledge,static,tessdata,scripts}/**",
+      "maxDuration": 60
+    }
+  },
+  "env": { "DATA_DIR": "/tmp" }
+}

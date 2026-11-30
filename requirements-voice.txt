@@ -1,0 +1,3 @@
+# Local speech-to-text (large; used by Docker, excluded from Vercel to stay under the size limit)
+faster-whisper>=1.1
+av>=14,<17

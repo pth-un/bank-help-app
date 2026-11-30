@@ -4,24 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Bank Saathi</title>
+  <meta name="theme-color" content="#FBF1E6">
+  <link rel="icon" type="image/png" href="/static/img/mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <div id="app" class="home">
     <header class="bar">
-      <div class="brand">Bank Saathi</div>
+      <div class="brand"><img class="logo-img" src="/static/img/logo.png" alt="Bank Saathi" width="244" height="97"></div>
       <div class="bar-actions">
+        <div class="lang-seg" role="group" aria-label="Language">
+          <button class="menu-lang" data-lang="en" lang="en">EN</button>
+          <button class="menu-lang" data-lang="hi" lang="hi">हिन्दी</button>
+          <button class="menu-lang" data-lang="hinglish" lang="en">Hinglish</button>
+        </div>
         <button id="menu-btn" class="icon-btn" type="button" aria-label="Menu" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
         </button>
       </div>
       <div id="menu" class="menu" hidden>
-        <p class="menu-label" id="menu-lang-label"></p>
-        <div class="menu-langs">
-          <button class="menu-lang" data-lang="hi" lang="hi">हिन्दी</button>
-          <button class="menu-lang" data-lang="en" lang="en">English</button>
-          <button class="menu-lang" data-lang="hinglish" lang="en">Hinglish</button>
-        </div>
+        <p class="menu-label" id="menu-lang-label" hidden></p>
         <button id="voice-pill" class="pill menu-pill" type="button" aria-pressed="false"><span class="dot"></span><span id="voice-pill-text"></span></button>
         <button id="menu-restart" class="menu-item" type="button"></button>
         <p class="tiny" id="voice-privacy"></p>
@@ -32,7 +36,7 @@
     <section id="home" aria-live="polite"></section>
 
     <ol id="progress" class="progress-steps" hidden aria-label="Progress">
-      <li>1 · <span data-i18n="step1">Tell us</span></li><li>2 · <span data-i18n="step2">Questions</span></li><li>3 · <span data-i18n="step3">Documents and form</span></li>
+      <li><b>1</b><span data-i18n="step1">Tell us</span></li><li><b>2</b><span data-i18n="step2">Questions</span></li><li><b>3</b><span data-i18n="step3">Documents and form</span></li>
     </ol>
 
     <main id="chat" role="log" aria-live="polite"></main>
