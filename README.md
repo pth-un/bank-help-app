@@ -12,7 +12,7 @@ Specification: [docs/Bank_Saathi_PRD.md](docs/Bank_Saathi_PRD.md) (v2, the sourc
 docker compose up --build
 ```
 
-Open http://localhost:3000. This is **guided mode** (no AI): it reads whole sentences with plain rules ("my husband died, I am the nominee, the account is in SBI"), asks only what is missing, and gives the full result, the counter script, the form walkthrough and the print summary. No model and no key are needed. Voice works too: the server speaks with a built-in neural voice and can listen with a built-in speech model.
+Open http://localhost:3000. This is **guided mode** (no AI): it reads whole sentences with plain rules ("my husband died, I am the nominee, the account is in SBI"), asks only what is missing, and gives the full result, the counter script, the form walkthrough and the print summary. No model and no key are needed. Voice works too: the server speaks with a built-in neural voice.
 
 Without Docker:
 
@@ -133,7 +133,7 @@ Not verified here (needs a real key): that a browser `MediaRecorder` WebM upload
 
 On the first visit you pick a language once, then "Talk to me" or "Type or tap" (both can be changed in the menu). With voice mode on, every reply is spoken and the microphone opens by itself after each reply, until you switch it off. Tapping the mic while the app is speaking stops it and lets you talk.
 
-- **Listening.** Chrome's own recognition is tried first. If the browser's speech service is unreachable (Brave, Arc, VPNs, ad blockers) or the browser has none, the page records your voice and the server transcribes it with a built-in Whisper model (`small`, about 480 MB, downloaded on first run and baked into the Docker image). Set `LOCAL_STT=off` to disable it. The in-app preview panes block the microphone entirely; use Chrome.
+- **Listening.** Chrome's own recognition is tried first. If the browser's speech service is unreachable (Brave, Arc, VPNs, ad blockers) or the browser has none, the page records your voice and the server transcribes it with a built-in Whisper model (`small`, about 480 MB, only available if you install `requirements-voice.txt`; the Docker image leaves it out). Set `LOCAL_STT=off` to disable it. The in-app preview panes block the microphone entirely; use Chrome.
 - **Check voice end to end without a microphone:** `.venv/bin/python scripts/voice_e2e.py` speaks sentences, recognises them, runs the conversation and speaks the replies.
 - **Spoken replies: the browser's own voice, nothing to set up** (PRD design decision). Every answer block has a **Listen** button. If the phone has no voice for the language, the button is hidden and the screen text carries the content. The optional neural voice (`NEURAL_TTS=on`), the optional local Whisper model (`LOCAL_STT=on`) and Sarvam are **off by default**.
 - **Privacy line shown on the home menu:** your voice may be turned into text by your browser's speech service; the app does not save your voice.
