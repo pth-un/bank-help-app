@@ -652,3 +652,6 @@ details.view[open] > *:not(summary) { animation: rise .35s var(--ease) backwards
 
 @media (prefers-reduced-motion: reduce) { .assistant .bubble .w { opacity: 1; filter: none; transform: none; } #app.busy .bar::after { animation: none; } }
 .chips-row { scrollbar-width: none; } .chips-row::-webkit-scrollbar { display: none; }
+
+/* Start again / home button: only inside the chat screen */
+#app.home #home-btn { display: none; }

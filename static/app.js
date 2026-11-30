@@ -829,6 +829,7 @@ function applyStrings() {
   $("draft-notice").textContent = ui("draft_notice");
   $("menu-lang-label").textContent = ui("menu_language");
   $("menu-restart").textContent = ui("restart");
+  $("home-btn").setAttribute("aria-label", ui("restart")); $("home-btn").title = ui("restart");
   $("menu-btn").setAttribute("aria-label", ui("menu"));
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = ui(el.dataset.i18n); });
   paintHeader(); paintDock();
@@ -854,6 +855,7 @@ document.addEventListener("click", (e) => {
   if (!$("menu").hidden && !$("menu").contains(e.target) && !$("menu-btn").contains(e.target)) { $("menu").hidden = true; $("menu-btn").setAttribute("aria-expanded", "false"); }
 });
 $("menu-restart").addEventListener("click", () => { $("menu").hidden = true; startChat(); });
+$("home-btn").addEventListener("click", () => { $("menu").hidden = true; startChat(); });
 document.querySelectorAll(".menu-lang").forEach((b) => b.addEventListener("click", () => {
   $("menu").hidden = true;
   if (b.dataset.lang === S.lang) return;
