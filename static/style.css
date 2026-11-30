@@ -4,7 +4,7 @@
   --green: #A9611F; --green-soft: #F8E3C8; --green-ink: #7A4210;
   --blue-soft: #F6E9D8; --blue-ink: #7A4210; --amber-soft: #FBEBC8; --amber-ink: #7A4A00;
   --grey-soft: #F0E6DA; --grey-ink: #5C4634; --red-soft: #F8E0D8; --red-ink: #8A2E1E; --rec: #B04A3F;
-  --grad: linear-gradient(135deg, #C47A2C 0%, #9A561A 100%);
+  --grad: #B06A24;
   --shadow: 0 6px 18px rgba(138, 84, 30, .14);
   --serif: "Fraunces", "Playfair Display", "Iowan Old Style", Georgia, "Noto Serif Devanagari", serif;
 }
@@ -203,13 +203,13 @@ body { background: radial-gradient(120% 60% at 100% 0%, #F6DDBF 0%, rgba(246,221
 
 /* primary actions: bronze gradient */
 .home-btn.primary, .qr.primary, .gate .big.primary, .mic { background: var(--grad); color: #fff; border-color: transparent; box-shadow: var(--shadow); }
-.home-btn.primary:hover, .qr.primary:hover { background: linear-gradient(135deg, #B36C22, #86490F); }
+.home-btn.primary:hover, .qr.primary:hover { background: #96591B; }
 .home-btn, .home-choices .home-btn, .qr { border-color: var(--line); background: var(--surface); box-shadow: 0 2px 8px rgba(138, 84, 30, .07); }
 .home-btn { border-radius: 999px; }
 .home-btn.primary { min-height: 72px; }
 .home-choices .home-btn { border-radius: 16px; }
 .home-btn:hover, .qr:hover, .gate .big:hover { background: var(--green-soft); }
-.home-btn.primary:hover { background: linear-gradient(135deg, #B36C22, #86490F); }
+.home-btn.primary:hover { background: #96591B; }
 .qr { border-width: 1px; color: var(--green-ink); }
 .qr.primary { color: #fff; }
 .home-steps li::before { background: var(--green-soft); color: var(--green-ink); font-family: var(--serif); }
@@ -610,6 +610,7 @@ button, .tile, .row, .opt, .qr, .home-btn { transition: transform .22s var(--eas
 .assistant .bubble { transform-origin: 0 100%; animation: unfold .45s var(--spring) backwards; }
 .assistant .bubble > .rv { animation: rise .5s var(--ease) backwards; }
 .assistant .bubble .w { display: inline-block; opacity: 0; animation: wordin .5s var(--ease) forwards; }
+.assistant .bubble .w.pend { animation: none; opacity: 0; }
 .msg.user { animation: none; }
 .user .bubble { transform-origin: 100% 100%; animation: pop .32s var(--spring) backwards; }
 
@@ -618,7 +619,7 @@ button, .tile, .row, .opt, .qr, .home-btn { transition: transform .22s var(--eas
 .typing-top { display: flex; align-items: center; gap: 12px; }
 .typing-av { width: 30px; height: 30px; padding: 5px; border-radius: 50%; background: var(--green-soft); animation: avpulse 1.8s ease-in-out infinite; }
 .typing .dots { display: flex; align-items: center; gap: 5px; }
-.typing .dots span { width: 9px; height: 9px; margin: 0; border-radius: 50%; background: linear-gradient(135deg, #D68E3F, #A9611F); animation: wave 1.2s ease-in-out infinite; }
+.typing .dots span { width: 9px; height: 9px; margin: 0; border-radius: 50%; background: #B06A24; animation: wave 1.2s ease-in-out infinite; }
 .typing .dots span:nth-child(2) { animation-delay: .15s; } .typing .dots span:nth-child(3) { animation-delay: .3s; }
 .typing .think { margin-top: 8px; animation: fade .4s backwards; }
 .msg.leave { transition: opacity .2s, transform .2s; opacity: 0; transform: translateY(-6px) scale(.97); }

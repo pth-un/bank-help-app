@@ -33,6 +33,10 @@ def lang_code(lang: str) -> str:
     return "en-IN" if lang == "en" else "hi-IN"
 
 
+def speaker_for(settings: Settings, lang: str) -> str:
+    return settings.sarvam_speaker_en if lang == "en" else settings.sarvam_speaker_hi
+
+
 def _check(settings: Settings) -> None:
     if not settings.sarvam_enabled:
         raise VoiceError(503, "key not set")
@@ -87,17 +91,17 @@ def tts(settings: Settings, text: str, lang: str, client: httpx.Client | None = 
     text = (text or "").strip()[:2500]
     if not text:
         raise VoiceError(400, "no text")
-    key = (text, lang, settings.sarvam_tts_model)
+    key = (text, lang, settings.sarvam_tts_model, speaker_for(settings, lang), settings.sarvam_pace)
     if key in _tts_cache:
         _tts_cache.move_to_end(key)
         return _tts_cache[key]
-    speaker = settings.sarvam_speaker_en if lang == "en" else settings.sarvam_speaker_hi
+    speaker = speaker_for(settings, lang)
     payload = {
         "text": text,
         "language_code": lang_code(lang),
         "model": settings.sarvam_tts_model,
         "speaker": speaker,
-        "pace": 0.95,
+        "pace": settings.sarvam_pace,
         "speech_sample_rate": 22050,
         "output_audio_codec": "mp3",
     }

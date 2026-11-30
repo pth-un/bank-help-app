@@ -1,7 +1,7 @@
 ui:
   tagline: {en: "Banking help, in your own words.", hinglish: "Bank ka kaam, apni bhasha mein.", hi: "बैंक का काम, अपनी भाषा में।"}
   speak_btn: {en: "Tap and speak", hinglish: "Dabaiye aur boliye", hi: "दबाइए और बोलिए"}
-  listening: {en: "Listening… speak now", hinglish: "Sun raha hoon… boliye", hi: "सुन रहा हूँ… बोलिए"}
+  listening: {en: "Listening… speak now", hinglish: "Sun rahi hoon… boliye", hi: "सुन रही हूँ… बोलिए"}
   listening_stop: {en: "Tap again when you are done", hinglish: "Bolne ke baad phir dabaiye", hi: "बोलने के बाद फिर दबाइए"}
   or_choose: {en: "Or choose one", hinglish: "Ya inmein se chuniye", hi: "या इनमें से चुनिए"}
   sit_nominee_claim: {en: "Claim as a nominee", hinglish: "Nominee ke roop mein paisa lena", hi: "नॉमिनी के रूप में पैसा लेना"}
@@ -64,7 +64,7 @@ ui:
   have_these: {en: "Yes, I have these", hinglish: "Haan, mere paas hain", hi: "हाँ, मेरे पास हैं"}
   photo_btn: {en: "Select a photo of a blank form", hinglish: "Khali form ki photo chuniye", hi: "खाली फ़ॉर्म की फ़ोटो चुनिए"}
   photo_warning: {en: "Select only a photo of a blank form. Do not select a form with your details filled in. Do not select a photo of your Aadhaar, PAN, passbook or any ID.", hinglish: "Sirf khali form ki photo chuniye. Jis form mein aapki details bhari hain, woh mat chuniye. Apne Aadhaar, PAN, passbook ya kisi ID ki photo mat chuniye.", hi: "सिर्फ़ खाली फ़ॉर्म की फ़ोटो चुनिए। जिस फ़ॉर्म में आपकी जानकारी भरी है, वह मत चुनिए। अपने आधार, PAN, पासबुक या किसी ID की फ़ोटो मत चुनिए।"}
-  photo_reading: {en: "Reading the photo on your phone. Nothing is uploaded.", hinglish: "Aapke phone par photo padh raha hoon. Kuch upload nahi hota.", hi: "आपके फ़ोन पर फ़ोटो पढ़ रहा हूँ। कुछ अपलोड नहीं होता।"}
+  photo_reading: {en: "Reading the photo on your phone. Nothing is uploaded.", hinglish: "Aapke phone par photo padh rahi hoon. Kuch upload nahi hota.", hi: "आपके फ़ोन पर फ़ोटो पढ़ रही हूँ। कुछ अपलोड नहीं होता।"}
   photo_big: {en: "The photo is too big or not a JPG or PNG. Please choose a smaller JPG or PNG photo.", hinglish: "Photo bahut badi hai ya JPG/PNG nahi hai. Chhoti JPG ya PNG photo chuniye.", hi: "फ़ोटो बहुत बड़ी है या JPG/PNG नहीं है। छोटी JPG या PNG फ़ोटो चुनिए।"}
   form_code_btn: {en: "I have a form code", hinglish: "Mere paas form code hai", hi: "मेरे पास फ़ॉर्म कोड है"}
   form_code_prompt: {en: "Type or say the form code, for example V or I-A.", hinglish: "Form code likhiye ya boliye, jaise V ya I-A.", hi: "फ़ॉर्म कोड लिखिए या बोलिए, जैसे V या I-A।"}
@@ -83,7 +83,7 @@ ui:
   status_green: {en: "Answer", hinglish: "Jawab", hi: "जवाब"}
   status_blue: {en: "Confirm at your branch", hinglish: "Branch se confirm karein", hi: "शाखा से पक्का करें"}
   status_amber: {en: "I don't know", hinglish: "Mujhe nahi pata", hi: "मुझे नहीं पता"}
-  status_grey: {en: "I can't do this", hinglish: "Yeh main nahi kar sakta", hi: "यह मैं नहीं कर सकता"}
+  status_grey: {en: "I can't do this", hinglish: "Yeh main nahi kar sakti", hi: "यह मैं नहीं कर सकती"}
   status_red: {en: "A person must help", hinglish: "Insaan ki madad zaroori hai", hi: "किसी व्यक्ति की मदद ज़रूरी है"}
   print_now: {en: "Print now", hinglish: "Abhi print kijiye", hi: "अभी प्रिंट कीजिए"}
   summary_title: {en: "Bank Saathi: Branch summary", hinglish: "Bank Saathi: Branch ke liye summary", hi: "बैंक साथी: शाखा के लिए सारांश"}
@@ -130,28 +130,28 @@ ui:
   menu: {en: "Menu", hinglish: "Menu", hi: "मेनू"}
   menu_language: {en: "Language", hinglish: "Bhasha", hi: "भाषा"}
   chat_placeholder: {en: "Type here, or tap the microphone", hinglish: "Yahan likhiye, ya microphone dabaiye", hi: "यहाँ लिखिए, या माइक्रोफ़ोन दबाइए"}
-  status_listening: {en: "Listening… please speak", hinglish: "Sun raha hoon… boliye", hi: "सुन रहा हूँ… बोलिए"}
-  status_speaking: {en: "Speaking…", hinglish: "Bol raha hoon…", hi: "बोल रहा हूँ…"}
+  status_listening: {en: "Listening… please speak", hinglish: "Sun rahi hoon… boliye", hi: "सुन रही हूँ… बोलिए"}
+  status_speaking: {en: "Speaking…", hinglish: "Bol rahi hoon…", hi: "बोल रही हूँ…"}
   status_thinking: {en: "One moment…", hinglish: "Ek minute…", hi: "एक मिनट…"}
   mic_label: {en: "Speak", hinglish: "Boliye", hi: "बोलिए"}
   mic_stop_label: {en: "Done speaking", hinglish: "Bol diya", hi: "बोल दिया"}
   send_label: {en: "Send", hinglish: "Bhejiye", hi: "भेजिए"}
   hear_icon: {en: "Hear this", hinglish: "Yeh suniye", hi: "यह सुनिए"}
-  text_only_voice: {en: "I can speak my answers, but this window cannot listen to you. Please tap a button or type.", hinglish: "Main jawab bol sakta hoon, par yeh window aapki awaaz nahi sun sakta. Button dabaiye ya likhiye.", hi: "मैं जवाब बोल सकता हूँ, पर यह विंडो आपकी आवाज़ नहीं सुन सकती। बटन दबाइए या लिखिए।"}
+  text_only_voice: {en: "I can speak my answers, but this window cannot listen to you. Please tap a button or type.", hinglish: "Main jawab bol sakti hoon, par yeh window aapki awaaz nahi sun sakti. Button dabaiye ya likhiye.", hi: "मैं जवाब बोल सकती हूँ, पर यह विंडो आपकी आवाज़ नहीं सुन सकती। बटन दबाइए या लिखिए।"}
   tap_mic_hint: {en: "Tap the microphone when you want to speak.", hinglish: "Bolna ho to microphone dabaiye.", hi: "बोलना हो तो माइक्रोफ़ोन दबाइए।"}
   counter_title: {en: "What to say at the counter", hinglish: "Counter par kya kahein", hi: "काउंटर पर क्या कहें"}
   counter_english: {en: "In English, to show the staff", hinglish: "Staff ko dikhane ke liye English mein", hi: "स्टाफ़ को दिखाने के लिए अंग्रेज़ी में"}
   counter_hear: {en: "Read it aloud", hinglish: "Padhkar sunaiye", hi: "पढ़कर सुनाइए"}
   sources_title: {en: "Where this comes from", hinglish: "Yeh jaankari kahan se hai", hi: "यह जानकारी कहाँ से है"}
   summary_counter: {en: "What to say at the counter", hinglish: "Counter par kya kahein", hi: "काउंटर पर क्या कहें"}
-  think_sbi: {en: "Checking your situation against SBI's guidance…", hinglish: "Aapki situation ko SBI ki guidance se jaanch raha hoon…", hi: "आपकी स्थिति को SBI के दिशानिर्देशों से जाँच रहा हूँ…"}
-  think_other: {en: "Checking your situation against RBI's rules…", hinglish: "Aapki situation ko RBI ke niyamon se jaanch raha hoon…", hi: "आपकी स्थिति को RBI के नियमों से जाँच रहा हूँ…"}
-  think_rules: {en: "Working out which route applies to you…", hinglish: "Dekh raha hoon ki aap par kaun sa raasta lagu hota hai…", hi: "देख रहा हूँ कि आप पर कौन सा रास्ता लागू होता है…"}
-  think_docs: {en: "Preparing your list and what to say at the counter…", hinglish: "Aapki list aur counter par kya kehna hai, taiyaar kar raha hoon…", hi: "आपकी सूची और काउंटर पर क्या कहना है, तैयार कर रहा हूँ…"}
-  think_delay: {en: "Checking the 15-day rule and the interest for delay…", hinglish: "15 din ka niyam aur der ka byaj jaanch raha hoon…", hi: "15 दिन का नियम और देरी का ब्याज जाँच रहा हूँ…"}
-  think_long: {en: "Still working on it. Thank you for waiting…", hinglish: "Abhi bhi kaam kar raha hoon. Intezaar ke liye dhanyavaad…", hi: "अभी भी काम कर रहा हूँ। इंतज़ार के लिए धन्यवाद…"}
+  think_sbi: {en: "Checking your situation against SBI's guidance…", hinglish: "Aapki situation ko SBI ki guidance se jaanch rahi hoon…", hi: "आपकी स्थिति को SBI के दिशानिर्देशों से जाँच रही हूँ…"}
+  think_other: {en: "Checking your situation against RBI's rules…", hinglish: "Aapki situation ko RBI ke niyamon se jaanch rahi hoon…", hi: "आपकी स्थिति को RBI के नियमों से जाँच रही हूँ…"}
+  think_rules: {en: "Working out which route applies to you…", hinglish: "Dekh rahi hoon ki aap par kaun sa raasta lagu hota hai…", hi: "देख रही हूँ कि आप पर कौन सा रास्ता लागू होता है…"}
+  think_docs: {en: "Preparing your list and what to say at the counter…", hinglish: "Aapki list aur counter par kya kehna hai, taiyaar kar rahi hoon…", hi: "आपकी सूची और काउंटर पर क्या कहना है, तैयार कर रही हूँ…"}
+  think_delay: {en: "Checking the 15-day rule and the interest for delay…", hinglish: "15 din ka niyam aur der ka byaj jaanch rahi hoon…", hi: "15 दिन का नियम और देरी का ब्याज जाँच रही हूँ…"}
+  think_long: {en: "Still working on it. Thank you for waiting…", hinglish: "Abhi bhi kaam kar rahi hoon. Intezaar ke liye dhanyavaad…", hi: "अभी भी काम कर रही हूँ। इंतज़ार के लिए धन्यवाद…"}
   mode_guided: {en: "Guided mode (no AI)", hinglish: "Guided mode (bina AI)", hi: "गाइडेड मोड (बिना AI)"}
-  stt_local_note: {en: "Listening on this device", hinglish: "Is device par sun raha hoon", hi: "इसी डिवाइस पर सुन रहा हूँ"}
+  stt_local_note: {en: "Listening on this device", hinglish: "Is device par sun rahi hoon", hi: "इसी डिवाइस पर सुन रही हूँ"}
 values:
   "yes": {en: "Yes", hinglish: "Haan", hi: "हाँ"}
   "no": {en: "No", hinglish: "Nahin", hi: "नहीं"}
@@ -165,7 +165,7 @@ msg:
   greeting: {en: "Namaste. How can I help you today?", hinglish: "Namaste. Aapko kis cheez mein madad chahiye?", hi: "नमस्ते। आपको किस चीज़ में मदद चाहिए?"}
   confirm_readback: {en: "Did I understand you correctly?", hinglish: "Kya maine sahi samjha?", hi: "क्या मैंने सही समझा?"}
   dont_know: {en: "I don't know about this. I help with claims on a deceased person's deposit: as a nominee, as the survivor of a joint account, or as a legal heir. For anything else, please ask at the branch.", hinglish: "Mujhe iske baare mein nahi pata. Main mrityu ke baad deposit ke claim mein madad karta hoon: nominee, joint account ke survivor, ya legal heir ke roop mein. Baaki baat branch mein poochhiye.", hi: "मुझे इसके बारे में नहीं पता। मैं मृत्यु के बाद जमा राशि के क्लेम में मदद करता हूँ: नॉमिनी, संयुक्त खाते के उत्तरजीवी, या कानूनी वारिस के रूप में। बाकी बात शाखा में पूछिए।"}
-  decline: {en: "I can't do that. I can't see balances, move money, or handle a PIN, OTP or password. I only tell you what to bring to the branch.", hinglish: "Yeh main nahi kar sakta. Main balance nahi dekh sakta, paisa nahi bhej sakta, aur PIN, OTP ya password nahi sambhalta. Main sirf batata hoon ki branch mein kya laana hai.", hi: "यह मैं नहीं कर सकता। मैं बैलेंस नहीं देख सकता, पैसे नहीं भेज सकता, और पिन, ओटीपी या पासवर्ड नहीं संभालता। मैं सिर्फ़ बताता हूँ कि शाखा में क्या लाना है।"}
+  decline: {en: "I can't do that. I can't see balances, move money, or handle a PIN, OTP or password. I only tell you what to bring to the branch.", hinglish: "Yeh main nahi kar sakti. Main balance nahi dekh sakti, paisa nahi bhej sakti, aur PIN, OTP ya password nahi sambhalta. Main sirf batata hoon ki branch mein kya laana hai.", hi: "यह मैं नहीं कर सकती। मैं बैलेंस नहीं देख सकती, पैसे नहीं भेज सकती, और पिन, ओटीपी या पासवर्ड नहीं संभालता। मैं सिर्फ़ बताता हूँ कि शाखा में क्या लाना है।"}
   blocked_digits: {en: "Please don't type or say account numbers, OTPs or PINs here.", hinglish: "Kripya yahan account number, OTP ya PIN na likhein aur na bolein.", hi: "कृपया यहाँ खाता नंबर, ओटीपी या पिन न लिखें और न बोलें।"}
   trouble: {en: "Something went wrong. Please try again, or ask at the branch.", hinglish: "Kuch gadbad ho gayi. Dobara koshish kijiye, ya branch mein poochhiye.", hi: "कुछ गड़बड़ हो गई। दोबारा कोशिश कीजिए, या शाखा में पूछिए।"}
   didnt_catch: {en: "I couldn't hear that clearly. Please say it again, or tap a button.", hinglish: "Mujhe saaf sunai nahi diya. Dobara boliye, ya button dabaiye.", hi: "मुझे साफ़ सुनाई नहीं दिया। दोबारा बोलिए, या बटन दबाइए।"}

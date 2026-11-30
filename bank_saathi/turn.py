@@ -29,6 +29,15 @@ THINGS = {"en": ("thing", "things"), "hinglish": ("cheez", "cheezein"), "hi": ("
 MAX_TURN_WORDS = 55
 
 
+# "how can I check", "kahan dekhun", "कैसे पता करूँ": a question about where to look, not an answer to the question asked
+WHERE_RE = re.compile(
+    r"\bhow\b.{0,25}\b(check|know|find|tell|verify|see)\b|\bwhere\b.{0,25}\b(check|find|look|see|written|mention)"
+    r"|\bkaise\b.{0,25}\b(check|pata|pta|dekh|jaan|maalum|malum|verify)|\bkahan\b.{0,25}\b(dekh|check|likha|milega|pata)"
+    r"|कैसे.{0,25}(चेक|पता|देख|जान|मालूम)|कहाँ.{0,25}(देख|चेक|लिखा|पता)|कहां.{0,25}(देख|चेक|लिखा|पता)",
+    re.I,
+)
+
+
 def split_turns(text: str, limit: int = MAX_TURN_WORDS) -> list[str]:
     """PRD 5.1: no spoken turn is longer than 60 words. A longer block is split at sentence ends."""
     parts = [p.strip() for p in re.split(r"(?<=[.!?।])\s+", text.strip()) if p.strip()]
@@ -138,6 +147,11 @@ class TurnController:
                 return self._action(state, {"next": "walk_next", "back": "walk_back", "repeat": "walk_repeat",
                                             "stop": "walk_stop", "help": "ask_branch"}[nav])
         before = state.phase
+        if state.phase == "COLLECT" and state.pending_slot and WHERE_RE.search(text):
+            hint_id = kb.slots[state.pending_slot].get("hint_atom")
+            if hint_id:  # "how do I check?": say where to look, and nothing else
+                atom = kb.atoms[hint_id]
+                return self._envelope(state, atom.t("text", lang), mode="system", claims=[atom.id])
         if state.phase == "COLLECT" and state.pending_slot:
             slot = state.pending_slot
             answer = None
@@ -475,6 +489,10 @@ class TurnController:
             hint_id = self.kb.slots[env["ask"]["slot"]].get("hint_atom")
             if hint_id:
                 env["ask"]["hint"] = self.kb.atoms[hint_id].t("text", state.lang)
+        hint = (env.get("ask") or {}).get("hint")
+        if hint and hint not in (env.get("speak") or ""):
+            env["speak"] = f"{env.get('speak') or env.get('say') or ''} {hint}".strip()
+            env["turns"] = split_turns(env["speak"])
         return env
 
     def _small_talk(self, state: SessionState, kind: str) -> dict:
@@ -567,7 +585,12 @@ class TurnController:
                 env["ask"]["question_en"] = self._question(state, slot, "en")
             hint_id = spec.get("hint_atom")
             if hint_id and state.unsure.get(slot):
-                env["ask"]["hint"] = kb.atoms[hint_id].t("text", lang)
+                hint_atom = kb.atoms[hint_id]
+                env["ask"]["hint"] = hint_atom.t("text", lang)
+                if mode in ("agent", "fallback"):
+                    # "I don't know": say where to look and nothing else, instead of the model's lead-in plus the question
+                    say, say_en = hint_atom.t("text", lang), hint_atom.t("text", "en")
+                    claims = [hint_atom.id]
             if say is None:
                 say = (kb.s("pick_situation", lang, "msg") + " " + kb.slot_ask(slot, lang)) if slot == "entry" else self._fallback_question(state, slot)
                 say_en = ((kb.s("pick_situation", "en", "msg") + " " + kb.slot_ask(slot, "en")) if slot == "entry"
@@ -577,9 +600,14 @@ class TurnController:
 
         if phase in ("RESULT", "WALKTHROUGH") and a.outcome:
             env["result"] = self._result_block(a, lang, state.slots.get("bank"))
-            if phase == "RESULT" and state.result_announced != a.outcome:
+            fresh = state.result_announced != a.outcome
+            if phase == "RESULT" and fresh:
                 state.result_announced = a.outcome
                 state.offer, state.reading = True, None
+            # A side question after the result: answer it and nothing else (no list, no card, no offer again).
+            side = phase == "RESULT" and not fresh and say is not None and mode in ("agent", "fallback") and state.reading is None
+            if side:
+                env["side"] = True
             if say is None and phase == "RESULT":
                 say = self._plain(a, lang)
                 say_en = self._plain(a, "en")
@@ -592,7 +620,7 @@ class TurnController:
                                       "reason": d.t("reason", lang), "id": d.id}
                     say = item
                     say_en = f"{d.t('name', 'en')}. {d.t('reason', 'en')}."
-                elif state.offer:
+                elif state.offer and not env.get("side"):
                     env["offer"] = self._offer_line(a, lang)
                     if lang != "en":
                         env["offer_en"] = self._offer_line(a, "en")
@@ -636,6 +664,9 @@ class TurnController:
         if say_en and lang != "en" and say_en != say:
             env["say_en"] = say_en
         env["speak"] = speak or say or ""  # what the voice reads: may add the offer line to the on-screen sentence
+        hint = (env.get("ask") or {}).get("hint")
+        if hint and hint not in env["speak"]:
+            env["speak"] = f"{env['speak']} {hint}".strip()  # the voice reads the hint box too, so it matches the screen
         env["turns"] = split_turns(env["speak"]) if env["speak"] else []
         env["footer"] = kb.s("verified_footer", lang)
         if state.pending_user:

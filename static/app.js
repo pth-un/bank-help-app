@@ -69,12 +69,14 @@ function hindiNote() {
   return S.lang === "en" ? null : h("p", { class: "tiny hindi-note" }, ui("hindi_note"));
 }
 
-function addAssistant(contents, hearText) {
+function addAssistant(contents, hearText, syncList) {
   const bubble = h("div", { class: "bubble" }, contents);
   if (hearText && voiceAvailable()) bubble.append(h("button", { class: "hear", type: "button", "aria-label": ui("listen"), title: ui("listen"), html: ICON_SPEAKER,
     onclick: () => { speakTurns(hearText, true).then(afterSpeak); } }));
   const node = h("div", { class: "msg assistant" }, bubble);
-  node._reveal = revealify(bubble);
+  const sync = syncList && !REDUCED ? makeSync(syncList) : null;
+  node._reveal = revealify(bubble, sync);
+  node._sync = sync && sync.words.length ? sync : null;
   $("chat").append(node);
   scrollToNew(node);
   return node;
@@ -82,11 +84,14 @@ function addAssistant(contents, hearText) {
 
 /* Reply animation: the bubble unfolds, its parts rise in one after another, and the main sentence appears word by word. Returns how long that takes (ms). */
 const REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-function revealify(bubble) {
+function revealify(bubble, sync) {
   if (REDUCED) return 0;
   let t = 220, i = 0;
   for (const kid of Array.from(bubble.children)) {
     if (kid.classList.contains("hear")) continue;
+    if (sync && (kid.classList.contains("say") || kid.classList.contains("hint")) && kid.childElementCount === 0 && wordifySynced(kid, sync)) {
+      i++; continue;
+    }
     if (kid.classList.contains("say") && kid.childElementCount === 0 && kid.textContent.length < 420) {
       const words = kid.textContent.split(/(\s+)/);
       const n = words.filter((w) => w.trim()).length || 1;
@@ -98,6 +103,34 @@ function revealify(bubble) {
   }
   return Math.min(t, 2200);
 }
+
+/* Voice sync: when a reply is spoken, its words appear as the voice says them instead of on a timer.
+   "full" is exactly the string the voice reads; each word remembers where it sits in that string. */
+const speechText = (list) => (Array.isArray(list) ? list : [list]).filter(Boolean).map((t) => String(t).replace(/\s+/g, " ").trim()).join(" ");
+function makeSync(list) { return { full: speechText(list), words: [], i: 0, cursor: 0 }; }
+function wordifySynced(kid, sync) {
+  const text = kid.textContent.replace(/\s+/g, " ").trim();
+  const at = text ? sync.full.indexOf(text, sync.cursor) : -1;
+  if (at < 0) return false;
+  sync.cursor = at + text.length;
+  let pos = at;
+  kid.replaceChildren(...text.split(/(\s+)/).map((w) => {
+    const start = pos; pos += w.length;
+    if (!w.trim()) return document.createTextNode(w);
+    const sp = document.createElement("span"); sp.className = "w pend"; sp.textContent = w;
+    sync.words.push({ el: sp, start });
+    return sp;
+  }));
+  return true;
+}
+function revealTo(sync, chars) {
+  if (!sync) return;
+  while (sync.i < sync.words.length && sync.words[sync.i].start <= chars + 3) {
+    const el = sync.words[sync.i++].el;
+    el.style.animationDelay = "0ms"; el.classList.remove("pend");
+  }
+}
+const revealAll = (sync) => revealTo(sync, Infinity);
 
 function addUser(text) {
   const node = h("div", { class: "msg user" }, h("div", { class: "bubble" }, text));
@@ -235,22 +268,22 @@ function visitBlock() {
   return box;
 }
 
-function renderEnv(env) {
+function renderEnv(env, syncList) {
   const parts = [];
   if (env.status) parts.push(statusPill(env.status));
   const walking = env.phase === "WALKTHROUGH" && env.walk;
   const reading = env.phase === "RESULT" && env.reading;
   if (env.say && !(walking && env.mode === "system") && !reading) parts.push(h("p", { class: "say" }, env.say), enLine(env.say_en));
-  if (env.ask && env.ask.hint) parts.push(h("div", { class: "hint" }, env.ask.hint));
+  if (env.ask && env.ask.hint && env.ask.hint !== env.say) parts.push(h("div", { class: "hint" }, env.ask.hint));
   if (walking) parts.push(walkCard(env.walk));
-  else if (env.result && env.phase === "RESULT") {
+  else if (env.result && env.phase === "RESULT" && !env.side) {
     if (reading) parts.push(readingCard(env.reading));
     else if (env.offer) parts.push(h("p", { class: "say" }, env.offer), enLine(env.offer_en));
     parts.push(resultCard(env));
   }
   if (env.handoff) parts.push(handoffCard(env.handoff));
   parts.push(hindiNote());
-  return addAssistant(parts, env.turns && env.turns.length ? env.turns : (env.speak || env.say));
+  return addAssistant(parts, env.turns && env.turns.length ? env.turns : (env.speak || env.say), syncList);
 }
 
 /* ------------------------------------------------------------------ quick replies */
@@ -413,7 +446,7 @@ async function send(payload) {
   const typing = addTyping();
   $("app").classList.add("busy");
   const t0 = Date.now(), token = (S.sendToken = (S.sendToken || 0) + 1);
-  let env = null;
+  let env = null, spoken = null, syncNode = null;
   try {
     env = await api("/api/turn", { session: S.session, lang: S.lang, ...payload });
     S.session = env.session; S.env = env;
@@ -423,7 +456,9 @@ async function send(payload) {
     await sleep(Math.max(0, want - (Date.now() - t0)));
     paintProgress(env);
     await stopTyping(typing);
-    const node = renderEnv(env);
+    spoken = S.voiceMode ? (env.turns && env.turns.length ? env.turns : [env.speak || env.say]) : null;
+    const node = renderEnv(env, spoken);
+    syncNode = node && node._sync;
     const wait = (node && node._reveal) || 0;
     await sleep(Math.min(wait, 1400));   // buttons arrive once the reply has been read in
     if (token === S.sendToken) setChips(...chipsFor(env));
@@ -434,7 +469,7 @@ async function send(payload) {
   } finally {
     S.busy = false; $("app").classList.remove("busy"); paintDock();
   }
-  if (env && S.voiceMode) speakTurns(env.turns && env.turns.length ? env.turns : [env.speak || env.say]).then(afterSpeak);
+  if (env && S.voiceMode) speakTurns(spoken || (env.turns && env.turns.length ? env.turns : [env.speak || env.say]), false, syncNode).then(afterSpeak);
 }
 
 function sendText(text) {
@@ -478,6 +513,7 @@ function pickVoice() {
   const voices = speechSynthesis.getVoices();
   const want = S.lang === "hi" ? ["hi-IN", "hi"] : ["en-IN", "en-GB", "en-US", "en"];
   const score = (v) => (/premium|enhanced|natural|neural|siri/i.test(v.name) ? 8 : 0) + (/google/i.test(v.name) ? 5 : 0)
+    + (/female|lekha|veena|kalpana|heera|swara|neerja|aditi|raveena|zira|samantha|karen|tessa|moira|google हिन्दी/i.test(v.name) ? 6 : 0) + (/hemant|rishi|madhur|ravi|prabhat|male|daniel|alex|fred/i.test(v.name) && !/female/i.test(v.name) ? -6 : 0)
     + (/compact|novelty|eloquence/i.test(v.name) ? -4 : 0) + (v.localService === false ? 1 : 0);
   for (const code of want) {
     const m = voices.filter((v) => v.lang.replace("_", "-") === code || v.lang.replace("_", "-").startsWith(code));
@@ -515,18 +551,41 @@ function fetchAudio(text) {
     .then((j) => `data:${j.mime};base64,${j.audio}`);
 }
 
-function playUrl(url) {
+/* One audio element for the whole page. Browsers only let a page play sound on its own (auto-speak after a reply)
+   once an element has been started by a tap, so the first tap anywhere unlocks it. Without this the reply fell back
+   to the device voice and only the Listen button, which is a tap, used the Sarvam voice. */
+const SPEAKER_EL = new Audio();
+const SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+function unlockAudio() {
+  SPEAKER_EL.src = SILENT_WAV;
+  SPEAKER_EL.play().then(() => SPEAKER_EL.pause()).catch(() => {});
+  document.removeEventListener("pointerdown", unlockAudio, true);
+  document.removeEventListener("keydown", unlockAudio, true);
+}
+document.addEventListener("pointerdown", unlockAudio, true);
+document.addEventListener("keydown", unlockAudio, true);
+
+function playUrl(url, onFrac) {
   return new Promise((resolve, reject) => {
-    const a = new Audio(url);
+    const a = SPEAKER_EL;
+    a.onplaying = a.onended = a.onerror = null;
+    a.src = url;
     S.audio = a;
-    a.onended = () => resolve();
-    a.onerror = () => reject(new Error("audio"));
+    let raf = 0;
+    const tick = () => {
+      if (S.audio !== a) return;
+      if (onFrac && isFinite(a.duration) && a.duration > 0) onFrac(Math.min(1, a.currentTime / a.duration));
+      raf = requestAnimationFrame(tick);
+    };
+    a.onplaying = () => { if (onFrac) onFrac(0); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
+    a.onended = () => { cancelAnimationFrame(raf); if (onFrac) onFrac(1); resolve(); };
+    a.onerror = () => { cancelAnimationFrame(raf); reject(new Error("audio")); };
     a.play().catch(reject);
   });
 }
 
 /* Resolves true when the whole reply has been spoken, false if it was cut off or could not start. */
-function speak(text, force) {
+function speak(text, force, prog) {
   stopSpeaking();
   if (!text || (!S.voiceMode && !force)) return Promise.resolve(false);
   const token = speakToken;
@@ -546,8 +605,19 @@ function speak(text, force) {
         if (token !== speakToken) return;
         speechSynthesis.resume();
         const voice = pickVoice(), parts = sentences(t);
+        const offs = []; let o = 0;
+        for (const part of parts) { const at = t.indexOf(part, o); offs.push(at < 0 ? o : at); o = (at < 0 ? o : at) + part.length; }
+        let sawBoundary = false, cur = -1, startedAt = 0, raf = 0;
+        const frac = (chars) => prog && prog(Math.min(1, chars / Math.max(1, t.length)));
+        const tick = () => {
+          if (token !== speakToken || cur < 0) return;
+          if (!sawBoundary) frac(offs[cur] + Math.min(0.97, (performance.now() - startedAt) / (parts[cur].length * 78)) * parts[cur].length);
+          raf = requestAnimationFrame(tick);
+        };
         parts.forEach((part, i) => {
           const u = new SpeechSynthesisUtterance(part);
+          u.onstart = () => { cur = i; startedAt = performance.now(); frac(offs[i]); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
+          u.onboundary = (e) => { if (e.name && e.name !== "word") return; sawBoundary = true; frac(offs[i] + (e.charIndex || 0)); };
           u.lang = voice ? voice.lang : (S.lang === "hi" ? "hi-IN" : "en-IN");
           if (voice) u.voice = voice;
           u.rate = 0.92;
@@ -566,7 +636,8 @@ function speak(text, force) {
           try {
             const url = await pending[i];
             if (token !== speakToken) return done(false);
-            await playUrl(url);
+            const before = parts.slice(0, i).join(" ").length + (i ? 1 : 0), len = Math.max(1, parts[i].length), total = Math.max(1, parts.join(" ").length);
+            await playUrl(url, prog ? (f) => prog((before + f * len) / total) : null);
           } catch (e) {
             if (token !== speakToken) return done(false);
             return viaBrowser(parts.slice(i).join(" ")); // offline or blocked: the device's own voice takes over
@@ -579,10 +650,17 @@ function speak(text, force) {
 }
 
 /* PRD 5.1: each spoken turn is under 60 words. The server splits the reply into turns; speak them one after another. */
-async function speakTurns(list, force) {
+async function speakTurns(list, force, sync) {
   const turns = (Array.isArray(list) ? list : [list]).filter(Boolean);
-  for (const t of turns) { if (!(await speak(t, force))) return false; }
-  return turns.length > 0;
+  try {
+    let before = 0;
+    for (const t of turns) {
+      const start = before, len = String(t).replace(/\s+/g, " ").trim().length;
+      before += len + 1;
+      if (!(await speak(t, force, sync ? (f) => revealTo(sync, start + f * len) : null))) return false;
+    }
+    return turns.length > 0;
+  } finally { revealAll(sync); } // however the voice ends (cut off, failed, done), nothing stays hidden
 }
 
 /* In voice mode, listen again as soon as the reply has been spoken. */

@@ -71,6 +71,7 @@ class Settings:
     sarvam_tts_model: str = "bulbul:v3"
     sarvam_speaker_hi: str = "priya"
     sarvam_speaker_en: str = "ishita"
+    sarvam_pace: float = 1.2  # 1.0 is normal speed
     sarvam_base_url: str = "https://api.sarvam.ai"
 
     # Built-in neural voice (no key). Off in a bare Settings() so tests never touch the network; load_settings turns it on.
@@ -131,4 +132,5 @@ def load_settings() -> Settings:
     s.sarvam_tts_model = _env("SARVAM_TTS_MODEL", s.sarvam_tts_model)
     s.sarvam_speaker_hi = _env("SARVAM_SPEAKER_HI", s.sarvam_speaker_hi)
     s.sarvam_speaker_en = _env("SARVAM_SPEAKER_EN", s.sarvam_speaker_en)
+    s.sarvam_pace = min(2.0, max(0.5, _num("SARVAM_PACE", s.sarvam_pace, float)))
     return s
