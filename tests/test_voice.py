@@ -47,7 +47,7 @@ def test_tts_is_cached_to_save_credit():
     voice.tts(keyed(), "Namaste", "hi", client)
     assert len(calls) == 1
     body = calls[0].decode()
-    assert '"language_code":"hi-IN"' in body.replace(" ", "") and '"speaker":"priya"' in body.replace(" ", "")
+    assert '"language_code":"hi-IN"' in body.replace(" ", "") and '"speaker":"ritu"' in body.replace(" ", "")
     assert "target_language_code" not in body
 
 

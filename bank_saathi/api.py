@@ -71,7 +71,9 @@ def create_app(settings: Settings | None = None, llm: object | None = None) -> F
             "mode": "agent" if agent else "basic",
             "langs": list(LANGS),
             "voice": {"stt": "sarvam" if settings.sarvam_enabled else "browser", "tts": tts_provider(settings),
-                      "local_stt": local_stt_available(settings) and not settings.sarvam_enabled},
+                      "local_stt": local_stt_available(settings) and not settings.sarvam_enabled,
+                      **({"speakers": {"hi": settings.sarvam_speaker_hi, "en": settings.sarvam_speaker_en, "pace": settings.sarvam_pace}}
+                         if settings.sarvam_enabled else {})},
             "strings": {"ui": s["ui"], "msg": s["msg"], "values": s["values"], "tags": s["tags"]},
             "situations": [{"value": v} for v in kb.slots["entry"]["values"]],
             "forms": [{"id": f.form, "annex": f.extra.get("annex"), "aliases": f.aliases,

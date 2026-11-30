@@ -69,8 +69,8 @@ class Settings:
     sarvam_api_key: str = ""
     sarvam_stt_model: str = "saaras:v4"
     sarvam_tts_model: str = "bulbul:v3"
-    sarvam_speaker_hi: str = "priya"
-    sarvam_speaker_en: str = "ishita"
+    sarvam_speaker_hi: str = "ritu"
+    sarvam_speaker_en: str = "kavya"
     sarvam_pace: float = 1.2  # 1.0 is normal speed
     sarvam_base_url: str = "https://api.sarvam.ai"
 
